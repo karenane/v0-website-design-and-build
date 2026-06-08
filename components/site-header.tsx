@@ -10,10 +10,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 const links = [
   { href: '/work', label: 'Work' },
   { href: '/about', label: 'About' },
-  { href: '/ventures', label: 'Ventures' },
-  { href: '/speaking', label: 'Speaking' },
-  { href: '/writing', label: 'Writing' },
-  { href: '/contact', label: 'Contact' },
+  { href: 'mailto:hello@kareniyakoregha.com', label: 'Contact' },
 ]
 
 export function SiteHeader() {

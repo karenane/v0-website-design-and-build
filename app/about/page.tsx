@@ -34,7 +34,10 @@ export default function AboutPage() {
           image="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/SBC-2%202-YLajzT530KXEXYSiwyC5WzXpnmNoch.jpg"
           imageAlt="Portrait of Karen Iyakoregha"
           primaryCta={{ label: 'See My Work', href: '/work' }}
-          secondaryCta={{ label: 'Get In Touch', href: '/contact' }}
+          secondaryCta={{
+            label: 'Get In Touch',
+            href: 'mailto:hello@kareniyakoregha.com',
+          }}
         />
 
         <section className="bg-background py-20 lg:py-28">

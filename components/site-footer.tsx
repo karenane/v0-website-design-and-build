@@ -25,12 +25,12 @@ export function SiteFooter() {
           >
             About
           </Link>
-          <Link
-            href="/contact"
+          <a
+            href="mailto:hello@kareniyakoregha.com"
             className="text-muted-foreground transition-colors hover:text-foreground"
           >
             Contact
-          </Link>
+          </a>
           <a
             href="https://www.linkedin.com"
             target="_blank"

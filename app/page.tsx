@@ -29,7 +29,10 @@ export default function HomePage() {
           image="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/SBC-3%202-lprf3AQbCZ9GpZqPmBYj0svh2fG6ip.jpg"
           imageAlt="Portrait of Karen Iyakoregha"
           primaryCta={{ label: 'View My Work', href: '/work' }}
-          secondaryCta={{ label: 'Get In Touch', href: '/contact' }}
+          secondaryCta={{
+            label: 'Get In Touch',
+            href: 'mailto:hello@kareniyakoregha.com',
+          }}
         />
         <LogoBar />
         <FeaturedWork />
