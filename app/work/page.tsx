@@ -3,6 +3,9 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { LogoBar } from '@/components/logo-bar'
 import { WorkCard } from '@/components/work-card'
+import { FounderProjects } from '@/components/founder-projects'
+import { SkillsSection } from '@/components/skills-section'
+import { ExperienceTimeline } from '@/components/experience-timeline'
 import { earlierWork } from '@/lib/site-data'
 
 export const metadata: Metadata = {
@@ -13,10 +16,10 @@ export const metadata: Metadata = {
 
 export default function WorkPage() {
   return (
-    <>
+    <div className="flex min-h-screen flex-col bg-background">
       <SiteHeader />
-      <main>
-        {/* Intro */}
+      <main className="flex-1">
+        {/* Hero */}
         <section className="border-b border-border">
           <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
@@ -34,13 +37,19 @@ export default function WorkPage() {
           </div>
         </section>
 
-        {/* Logo bar */}
+        {/* Trusted by */}
         <LogoBar />
 
-        {/* Bento grid of work */}
-        <section className="border-t border-border">
+        {/* Founder projects */}
+        <FounderProjects />
+
+        {/* Earlier work bento */}
+        <section className="border-t border-border bg-secondary/40">
           <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
             <div className="mb-12 flex flex-col gap-2">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                Case Studies
+              </p>
               <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                 Earlier Work
               </h2>
@@ -57,8 +66,14 @@ export default function WorkPage() {
             </div>
           </div>
         </section>
+
+        {/* Skills */}
+        <SkillsSection />
+
+        {/* Experience timeline */}
+        <ExperienceTimeline />
       </main>
       <SiteFooter />
-    </>
+    </div>
   )
 }

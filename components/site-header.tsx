@@ -6,12 +6,7 @@ import { useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ThemeToggle } from '@/components/theme-toggle'
-
-const links = [
-  { href: '/work', label: 'Work' },
-  { href: '/about', label: 'About' },
-  { href: 'mailto:hello@kareniyakoregha.com', label: 'Contact' },
-]
+import { navLinks as links } from '@/lib/site-data'
 
 export function SiteHeader() {
   const pathname = usePathname()

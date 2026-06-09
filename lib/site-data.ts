@@ -3,36 +3,59 @@ export type Logo = {
   src: string
 }
 
+/* Individual company logos cropped from the brand strip */
 export const companyLogos: Logo[] = [
+  { name: 'PunterClash', src: '/logos/punterclash.png' },
+  { name: 'Kuda', src: '/logos/kuda.png' },
+  { name: 'Invygo', src: '/logos/invygo.png' },
+  { name: 'Bundle', src: '/logos/bundle.png' },
+  { name: 'Binance', src: '/logos/binance.png' },
+  { name: 'Andela', src: '/logos/andela.png' },
+]
+
+export const contactEmail = 'hello@kareniyakoregha.com'
+
+export type SocialLink = {
+  label: string
+  href: string
+  handle: string
+  icon: 'x' | 'linkedin' | 'medium' | 'instagram'
+}
+
+export const socialLinks: SocialLink[] = [
   {
-    name: 'PunterClash',
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Punterclash-dNDRBuDR6zi1ryQ0LjLzUId1BQARU3.png',
+    label: 'X',
+    href: 'https://x.com/kareniyakoregha',
+    handle: '@kareniyakoregha',
+    icon: 'x',
   },
   {
-    name: 'Kuda',
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Kuda-NngTbUjxuIuywD5k5KjOtZFyn6Lmgy.png',
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/kareniyakoregha',
+    handle: 'in/kareniyakoregha',
+    icon: 'linkedin',
   },
   {
-    name: 'Invygo',
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/invygo%20graphic-PHNiAfrysHiyLikOS7Iy8126uQv3X7.png',
+    label: 'Medium',
+    href: 'https://medium.com/@kareniyakoregha',
+    handle: '@kareniyakoregha',
+    icon: 'medium',
   },
   {
-    name: 'Bundle',
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bundle-TjtqXysDZyn8qgo4zRtah1II9FoSwB.png',
-  },
-  {
-    name: 'Binance',
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bundle-TjtqXysDZyn8qgo4zRtah1II9FoSwB.png',
-  },
-  {
-    name: 'Andela',
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bundle-TjtqXysDZyn8qgo4zRtah1II9FoSwB.png',
+    label: 'Instagram',
+    href: 'https://www.instagram.com/kareniyakoregha',
+    handle: '@kareniyakoregha',
+    icon: 'instagram',
   },
 ]
 
-/* Single combined brand-logo strip provided by Karen */
-export const logoStrip =
-  'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/logos-L1q0IkyMFhFSq7tJafwEgkfTpltRG1.png'
+export const navLinks = [
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/speaking', label: 'Speaking' },
+  { href: '/contact', label: 'Contact' },
+]
 
 export type Stat = {
   value: string
@@ -185,6 +208,220 @@ export const earlierWork: WorkProject[] = [
     image:
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/One%20card-rkizmAPHxHbEu6ZHxdOsknQNwLs78r.png',
   },
+]
+
+export type Experience = {
+  company: string
+  role: string
+  period: string
+  logo: string
+  summary: string
+  highlights: string[]
+}
+
+export const experience: Experience[] = [
+  {
+    company: 'Tarié',
+    role: 'Founder & CEO',
+    period: '2024 — Present',
+    logo: '',
+    summary:
+      "Africa's first AI-powered governance intelligence infrastructure — a two-sided platform pairing a citizen app with a government intelligence dashboard.",
+    highlights: [
+      'Built the product from zero — citizen-facing app + AI government dashboard',
+      'Secured active institutional traction in Delta State',
+      'Designed the entire system, brand, and go-to-market end-to-end',
+    ],
+  },
+  {
+    company: 'Andela',
+    role: 'Senior Consultant & Cross-Functional Product Designer',
+    period: '2022 — 2024',
+    logo: '/logos/andela.png',
+    summary:
+      'Embedded design leadership for Fortune 500 enterprise clients globally, leading rapid prototyping from whiteboard to high-fidelity demos.',
+    highlights: [
+      'Embedded with clients including Tempo (Roadmunk)',
+      'Bridged product, engineering, and data science teams',
+      'Delivered across multiple industries on tight enterprise timelines',
+    ],
+  },
+  {
+    company: 'Invygo',
+    role: 'Senior Product Designer',
+    period: '2022 — 2023',
+    logo: '/logos/invygo.png',
+    summary:
+      'Data-driven design for a car subscription platform scaling across the UAE and KSA.',
+    highlights: [
+      "Applied Hick's Law to redesign the booking flow",
+      '+15.4pp lift in 9-month contract bookings',
+      '75% reduction in support contact rate',
+    ],
+  },
+  {
+    company: 'Bundle',
+    role: 'Lead Product Designer',
+    period: '2021 — 2022',
+    logo: '/logos/bundle.png',
+    summary:
+      'Built the social and web layer for crypto — navigating a regulatory crisis to go global.',
+    highlights: [
+      'Led design of the Bundle Web App and P2P fiat payment system',
+      'Scaled to 788,555+ users across 106 countries',
+      'Enabled access in restricted markets after the CBN crypto ban',
+    ],
+  },
+  {
+    company: 'Kuda',
+    role: 'Product Designer',
+    period: '2021',
+    logo: '/logos/kuda.png',
+    summary:
+      "Designed the infrastructure of Africa's biggest digital bank.",
+    highlights: [
+      'Redesigned bank statement UX and Open API developer dashboard',
+      '4M+ transactions in the first two weeks',
+      '85% increase in statement usage',
+    ],
+  },
+  {
+    company: 'PunterClash',
+    role: 'Product Designer',
+    period: '2019 — 2020',
+    logo: '/logos/punterclash.png',
+    summary:
+      'Made sports betting social — peer-to-peer clashes, community feed, and wallet flows.',
+    highlights: [
+      'Designed social feed, wallet, and onboarding end-to-end',
+      '35% increase in retention',
+      '50% reduction in transactional friction',
+    ],
+  },
+]
+
+export type SkillGroup = {
+  title: string
+  skills: string[]
+}
+
+export const skillGroups: SkillGroup[] = [
+  {
+    title: 'Product & Strategy',
+    skills: [
+      'Product Strategy',
+      'Systems Thinking',
+      '0→1 Product Building',
+      'Go-to-Market',
+      'Roadmapping',
+      'Stakeholder Management',
+    ],
+  },
+  {
+    title: 'Design',
+    skills: [
+      'Product Design',
+      'Design Systems',
+      'Interaction Design',
+      'Prototyping',
+      'User Research',
+      'Information Architecture',
+    ],
+  },
+  {
+    title: 'Growth & Data',
+    skills: [
+      'A/B Experimentation',
+      'Data-Driven Design',
+      'Conversion Optimization',
+      'Retention',
+      'Analytics',
+    ],
+  },
+  {
+    title: 'Building',
+    skills: [
+      'AI Product Development',
+      'Rapid Prototyping',
+      'Frontend Vibe-Coding',
+      'No-Code / Low-Code',
+      'Brand & Visual Design',
+    ],
+  },
+]
+
+export type FounderProject = {
+  name: string
+  tagline: string
+  description: string
+  status: string
+  tags: string[]
+}
+
+export const founderProjects: FounderProject[] = [
+  {
+    name: 'Tarié',
+    tagline: "Africa's first AI-powered governance intelligence infrastructure",
+    description:
+      "A two-sided platform — a citizen-facing app and an AI-powered government intelligence dashboard — built from zero to redesign governance for the people inside it. Active institutional traction in Delta State.",
+    status: 'Active · Founder & CEO',
+    tags: ['Govtech', 'AI', 'Civic', '0→1'],
+  },
+  {
+    name: 'OneCard',
+    tagline: 'Every bank card consolidated into one AI-powered IoT device',
+    description:
+      'A concept for an IoT smart card with OLED display, NFC connectivity, and a companion app — designed across 3 Visa-compliant iterations to eliminate multi-card friction.',
+    status: 'Concept',
+    tags: ['IoT', 'Fintech', 'Hardware'],
+  },
+]
+
+export type Appearance = {
+  type: string
+  title: string
+  detail: string
+}
+
+export const appearances: Appearance[] = [
+  {
+    type: 'Conference',
+    title: 'Designing for Civic Trust',
+    detail: 'How product design rebuilds the relationship between citizens and the state.',
+  },
+  {
+    type: 'Panel',
+    title: 'African Systems Thinking',
+    detail: 'Why inherited governance architecture fails — and what to build instead.',
+  },
+  {
+    type: 'Podcast',
+    title: 'Building Govtech from 0→1',
+    detail: 'Lessons from founding an AI governance platform in an emerging market.',
+  },
+  {
+    type: 'Keynote',
+    title: 'Scaling Products in Hard Markets',
+    detail: 'Designing for 10M+ users across fintech, crypto, and automotive.',
+  },
+  {
+    type: 'Workshop',
+    title: 'AI for Public Systems',
+    detail: 'A hands-on session on applying AI to governance intelligence.',
+  },
+  {
+    type: 'Fireside',
+    title: 'The Changemaker Path',
+    detail: 'From the Niger Delta to building for the whole continent.',
+  },
+]
+
+export const speakingTopics = [
+  'Governance Design',
+  'Civic Technology',
+  'African Systems Thinking',
+  'AI Product Strategy',
+  'Building Products That Challenge Structural Failures',
 ]
 
 export const techStack = [
