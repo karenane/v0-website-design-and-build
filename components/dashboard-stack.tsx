@@ -11,43 +11,43 @@ interface DashboardImage {
 
 const dashboardImages: DashboardImage[] = [
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence-Dh3uYXMJM0p6Q5UhwUGstyU7pz0Jt9.png',
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence-jNZ4BmlqLnKE68roCT9NQDyslblHLy.png',
     alt: 'Executive Overview',
     overlay:
       'Executive Overview — Governance participation signal across all 25 LGAs, synthesised in real time.',
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence-Dh3uYXMJM0p6Q5UhwUGstyU7pz0Jt9.png',
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence%20darkmode-31q7VQpE58Pa3Pn2cNwZagL7eaMZYO.png',
     alt: 'Dark mode',
     overlay:
       'Dark mode — Built for late-night governance sessions and field use.',
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence-Dh3uYXMJM0p6Q5UhwUGstyU7pz0Jt9.png',
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Citizens%20Reports-VWdOymCseF03ZyxlTWPzHP4pVKaWM2.png',
     alt: 'Citizen Reports Feed',
     overlay:
       'Citizen Reports Feed — Every report, filtered by LGA, ward, category, and AI priority score.',
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence-Dh3uYXMJM0p6Q5UhwUGstyU7pz0Jt9.png',
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Alerts%20_%20Escalations%20_png-FykEzULOVhDagtbOxer2TRoAWn3AnQ.png',
     alt: 'Alerts & Escalations',
     overlay:
       'Alerts & Escalations — High-priority issues surface automatically before they become crises.',
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence-Dh3uYXMJM0p6Q5UhwUGstyU7pz0Jt9.png',
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Intelligence%20_%20AI%20Analyst-Rh4aOnjbIt7AsCfQmG4U0kyVoSfbX9.png',
     alt: 'Tarié Intelligence',
     overlay:
       'Tarié Intelligence — An AI analyst that synthesises civic signal and answers questions about any LGA.',
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence-Dh3uYXMJM0p6Q5UhwUGstyU7pz0Jt9.png',
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Democraphics%20%26%20Participation-jo4X6L1KRT3UQkpKj8cddlpz5j6ZAR.png',
     alt: 'Demographics & Participation',
     overlay:
       'Demographics & Participation — Who is engaging, where, and how often.',
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence-Dh3uYXMJM0p6Q5UhwUGstyU7pz0Jt9.png',
+    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Project%20Accountability-2RCpmCYxXkyFsOeJXXrwBh4m0nGi7D.png',
     alt: 'Projects & Discrepancy Tracker',
     overlay:
       'Projects & Discrepancy Tracker — Official status vs citizen-reported reality, side by side.',
