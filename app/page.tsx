@@ -27,7 +27,7 @@ export default function HomePage() {
           eyebrow="Founder & Product Leader · Systems Thinker"
           title={
             <>
-              I find the structural failures others overlook — then design and
+              I find the structural failures others overlook—then design and
               build the systems to fix them.
             </>
           }
@@ -78,14 +78,12 @@ export default function HomePage() {
                 Hi, I&apos;m Karenane — call me Karen
               </p>
               <h2 className="mt-5 text-balance font-heading text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl">
-                Scaling products for 10M+ users — now redesigning governance
-                itself.
+                Scaling products for 15M+ users—now reimagining  governance systems for Africa.
               </h2>
               <p className="mt-6 text-pretty text-lg leading-relaxed text-foreground/90">
                 My background is in scaling tech products across West Africa,
-                the Middle East, and North America — financial institutions,
-                crypto, automotive, e-commerce, and AI. I know what it takes to
-                move fast in markets that don&apos;t forgive slow.
+                the Middle East, and North America—financial institutions,
+                crypto, automotive, e-commerce, and AI.
               </p>
               <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
                 I&apos;m from a small town in the Niger Delta, building for
