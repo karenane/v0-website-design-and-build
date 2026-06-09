@@ -6,6 +6,8 @@ import { WorkCard } from '@/components/work-card'
 import { FounderProjects } from '@/components/founder-projects'
 import { SkillsSection } from '@/components/skills-section'
 import { ExperienceTimeline } from '@/components/experience-timeline'
+import { FeaturedWork } from '@/components/featured-work'
+import { TechStack } from '@/components/tech-stack'
 import { earlierWork } from '@/lib/site-data'
 
 export const metadata: Metadata = {
@@ -40,6 +42,9 @@ export default function WorkPage() {
         {/* Trusted by */}
         <LogoBar />
 
+        {/* Selected work */}
+        <FeaturedWork />
+
         {/* Founder projects */}
         <FounderProjects />
 
@@ -72,6 +77,9 @@ export default function WorkPage() {
 
         {/* Experience timeline */}
         <ExperienceTimeline />
+
+        {/* Tech stack */}
+        <TechStack />
       </main>
       <SiteFooter />
     </div>

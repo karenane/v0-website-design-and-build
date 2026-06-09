@@ -1,6 +1,4 @@
 import Image from 'next/image'
-import Link from 'next/link'
-import { ArrowUpRight } from 'lucide-react'
 
 const featured = [
   {
@@ -27,7 +25,7 @@ export function FeaturedWork() {
   return (
     <section className="bg-background py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
               Selected Work
@@ -36,20 +34,12 @@ export function FeaturedWork() {
               Products built across fintech, crypto, and AI.
             </h2>
           </div>
-          <Link
-            href="/work"
-            className="inline-flex items-center gap-1.5 border-b border-foreground/40 pb-0.5 text-sm font-medium text-foreground transition-colors hover:border-foreground"
-          >
-            View all work
-            <ArrowUpRight className="size-4" />
-          </Link>
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
           {featured.map((item) => (
-            <Link
+            <div
               key={item.company}
-              href="/work"
               className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
             >
               <div className="relative aspect-[16/10] overflow-hidden">
@@ -62,12 +52,9 @@ export function FeaturedWork() {
                 />
               </div>
               <div className="flex flex-1 flex-col p-6 lg:p-8">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-foreground">
-                    {item.company}
-                  </span>
-                  <ArrowUpRight className="size-4 text-muted-foreground transition-colors group-hover:text-foreground" />
-                </div>
+                <span className="text-sm font-semibold text-foreground">
+                  {item.company}
+                </span>
                 <h3 className="mt-3 text-balance font-heading text-xl font-semibold leading-snug text-foreground">
                   {item.title}
                 </h3>
@@ -85,7 +72,7 @@ export function FeaturedWork() {
                   ))}
                 </div>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </div>

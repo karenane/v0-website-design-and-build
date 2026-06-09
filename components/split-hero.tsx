@@ -46,7 +46,7 @@ export function SplitHero({
             {secondaryCta && (
               <Link
                 href={secondaryCta.href}
-                className="border-b border-foreground/40 pb-0.5 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+                className="rounded-full border border-foreground/25 px-7 py-3.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
               >
                 {secondaryCta.label}
               </Link>
@@ -55,7 +55,7 @@ export function SplitHero({
         )}
       </div>
 
-      <div className="relative order-1 min-h-[60vh] bg-accent/40 lg:order-2 lg:min-h-[calc(100vh-4rem)]">
+      <div className="relative order-1 min-h-[44vh] bg-accent/40 lg:order-2 lg:min-h-[70vh] lg:self-center">
         <Image
           src={image || '/placeholder.svg'}
           alt={imageAlt}
