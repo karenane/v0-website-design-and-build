@@ -47,54 +47,9 @@ export default function TarieWorkPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[#FAFAF9]">
       <SiteHeader />
-      
-      {/* Desktop fixed side navigation */}
-      <div className="hidden lg:flex">
-        <nav className="fixed left-0 top-20 z-40 w-56 border-r border-[#E5E5E0] bg-[#FAFAF9] px-6 py-8 min-h-screen">
-          <div className="space-y-1">
-            {[
-              { id: 'overview', label: 'Overview' },
-              { id: 'problem', label: 'Problem Statement' },
-              { id: 'systems-problem', label: 'The Systems Problem' },
-              { id: 'innovation', label: 'The Innovation' },
-              { id: 'the-bet', label: 'The Bet' },
-              { id: 'the-product', label: 'The Product' },
-              { id: 'mobile-app', label: 'The Mobile App' },
-              { id: 'what-was-built', label: 'What Was Built' },
-              { id: 'ongoing-learning', label: 'Ongoing Learning' },
-            ].map((section) => (
-              <button
-                key={section.id}
-                onClick={() => {
-                  const el = document.getElementById(section.id)
-                  el?.scrollIntoView({ behavior: 'smooth' })
-                }}
-                className={`block w-full text-left py-2.5 px-3 text-sm font-medium transition-colors rounded ${
-                  activeSection === section.id
-                    ? 'bg-neutral-100 border-l-3 border-neutral-900 text-neutral-900'
-                    : 'text-[#666] hover:text-[#1A1A1A]'
-                }`}
-              >
-                {section.label}
-              </button>
-            ))}
-          </div>
-        </nav>
-
-        {/* Main content with left offset */}
-        <main className="flex-1 ml-56">
-          <TariePageContent />
-        </main>
-      </div>
-
-      {/* Mobile layout */}
-      <div className="lg:hidden">
-        <TarieNavigation activeSection={activeSection} />
-        <main className="flex-1">
-          <TariePageContent />
-        </main>
-      </div>
-
+      <main className="flex-1">
+        <TariePageContent />
+      </main>
       <SiteFooter />
     </div>
   )
@@ -266,16 +221,16 @@ function TariePageContent() {
           {/* Lead panel: The System Problem */}
           <div className="mt-12">
             <p className="text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-              All founding principle states that democracy requires a system that guarantees the people the right to freely determine their own destiny. In Nigeria—Africa's largest democracy [...]
+              All founding principle states that democracy requires a system that guarantees the people the right to freely determine their own destiny. In Nigeria—Africa's largest democracy [.[...]
             </p>
             <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-              Nigeria's governance framework was inherited from a colonial administration and remains fundamentally unchanged from colonial-era systems established over 80 years ago—a system [...]
+              Nigeria's governance framework was inherited from a colonial administration and remains fundamentally unchanged from colonial-era systems established over 80 years ago—a system [.[...]
             </p>
             <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-              In the decades since independence, the political systems have changed hands repeatedly, but the underlying architecture has remained largely unchanged. There is still no standardi[...]
+              In the decades since independence, the political systems have changed hands repeatedly, but the underlying architecture has remained largely unchanged. There is still no standardi[.[...]
             </p>
             <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-              This structural silence has consequences. With a population exceeding 240 million—the majority of whom are under 35, digitally connected, and increasingly politically aware—th[...]
+              This structural silence has consequences. With a population exceeding 240 million—the majority of whom are under 35, digitally connected, and increasingly politically aware—th[.[...]
             </p>
           </div>
 
@@ -287,10 +242,10 @@ function TariePageContent() {
                 The Citizen Problem
               </p>
               <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-                While technology has transformed how citizens communicate, work, and access services globally, the architecture linking citizens to their government persists largely untouched. [...]
+                While technology has transformed how citizens communicate, work, and access services globally, the architecture linking citizens to their government persists largely untouched. [.[...]
               </p>
               <p className="mt-4 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-                Young Nigerians organize online, protest on streets, and share evidence of governance failure across social media. But none of that energy feeds back into the institutions respo[...]
+                Young Nigerians organize online, protest on streets, and share evidence of governance failure across social media. But none of that energy feeds back into the institutions respo[.[...]
               </p>
               <p className="mt-4 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
                 And the cycle repeats.
@@ -306,7 +261,7 @@ function TariePageContent() {
                 Government officials operate within inherited frameworks they were born into— not trained to interrogate or improve them.
               </p>
               <p className="mt-4 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-                They're sandwiched between the failing and rigid systems and the citizens who believe they aren't doing their jobs. This isn't an indictment of individuals. It's an indictment o[...]
+                They're sandwiched between the failing and rigid systems and the citizens who believe they aren't doing their jobs. This isn't an indictment of individuals. It's an indictment o[.[...]
               </p>
               <p className="mt-4 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
                 The problem isn't only the people. It's the infrastructure they're operating inside.
@@ -322,7 +277,7 @@ function TariePageContent() {
             <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
               This structural misalignment ensures that even well-intentioned
               policies fail because the &quot;connective tissue&quot; between
-              the state and its people is severed—doesn&apos;t exist. This governance infrastructure gap directly drives Nigeria&apos;s compounding crises. Poverty persists not because soluti[...]
+              the state and its people is severed—doesn&apos;t exist. This governance infrastructure gap directly drives Nigeria&apos;s compounding crises. Poverty persists not because soluti[.[...]
             </p>
             <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
               Nigeria&apos;s declining voter turnout, widespread civic
@@ -507,7 +462,7 @@ function TariePageContent() {
             {[
               {
                 title: 'Systems Design & Strategy',
-                body: 'Breaking down a structural systems problem into an actionable product roadmap — identifying the key stakeholders, mapping the system\'s failure points, and defining how[...]',
+                body: 'Breaking down a structural systems problem into an actionable product roadmap — identifying the key stakeholders, mapping the system\'s failure points, and defining how[.[...]
               },
               {
                 title: 'Product Management',
@@ -519,7 +474,7 @@ function TariePageContent() {
               },
               {
                 title: 'Product Marketing & Systems Thinking',
-                body: 'Developed the positioning and communication strategy grounded in civic education — because ignorance of how the system truly works has historically benefited those in p[...]',
+                body: 'Developed the positioning and communication strategy grounded in civic education — because ignorance of how the system truly works has historically benefited those in p[.[...]
               },
             ].map((tab) => (
               <div key={tab.title} className="rounded-lg border border-[#E5E5E0] dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-8">
@@ -543,7 +498,7 @@ function TariePageContent() {
           </h2>
 
           <p className="mt-8 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-            Tarié operates in an entirely new terrain. Market positioning continues to evolve — acquisition will involve local channels: radio stations, billboards, social media influencers,[...]
+            Tarié operates in an entirely new terrain. Market positioning continues to evolve — acquisition will involve local channels: radio stations, billboards, social media influencers,[.[...]
           </p>
 
           {/* Status cards */}
