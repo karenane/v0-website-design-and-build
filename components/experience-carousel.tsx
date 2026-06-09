@@ -42,14 +42,14 @@ export function ExperienceCarousel() {
 
   return (
     <section className="overflow-hidden border-t border-border bg-secondary/40">
-      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 py-20 md:py-20 lg:px-10">
         <div className="mb-12 flex items-end justify-between gap-6">
           <div className="flex flex-col gap-2">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Case Studies
+              Work Experiences
             </p>
             <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-              Work Experience
+              Products built across fintech, crypto, and AI.
             </h2>
             <p className="max-w-2xl text-pretty leading-relaxed text-muted-foreground">
               A closer look at the products, the problems they faced, and the

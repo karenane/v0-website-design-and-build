@@ -60,10 +60,10 @@ export function FeaturedWork() {
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         <div className="flex flex-col gap-4">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
-            Selected Work
+            Case studies
           </p>
           <h2 className="max-w-xl text-balance font-heading text-3xl font-semibold tracking-tight text-foreground md:text-4xl">
-            Products built across fintech, crypto, and AI.
+            Selected Work
           </h2>
         </div>
 

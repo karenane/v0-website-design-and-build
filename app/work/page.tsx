@@ -27,7 +27,7 @@ export default function WorkPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
               Product design and systems work scaled to 15M+ users across West
-              Africa, the Middle East, and North America — spanning financial
+              Africa, the Middle East, and North America—spanning financial
               institutions, crypto, automotive, e-commerce, and AI.
             </p>
             <div className="mt-10">
