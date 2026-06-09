@@ -42,7 +42,7 @@ export function ExperienceCarousel() {
 
   return (
     <section className="overflow-hidden border-t border-border bg-secondary/40">
-      <div className="mx-auto max-w-7xl px-6 py-20 md:py-28 lg:px-10">
+      <div className="mx-auto max-w-7xl px-6 py-20 lg:px-10">
         <div className="mb-12 flex items-end justify-between gap-6">
           <div className="flex flex-col gap-2">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
@@ -95,19 +95,19 @@ export function ExperienceCarousel() {
           <article
             key={project.id}
             data-card
-            className="flex w-[500px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card sm:w-[560px]"
+            className="flex w-[600px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card sm:w-[680px]"
           >
-            <div className="relative aspect-[20/10] w-full shrink-0 overflow-hidden bg-secondary">
+            <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-secondary">
               <Image
                 src={project.image || '/placeholder.svg'}
                 alt={`${project.company} project visual`}
                 fill
-                sizes="340px"
+                sizes="560px"
                 className="object-cover"
               />
             </div>
 
-            <div className="flex flex-1 flex-col p-6 pr-0">
+            <div className="flex flex-1 flex-col px-6 py-6">
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="font-heading text-lg font-bold tracking-tight text-foreground">
                   {project.company}
