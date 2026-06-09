@@ -95,9 +95,9 @@ export function ExperienceCarousel() {
           <article
             key={project.id}
             data-card
-            className="flex w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card sm:w-[340px]"
+            className="flex w-[500px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card sm:w-[560px]"
           >
-            <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden bg-secondary">
+            <div className="relative aspect-[20/10] w-full shrink-0 overflow-hidden bg-secondary">
               <Image
                 src={project.image || '/placeholder.svg'}
                 alt={`${project.company} project visual`}
@@ -107,7 +107,7 @@ export function ExperienceCarousel() {
               />
             </div>
 
-            <div className="flex flex-1 flex-col p-6">
+            <div className="flex flex-1 flex-col p-6 pr-0">
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="font-heading text-lg font-bold tracking-tight text-foreground">
                   {project.company}
