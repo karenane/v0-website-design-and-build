@@ -6,13 +6,13 @@ export function LogoBar() {
     <section className="border-y border-border bg-secondary/40">
       <div className="mx-auto max-w-7xl px-6 py-14 lg:px-10">
         <p className="text-center text-sm text-muted-foreground">
-          Some companies I&apos;ve worked with
+          Trusted by design teams at
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-8 sm:gap-x-14">
           {companyLogos.map((logo) => (
             <div
               key={logo.name}
-              className="flex h-8 items-center sm:h-9"
+              className="flex h-7 items-center sm:h-8"
             >
               <Image
                 src={logo.src || '/placeholder.svg'}

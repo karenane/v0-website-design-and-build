@@ -7,10 +7,9 @@ export type Logo = {
 export const companyLogos: Logo[] = [
   { name: 'PunterClash', src: '/logos/punterclash.png' },
   { name: 'Kuda', src: '/logos/kuda.png' },
-  { name: 'Invygo', src: '/logos/invygo.png' },
   { name: 'Bundle', src: '/logos/bundle.png' },
-  { name: 'Binance', src: '/logos/binance.png' },
   { name: 'Andela', src: '/logos/andela.png' },
+  { name: 'Binance', src: '/logos/binance.png' },
 ]
 
 export type SocialLink = {
@@ -133,6 +132,26 @@ export const earlierWork: WorkProject[] = [
     image:
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bundle-TjtqXysDZyn8qgo4zRtah1II9FoSwB.png',
     wide: true,
+  },
+  {
+    id: 'binance',
+    company: 'Binance',
+    year: '2021 – 2022',
+    title: 'Lead Product Designer',
+    oneLiner:
+      'Building the social and web layer for crypto — navigating regulatory crisis and going global. (Bundle was acquired by Binance.)',
+    challenge:
+      'CBN crypto ban pulled Bundle from Nigerian app stores, halting growth for 541,311 users overnight.',
+    solution:
+      'Led end-to-end design of the Bundle Web App and P2P fiat payment system, enabling access in restricted markets and global expansion ahead of the Binance acquisition.',
+    stats: [
+      { value: '788,555+', label: 'users' },
+      { value: '106', label: 'countries' },
+      { value: '36', label: 'markets' },
+    ],
+    tags: ['Web3', 'Crypto', 'Fintech', 'Growth'],
+    image:
+      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bundle-TjtqXysDZyn8qgo4zRtah1II9FoSwB.png',
   },
   {
     id: 'invygo',
