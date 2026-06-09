@@ -85,13 +85,13 @@ export function CareerArc() {
                     I build products at the intersection of systems thinking,
                     strategy, product, and design. My background is in scaling
                     tech products for over 15 million users across West Africa,
-                    the Middle East, and North America — across financial
+                    the Middle East, and North America—across financial
                     institutions, crypto, automotive, e-commerce, and AI.
                   </p>
                   <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
                     From 2020 onward, I layered that with continuous product and
-                    design training — UX research, interaction design, design
-                    thinking, product strategy, AI/ML — building the practice
+                    design training in UX research, interaction design, design
+                    thinking, product strategy, AI/ML, building the practice
                     alongside the career.
                   </p>
 
@@ -129,16 +129,13 @@ export function CareerArc() {
                 </div>
                 <div>
                   <p className="text-pretty leading-relaxed text-foreground/90">
-                    B.Sc. Political Science, University of Ibadan. The
-                    foundation — understanding how systems fail before learning
-                    how to build better ones.
+                    B.Sc. Political Science, University of Ibadan. The foundation, understanding how systems fail before learning how to build better ones.
                   </p>
                   <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
                     In late 2025, I went through the Harvard Kennedy School and
                     Harvard Business School joint degree application process. The
-                    research it demanded — stress-testing ideas about
-                    governance, political economy, and institutional design —
-                    became the intellectual foundation for Tarié. The
+                    research it demanded—stress-testing ideas about
+                    governance, political economy, and institutional design— became the intellectual foundation for Tarié. The
                     application didn&apos;t produce a degree. It produced a
                     company.
                   </p>
@@ -168,14 +165,13 @@ export function CareerArc() {
                     I started it after asking a question nobody in Nigeria had
                     answered yet: what would governance look like if it was
                     actually designed for the people inside it? That question
-                    became a two-sided platform — a citizen-facing app and an
-                    AI-powered government intelligence dashboard — built from
-                    zero, with active institutional traction in Delta State.
+                    became a two-sided platform—a citizen-facing app and an
+                    AI-powered government intelligence dashboard—built from
+                    zero.
                   </p>
                   <p className="mt-4 text-pretty leading-relaxed text-background/80">
                     Building Tarié is, by definition, changemaking.
-                    Nigeria&apos;s governance architecture is over 70 years old —
-                    inherited, colonial, and never redesigned. Tarié is the
+                    Nigeria&apos;s governance architecture is over 70 years old—inherited, colonial, and never redesigned. Tarié is the
                     first serious attempt to change that at a systems level.
                     That&apos;s not a vision statement. That&apos;s the actual
                     work.
