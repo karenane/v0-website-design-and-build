@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
-import { ArrowRight } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
-import { appearances, speakingTopics, contactEmail } from '@/lib/site-data'
+import { appearances, speakingTopics, socialLinks } from '@/lib/site-data'
 
 export const metadata: Metadata = {
   title: 'Speaking — Karen Iyakoregha',
@@ -28,11 +27,12 @@ export default function SpeakingPage() {
               globally.
             </p>
             <a
-              href={`mailto:${contactEmail}?subject=Speaking%20invitation`}
-              className="group mt-10 inline-flex items-center gap-2 text-sm font-medium text-foreground"
+              href={socialLinks[0].href}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-10 inline-flex items-center rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
               Invite me to speak
-              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
             </a>
           </div>
         </section>

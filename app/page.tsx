@@ -39,7 +39,7 @@ export default function HomePage() {
               automotive, e-commerce, and AI.
             </p>
           }
-          image="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/SBC-3%202-lprf3AQbCZ9GpZqPmBYj0svh2fG6ip.jpg"
+          image="/images/portrait-hero.jpg"
           imageAlt="Portrait of Karen Iyakoregha"
           primaryCta={{ label: 'See My Work', href: '/work' }}
           secondaryCta={{ label: 'Get in touch', href: '/contact' }}
@@ -66,7 +66,7 @@ export default function HomePage() {
           <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[0.85fr_1fr] lg:gap-16 lg:px-10">
             <div className="relative order-2 aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-accent/30 lg:order-1">
               <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/SBC-2%202-YLajzT530KXEXYSiwyC5WzXpnmNoch.jpg"
+                src="/images/portrait-intro.jpg"
                 alt="Portrait of Karen Iyakoregha"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"

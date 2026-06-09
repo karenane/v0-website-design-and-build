@@ -17,9 +17,10 @@ export function SiteHeader() {
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6 lg:px-10">
         <Link
           href="/"
-          className="font-heading text-lg font-semibold tracking-tight text-foreground"
+          aria-label="Home"
+          className="font-heading text-2xl font-bold tracking-tight text-foreground"
         >
-          Karen Iyakoregha
+          K
         </Link>
 
         <div className="hidden items-center gap-8 md:flex">

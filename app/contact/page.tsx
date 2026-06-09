@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { SocialIcon } from '@/components/social-icon'
-import { contactEmail, socialLinks } from '@/lib/site-data'
+import { socialLinks } from '@/lib/site-data'
 
 export const metadata: Metadata = {
   title: 'Contact — Karen Iyakoregha',
@@ -31,11 +31,12 @@ export default function ContactPage() {
             </p>
 
             <a
-              href={`mailto:${contactEmail}`}
-              className="group mt-10 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+              href={socialLinks[0].href}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-10 inline-flex items-center rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
             >
-              {contactEmail}
-              <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Get in touch
             </a>
           </div>
         </section>

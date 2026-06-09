@@ -13,8 +13,6 @@ export const companyLogos: Logo[] = [
   { name: 'Andela', src: '/logos/andela.png' },
 ]
 
-export const contactEmail = 'hello@kareniyakoregha.com'
-
 export type SocialLink = {
   label: string
   href: string

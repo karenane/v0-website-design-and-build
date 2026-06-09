@@ -137,7 +137,7 @@ export function OutsideWork() {
           <div className="group relative flex items-center gap-5 overflow-hidden rounded-[20px] border border-border bg-[#0d0b0a] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:col-span-2">
             <div className="pointer-events-none absolute -left-10 top-1/2 size-56 -translate-y-1/2 rounded-full bg-sky-500/20 blur-3xl" />
             <img
-              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-fGmh8boFzAoZA23OVER4SzISCmQbo2.png"
+              src="/images/fragrant-flower.png"
               alt="Poster for The Fragrant Flower Blooms with Dignity"
               className="relative h-36 w-24 shrink-0 rounded-lg border border-white/10 object-cover shadow-lg"
               loading="lazy"

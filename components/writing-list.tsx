@@ -2,7 +2,6 @@
 
 import useSWR from 'swr'
 import { ArrowUpRight } from 'lucide-react'
-import { contactEmail } from '@/lib/site-data'
 
 type Article = {
   title: string
@@ -58,13 +57,6 @@ export function WritingList() {
             className="font-medium text-foreground underline underline-offset-4"
           >
             Medium
-          </a>{' '}
-          or reach out at{' '}
-          <a
-            href={`mailto:${contactEmail}`}
-            className="font-medium text-foreground underline underline-offset-4"
-          >
-            {contactEmail}
           </a>
           .
         </p>
