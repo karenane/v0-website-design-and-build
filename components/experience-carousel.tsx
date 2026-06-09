@@ -48,7 +48,7 @@ export function ExperienceCarousel() {
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
               Work Experiences
             </p>
-            <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2 className="font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
               Products built across fintech, crypto, and AI.
             </h2>
             <p className="max-w-2xl text-pretty leading-relaxed text-muted-foreground">
