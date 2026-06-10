@@ -3,12 +3,12 @@
 import React from 'react';
 import Link from 'next/link';
 
-export default function Page() {
+function TarieComponent() {
   return (
     <div className="relative min-h-screen bg-[#FDFBF7] text-[#0A0A0A] font-sans antialiased pb-24 overflow-x-hidden">
       
       {/* 1. BACK TO WORK BUTTON & HEADER SECTION */}
-      {/* 100px horizontal padding to keep text lines centered and perfectly scannable */}
+      {/* 100px horizontal padding to keep text lines centered and scannable */}
       <header className="pt-8 pb-16 px-6 md:px-[100px] max-w-[1440px] mx-auto w-full">
         
         {/* Next.js Native Link component for seamless transition */}
@@ -30,7 +30,7 @@ export default function Page() {
             
             <div className="space-y-2 text-[#444444] text-base font-medium">
               <p>Founder • End-to-End Product Designer • Systems Thinker • Design Engineer</p>
-              <p className="text-sm text-[#888888]">2023 – Present</p>
+              <p className="text-sm text-[#888888]">2023 — Present</p>
             </div>
 
             {/* Live Pilot Indicator */}
@@ -64,7 +64,7 @@ export default function Page() {
       </header>
 
       {/* 2. HERO IMAGE (TRUE FULL BLEED) */}
-      {/* Breaks completely out of layout constraints to span edge-to-edge with no lines/dividers */}
+      {/* Breaks out of any layout wrapper containers to span edge-to-edge cleanly */}
       <section className="w-screen relative left-1/2 right-1/2 -translate-x-1/2 m-0 p-0">
         <img 
           src="/images/Overview_Governance Intelligence.jpg" 
@@ -99,3 +99,10 @@ export default function Page() {
     </div>
   );
 }
+
+// OMNI-EXPORT SYSTEM: Guarantees matching whatever import phrase app/work/tarie/page.tsx calls for
+export default TarieComponent;
+export { TarieComponent as Page };
+export { TarieComponent as TarieCaseStudy };
+export { TarieComponent as TarieComponent };
+export { TarieComponent as TariePageContent };
