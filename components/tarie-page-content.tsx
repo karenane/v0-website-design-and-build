@@ -3,15 +3,15 @@
 import React from 'react';
 import Link from 'next/link';
 
-export default function TarieCaseStudy() {
+export default function Page() {
   return (
     <div className="relative min-h-screen bg-[#FDFBF7] text-[#0A0A0A] font-sans antialiased pb-24 overflow-x-hidden">
       
       {/* 1. BACK TO WORK BUTTON & HEADER SECTION */}
-      {/* Enforcing 100px padding layout */}
+      {/* 100px horizontal padding to keep text lines centered and perfectly scannable */}
       <header className="pt-8 pb-16 px-6 md:px-[100px] max-w-[1440px] mx-auto w-full">
         
-        {/* Native Next.js Link for instant routing without full page reload */}
+        {/* Next.js Native Link component for seamless transition */}
         <Link 
           href="/work" 
           className="inline-flex items-center text-xs font-medium uppercase tracking-wider text-[#666666] hover:text-black transition-colors duration-200 mb-12"
@@ -19,7 +19,7 @@ export default function TarieCaseStudy() {
           ← Back to Work
         </Link>
 
-        {/* Header Content Grid */}
+        {/* Header Grid Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           
           {/* Left Column: Title Block */}
@@ -33,14 +33,14 @@ export default function TarieCaseStudy() {
               <p className="text-sm text-[#888888]">2023 – Present</p>
             </div>
 
-            {/* Status Indicator */}
+            {/* Live Pilot Indicator */}
             <div className="inline-flex items-center gap-2 bg-[#E6F4EA] text-[#137333] px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide border border-[#CEEAD6]">
               <span className="w-2 h-2 rounded-full bg-[#1EA64B] animate-pulse"></span>
               Pilot Active — Delta State, Nigeria
             </div>
           </div>
 
-          {/* Right Column: Tags */}
+          {/* Right Column: Core Competencies tags */}
           <div className="lg:col-span-5 space-y-4 lg:pl-8">
             <h2 className="text-xs font-bold uppercase tracking-widest text-[#888888]">
               Core Competencies
@@ -63,7 +63,8 @@ export default function TarieCaseStudy() {
         </div>
       </header>
 
-      {/* 2. HERO IMAGE (TRUE FULL BLEED FOR NEXT.JS/V0 Layouts) */}
+      {/* 2. HERO IMAGE (TRUE FULL BLEED) */}
+      {/* Breaks completely out of layout constraints to span edge-to-edge with no lines/dividers */}
       <section className="w-screen relative left-1/2 right-1/2 -translate-x-1/2 m-0 p-0">
         <img 
           src="/images/Overview_Governance Intelligence.jpg" 
@@ -73,7 +74,7 @@ export default function TarieCaseStudy() {
       </section>
 
       {/* 3. CASE STUDY BODY CONTENT */}
-      {/* Restores the 100px padding layout seamlessly below the image */}
+      {/* Content rolls in smoothly right below the hero graphic with 100px padding layout */}
       <main className="mt-20 px-6 md:px-[100px] max-w-[1440px] mx-auto w-full">
         <div className="max-w-[800px] mx-auto space-y-8">
           <h2 className="text-3xl font-bold tracking-tight">Overview</h2>
