@@ -17,6 +17,17 @@ export function TarieHero() {
           </Link>
         </div>
 
+        {/* Full-bleed hero image */}
+        <div className="w-full relative aspect-[21/9] rounded-2xl overflow-hidden bg-neutral-100 dark:bg-zinc-900 border border-neutral-200/40 dark:border-zinc-800/80 shadow-sm mb-12">
+          <Image
+            src="/images/Overview_Governance_Intelligence.png"
+            alt="Tarié Governance Intelligence Dashboard"
+            fill
+            priority
+            className="object-cover object-top"
+          />
+        </div>
+
         {/* Asymmetric grid: title left, tags right */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-start pt-4">
 
@@ -48,7 +59,9 @@ export function TarieHero() {
                 "Civic Tech", "Design Engineering", "Systems Thinking", "Product Marketing"
               ].map((tag, i) => (
                 <span
-                  key={i}                >
+                  key={i}
+                  className="px-3 py-1.5 border border-purple-300/80 dark:border-purple-900/60 text-purple-800 dark:text-purple-400 text-xs font-medium rounded-full bg-purple-50/30 dark:bg-transparent"
+                >
                   {tag}
                 </span>
               ))}
@@ -57,16 +70,9 @@ export function TarieHero() {
 
         </div>
       </div>
+
+      {/* Purple separator */}
+      <div className="mt-12 w-full border-t border-purple-600/20 dark:border-purple-900/40" />
     </section>
-    {/* Full-bleed hero image */}
-        <div className="w-full relative aspect-[21/9] rounded-2xl overflow-hidden bg-neutral-100 dark:bg-zinc-900 border border-neutral-200/40 dark:border-zinc-800/80 shadow-sm mb-12">
-          <Image
-            src="/images/Overview_Governance_Intelligence.png"
-            alt="Tarié Governance Intelligence Dashboard"
-            fill
-            priority
-            className="object-cover object-top"
-          />
-        </div>
   )
 }
