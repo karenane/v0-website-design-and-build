@@ -23,9 +23,10 @@ export function TariePageContent() {
           ))}
         </div>
         <p className="text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
+          Africa's first AI-powered governance intelligence infrastructure. 
           Through modernizing governance infrastructure, over 200 million
           people can have direct, modernized channels to influence policies
-          that affect their everyday lives — propose, track, and verify
+          that affect their everyday lives—propose, track, and verify
           development projects for their communities, and communicate with
           their elected government officials through the Tarié Governance
           OS.
@@ -39,7 +40,7 @@ export function TariePageContent() {
         </p>
         <blockquote className="mt-8 border-l-4 border-neutral-900 dark:border-white pl-6 text-2xl italic text-neutral-900 dark:text-white md:text-3xl">
           How can Africans move past the aftermath of colonialism and design
-          governess systems that work for everyone inside them?
+          governance systems that work for everyone inside them?
         </blockquote>
         <div className="mt-12 space-y-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
           <p>
@@ -47,7 +48,7 @@ export function TariePageContent() {
             of bad leaders alone, but because the infrastructure connecting
             citizens to governance was never built. Inherited from a colonial
             era designed for extraction, not participation, this gap has
-            quartered across administrations, parties, and decades. The
+            persisted across administrations, parties, and decades. The
             problem is structural and systemic. So is our solution.
           </p>
           <p>
@@ -66,11 +67,11 @@ export function TariePageContent() {
           The Systems Problem
         </p>
         <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl">
-          A democracy that functions at the top — and is inaudible at the bottom.
+          A democracy that functions at the top—and is inaudible at the bottom.
         </h2>
         <div className="mt-12">
           <p className="text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-            All founding principle states that democracy requires a system that guarantees the people the right to freely determine their own destiny. In Nigeria—Africa's largest democracy with over 240 million people—this promise has not been translated into infrastructure that bridges citizens and their government at any meaningful scale.
+            All founding principles of democracy have the same belief that "democracy requires a system that guarantees the people the right to freely determine their own destiny. In Nigeria—Africa's largest democracy with over 240 million people—this promise has not been translated into infrastructure that bridges citizens and their government at any meaningful scale.
           </p>
           <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
             Nigeria's governance framework was inherited from a colonial administration and remains fundamentally unchanged from colonial-era systems established over 80 years ago—a system deliberately designed to control populations and extract resources, not to serve them or hear them.
