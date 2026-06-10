@@ -18,6 +18,7 @@ export default function TarieWorkPage() {
       
       {/* 3. Floating Action Menu Shell housing your narrative content */}
       <CaseStudyBody>
+        {/* Renders your local text component perfectly without needing an external file import */}
         <TariePageContent /> 
         
         {/* 4. The Sticky Cascading Dashboard Steps */}
