@@ -1,182 +1,100 @@
-'use client'
+"use client";
 
-import React from 'react'
+import React from 'react';
+import Link from 'next/link';
 
-export function TariePageContent() {
+export default function TarieCaseStudy() {
   return (
-    <>
-      {/* Section 1: Overview */}
-      <section id="overview" className="py-24 md:py-32">
-        <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-6 bg-white dark:bg-zinc-900/50 border border-gray-200 dark:border-zinc-800/80 rounded-2xl p-8">
-          {[
-            { value: '240M+', label: "Nigeria's population" },
-            { value: '774', label: 'Local Government Areas' },
-            { value: '35%', label: 'Population under 35' },
-            { value: '8,809', label: 'Wards' },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <p className="text-3xl md:text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
-                {stat.value}
-              </p>
-              <p className="mt-2 text-xs text-neutral-500 dark:text-zinc-400 font-medium">{stat.label}</p>
+    <div className="relative min-h-screen bg-[#FDFBF7] text-[#0A0A0A] font-sans antialiased pb-24 overflow-x-hidden">
+      
+      {/* 1. BACK TO WORK BUTTON & HEADER SECTION */}
+      {/* Enforcing 100px padding layout */}
+      <header className="pt-8 pb-16 px-6 md:px-[100px] max-w-[1440px] mx-auto w-full">
+        
+        {/* Native Next.js Link for instant routing without full page reload */}
+        <Link 
+          href="/work" 
+          className="inline-flex items-center text-xs font-medium uppercase tracking-wider text-[#666666] hover:text-black transition-colors duration-200 mb-12"
+        >
+          ← Back to Work
+        </Link>
+
+        {/* Header Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          
+          {/* Left Column: Title Block */}
+          <div className="lg:col-span-7 space-y-6">
+            <h1 className="text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-black">
+              Tarié — Modernizing Governance Systems for Africa
+            </h1>
+            
+            <div className="space-y-2 text-[#444444] text-base font-medium">
+              <p>Founder • End-to-End Product Designer • Systems Thinker • Design Engineer</p>
+              <p className="text-sm text-[#888888]">2023 – Present</p>
             </div>
-          ))}
-        </div>
-        <p className="text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-          Africa's first AI-powered governance intelligence infrastructure. 
-          Through modernizing governance infrastructure, over 200 million
-          people can have direct, modernized channels to influence policies
-          that affect their everyday lives—propose, track, and verify
-          development projects for their communities, and communicate with
-          their elected government officials through the Tarié Governance
-          OS.
-        </p>
-      </section>
 
-      {/* Section 2: Problem Statement */}
-      <section id="problem" className="py-24 md:py-32">
-        <p className="text-xs uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
-          The Problem
-        </p>
-        <blockquote className="mt-8 border-l-4 border-neutral-900 dark:border-white pl-6 text-2xl italic text-neutral-900 dark:text-white md:text-3xl">
-          How can Africans move past the aftermath of colonialism and design
-          governance systems that work for everyone inside them?
-        </blockquote>
-        <div className="mt-12 space-y-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-          <p>
-            Nigeria&apos;s democratic institutions are failing — not because
-            of bad leaders alone, but because the infrastructure connecting
-            citizens to governance was never built. Inherited from a colonial
-            era designed for extraction, not participation, this gap has
-            persisted across administrations, parties, and decades. The
-            problem is structural and systemic. So is our solution.
-          </p>
-          <p>
-            Growing up in Niger Delta — the oil capital of Nigeria, yet one
-            of its most underdeveloped regions — I saw firsthand how the
-            distance between a local community&apos;s needs and a federal
-            policy office isn&apos;t just miles. It&apos;s a complete absence
-            of functional infrastructure.
-          </p>
-        </div>
-      </section>
-
-      {/* Section 3: The Systems Problem */}
-      <section id="systems" className="py-24 md:py-32">
-        <p className="text-xs uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
-          The Systems Problem
-        </p>
-        <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl">
-          A democracy that functions at the top—and is inaudible at the bottom.
-        </h2>
-        <div className="mt-12">
-          <p className="text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-            All founding principles of democracy have the same belief that "democracy requires a system that guarantees the people the right to freely determine their own destiny. In Nigeria—Africa's largest democracy with over 240 million people—this promise has not been translated into infrastructure that bridges citizens and their government at any meaningful scale.
-          </p>
-          <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-            Nigeria's governance framework was inherited from a colonial administration and remains fundamentally unchanged from colonial-era systems established over 80 years ago—a system deliberately designed to control populations and extract resources, not to serve them or hear them.
-          </p>
-        </div>
-
-        <div className="mt-16 grid gap-12 md:grid-cols-2">
-          {/* The Citizen Problem */}
-          <div className="border-t border-[#E5E5E0] dark:border-zinc-800 pt-12">
-            <p className="text-xs uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
-              The Citizen Problem
-            </p>
-            <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-              While technology has transformed how citizens communicate, work, and access services globally, the architecture linking citizens to their government persists largely untouched. Young Nigerians organize online, access information instantly, and report injustices on social media—yet none of these tools connect them to the institutions responsible for their communities' futures.
-            </p>
-          </div>
-          {/* The Officials Problem */}
-          <div className="border-t border-[#E5E5E0] dark:border-zinc-800 pt-12">
-            <p className="text-xs uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
-              The Officials Problem
-            </p>
-            <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-              Government officials operate within inherited frameworks they were born into— not trained to interrogate or improve them. Redesigning this infrastructure allows individuals to run operational platforms that perform.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 4: The Innovation */}
-      <section id="innovation" className="py-24 md:py-32">
-        <p className="text-xs uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
-          The Innovation
-        </p>
-        <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl">
-          Fixing the root cause by building the layer that was never built.
-        </h2>
-        <div className="mt-12 space-y-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-          <p>
-            Tarié Governance OS is building the first locally-designed unified governance operating system — a Governance Intelligence layer for government agencies and officials, and a Governance Participation layer for citizens.
-          </p>
-        </div>
-
-        <div className="mt-16 grid gap-8 md:grid-cols-2">
-          <div className="rounded-lg border border-[#E5E5E0] dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-8">
-            <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-neutral-900 dark:text-white">
-              Citizen Layer
-            </h3>
-            <ul className="mt-6 space-y-3">
-              {['Report public service failures', 'Propose community development projects', 'Track government accountability'].map((feature) => (
-                <li key={feature} className="flex gap-3">
-                  <span className="text-neutral-600 dark:text-zinc-400">→</span>
-                  <span className="text-[#1A1A1A] dark:text-gray-100">{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-lg border border-[#E5E5E0] dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-8">
-            <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-neutral-900 dark:text-white">
-              Government Intelligence Layer
-            </h3>
-            <ul className="mt-6 space-y-3">
-              {['Real-time civic signal synthesis', 'AI-prioritised issue escalation', 'LGA zone health mapping'].map((feature) => (
-                <li key={feature} className="flex gap-3">
-                  <span className="text-neutral-600 dark:text-zinc-400">→</span>
-                  <span className="text-[#1A1A1A] dark:text-gray-100">{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 5: Ongoing Learning */}
-      <section id="learning" className="py-24 md:py-32">
-        <p className="text-xs uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
-          Ongoing Learning
-        </p>
-        <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl">
-          We&apos;re building in new territory.
-        </h2>
-        <p className="mt-8 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-          Tarié operates in an entirely new terrain. Market positioning continues to evolve — acquisition will involve local channels: radio stations, billboards, community leaders, and grassroots organizing where citizen frustration is highest.
-        </p>
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-3">
-          {[
-            { title: 'Pilot', sub: 'Delta State, 25 LGAs', status: 'Active conversations', color: 'bg-green-500' },
-            { title: 'Fundraising', sub: 'Applying to accelerators', status: 'In progress', color: 'bg-yellow-500' },
-            { title: 'Elections', sub: 'Strategic window entry prep', status: 'Strategic window', color: 'bg-blue-500' },
-          ].map((card) => (
-            <div key={card.title} className="rounded-lg border border-[#E5E5E0] dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6">
-              <div className="flex items-center gap-2 mb-2">
-                <span className={`inline-block size-2 rounded-full ${card.color}`}></span>
-                <p className="text-xs uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
-                  {card.status}
-                </p>
-              </div>
-              <h3 className="text-xl font-bold text-[#1A1A1A] dark:text-white">
-                {card.title}
-              </h3>
-              <p className="mt-2 text-sm text-[#666] dark:text-zinc-400">{card.sub}</p>
+            {/* Status Indicator */}
+            <div className="inline-flex items-center gap-2 bg-[#E6F4EA] text-[#137333] px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide border border-[#CEEAD6]">
+              <span className="w-2 h-2 rounded-full bg-[#1EA64B] animate-pulse"></span>
+              Pilot Active — Delta State, Nigeria
             </div>
-          ))}
+          </div>
+
+          {/* Right Column: Tags */}
+          <div className="lg:col-span-5 space-y-4 lg:pl-8">
+            <h2 className="text-xs font-bold uppercase tracking-widest text-[#888888]">
+              Core Competencies
+            </h2>
+            <div className="flex flex-wrap gap-2">
+              {[
+                "AI for GovTech", "Systems Design", "Product Management", 
+                "Civic Tech", "Design Engineering", "Systems Thinking", "Product Marketing"
+              ].map((skill, index) => (
+                <span 
+                  key={index} 
+                  className="px-4 py-2 border border-[#E0DCD5] rounded-full text-sm font-medium bg-white text-[#444444] shadow-sm hover:border-black transition-colors duration-200"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </div>
+
         </div>
+      </header>
+
+      {/* 2. HERO IMAGE (TRUE FULL BLEED FOR NEXT.JS/V0 Layouts) */}
+      <section className="w-screen relative left-1/2 right-1/2 -translate-x-1/2 m-0 p-0">
+        <img 
+          src="/images/Overview_Governance Intelligence.jpg" 
+          alt="Tarié Governance Intelligence Executive Overview Dashboard" 
+          className="w-full h-auto object-cover object-top max-h-[85vh] shadow-sm"
+        />
       </section>
-    </>
-  )
+
+      {/* 3. CASE STUDY BODY CONTENT */}
+      {/* Restores the 100px padding layout seamlessly below the image */}
+      <main className="mt-20 px-6 md:px-[100px] max-w-[1440px] mx-auto w-full">
+        <div className="max-w-[800px] mx-auto space-y-8">
+          <h2 className="text-3xl font-bold tracking-tight">Overview</h2>
+          <p className="text-lg leading-relaxed text-[#333333]">
+            Tarié introduces real-time systemic intelligence to local governance. By unifying 
+            decentralized civic feeds with predictive AI frameworks, the platform synthesizes complex localized data streams 
+            into actionable administrative signals.
+          </p>
+        </div>
+      </main>
+
+      {/* 4. PERSISTENT FLOATING NAVIGATION BAR */}
+      <nav className="fixed bottom-6 left-1/2 transform -translate-x-1/2 z-50 bg-[#7B2CBF] text-white px-6 py-3 rounded-full shadow-lg flex items-center gap-6 text-sm font-medium border border-[#9D4EDD] max-w-[90vw] overflow-x-auto whitespace-nowrap scrollbar-none">
+        <button className="opacity-100 font-bold px-3 py-1 bg-white text-[#7B2CBF] rounded-full transition-all">Overview</button>
+        <button className="opacity-80 hover:opacity-100 transition-opacity">Problem Statement</button>
+        <button className="opacity-80 hover:opacity-100 transition-opacity">The Systems Problem</button>
+        <button className="opacity-80 hover:opacity-100 transition-opacity">The Innovation</button>
+        <button className="opacity-80 hover:opacity-100 transition-opacity">The Product Flow</button>
+        <button className="opacity-80 hover:opacity-100 transition-opacity">Ongoing Learning</button>
+      </nav>
+
+    </div>
+  );
 }
