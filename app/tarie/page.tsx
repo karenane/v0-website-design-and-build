@@ -13,7 +13,7 @@ import { TariePipelineFlow } from '@/components/tarie-pipeline'
 export default function TarieWorkPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF8F5] dark:bg-[#121212]">
-      {/* 1. Header (Standard Global Navigation) */}
+      {/* 1. Header */}
       <SiteHeader /> 
       
       {/* 2. Full-Bleed Top Banner, Title, Description, and Tags */}
