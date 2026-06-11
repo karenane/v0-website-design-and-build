@@ -1,49 +1,71 @@
-import React from "react"
+"use client"
 
-interface CaseStudyLayoutProps {
+import React, { useState, useEffect } from "react"
+
+interface LayoutProps {
   children: React.ReactNode
 }
 
-export function CaseStudyBody({ children }: CaseStudyLayoutProps) {
+export function CaseStudyBody({ children }: LayoutProps) {
+  const [activeSection, setActiveSection] = useState("overview")
+
   const sections = [
     { id: "overview", label: "Overview" },
     { id: "problem", label: "Problem Statement" },
-    { id: "systems", label: "The Systems Problem" },
+    { id: "systems-problem", label: "The Systems Problem" },
     { id: "innovation", label: "The Innovation" },
-    { id: "bet", label: "The Bet" },
-    { id: "product", label: "The Product" },
-    { id: "mobile", label: "The Mobile App" },
-    { id: "built", label: "What Was Built" },
-    { id: "learning", label: "Ongoing Learning" }
-  ];
+    { id: "the-bet", label: "The Bet" },
+    { id: "the-product", label: "The Product" },
+    { id: "mobile-app", label: "The Mobile App" },
+    { id: "what-was-built", label: "What Was Built" },
+    { id: "ongoing-learning", label: "Ongoing Learning" },
+  ]
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY + 300
+      for (const section of sections) {
+        const el = document.getElementById(section.id)
+        if (el && el.offsetTop <= scrollPosition && el.offsetTop + el.offsetHeight > scrollPosition) {
+          setActiveSection(section.id)
+          break
+        }
+      }
+    }
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    return () => window.removeEventListener("scroll", handleScroll)
+  }, [])
 
   return (
-    <div className="w-full bg-[#FAF8F5] dark:bg-[#121212] text-[#1A1A1A] dark:text-[#F5F5F5] px-6 md:px-12 transition-colors duration-300">
-      <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-12 pt-8 pb-24">
-        
-        {/* Sticky Internal Sub-Navigation Sidebar */}
-        <nav className="hidden lg:block lg:col-span-3 position-sticky top-24 h-fit space-y-1 border-l border-gray-200 dark:border-zinc-800 pl-4">
-          {sections.map((section, idx) => (
+    <div className="w-full bg-[#FAF8F5] dark:bg-[#121212] relative">
+
+      {/* Floating bottom nav */}
+      <div className="fixed bottom-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
+        <nav className="flex items-center gap-1 p-1.5 bg-white/80 dark:bg-black/80 backdrop-blur-xl rounded-full border border-neutral-200/80 dark:border-zinc-800/80 shadow-xl pointer-events-auto max-w-full overflow-x-auto"
+          style={{ scrollbarWidth: "none" }}>
+          {sections.map((sec) => (
             <a
-              key={section.id}
-              href={`#${section.id}`}
-              className={`block py-2 text-sm font-medium transition-all duration-200 hover:text-black dark:hover:text-white
-                ${idx === 0 
-                  ? "text-black dark:text-white font-semibold border-l-2 border-black dark:border-white -ml-[18px] pl-[16px]" 
-                  : "text-neutral-400 dark:text-zinc-500"
+              key={sec.id}
+              href={`#${sec.id}`}
+              className={`px-3.5 py-2 text-xs font-semibold rounded-full whitespace-nowrap transition-all duration-200
+                ${activeSection === sec.id
+                  ? "bg-purple-600 text-white shadow-sm scale-105"
+                  : "text-neutral-600 dark:text-zinc-400 hover:text-neutral-950 dark:hover:text-white"
                 }`}
             >
-              {section.label}
+              {sec.label}
             </a>
           ))}
         </nav>
+      </div>
 
-        {/* Main Content Area: Safely injects ALL sections of your page without modifications */}
-        <main className="col-span-1 lg:col-span-9 space-y-16">
+      {/* Content */}
+      <div className="w-full max-w-[1440px] mx-auto px-6 md:px-12 pt-12 pb-32">
+        <main className="w-full">
           {children}
         </main>
-
       </div>
+
     </div>
   )
 }

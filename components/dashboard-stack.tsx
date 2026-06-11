@@ -1,133 +1,137 @@
-'use client'
+"use client"
 
-import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+import React from "react"
+import Image from "next/image"
+import Link from "next/link"
 
-interface DashboardImage {
-  src: string
-  alt: string
-  overlay: string
-}
-
-const dashboardImages: DashboardImage[] = [
+const screens = [
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence-jNZ4BmlqLnKE68roCT9NQDyslblHLy.png',
-    alt: 'Executive Overview',
-    overlay:
-      'Executive Overview — Governance participation signal across all 25 LGAs, synthesised in real time.',
+    src: "/images/Overview_Governance Intelligence.png",
+    badge: "01 — EXECUTIVE OVERVIEW",
+    caption: "Good morning, Commissioner.",
+    sub: "Civic signal across all 25 LGAs synthesised in real time. Zone status, active reports, and pending responses — at a glance."
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence%20darkmode-31q7VQpE58Pa3Pn2cNwZagL7eaMZYO.png',
-    alt: 'Dark mode',
-    overlay:
-      'Dark mode — Built for late-night governance sessions and field use.',
+    src: "/images/Overview_Governance Intelligence_darkmode.jpg",
+    badge: "02 — DARK MODE",
+    caption: "Built for late-night governance sessions.",
+    sub: "Full dark mode across every screen — designed for field use and low-light operations rooms."
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Citizens%20Reports-VWdOymCseF03ZyxlTWPzHP4pVKaWM2.png',
-    alt: 'Citizen Reports Feed',
-    overlay:
-      'Citizen Reports Feed — Every report, filtered by LGA, ward, category, and AI priority score.',
+    src: "/images/Citizens Reports.png",
+    badge: "03 — CITIZEN REPORTS",
+    caption: "Every report. Every ward.",
+    sub: "60 live citizen submissions filtered by LGA, category, and AI priority score. The full network feed, unfiltered."
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Alerts%20_%20Escalations%20_png-FykEzULOVhDagtbOxer2TRoAWn3AnQ.png',
-    alt: 'Alerts & Escalations',
-    overlay:
-      'Alerts & Escalations — High-priority issues surface automatically before they become crises.',
+    src: "/images/Alerts _ Escalations _png.png",
+    badge: "04 — ALERTS & ESCALATIONS",
+    caption: "8 active. 2 critical.",
+    sub: "High-priority incidents routed to the right department — with severity scores, citizen count, and days unresolved."
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Intelligence%20_%20AI%20Analyst-Rh4aOnjbIt7AsCfQmG4U0kyVoSfbX9.png',
-    alt: 'Tarié Intelligence',
-    overlay:
-      'Tarié Intelligence — An AI analyst that synthesises civic signal and answers questions about any LGA.',
+    src: "/images/Intelligence _ AI Analyst.png",
+    badge: "05 — TARIÉ INTELLIGENCE",
+    caption: "Ask anything about Delta State.",
+    sub: "An AI governance analyst that synthesises the entire citizen network. Query infrastructure gaps, flag red zones, surface hidden patterns."
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Democraphics%20%26%20Participation-jo4X6L1KRT3UQkpKj8cddlpz5j6ZAR.png',
-    alt: 'Demographics & Participation',
-    overlay:
-      'Demographics & Participation — Who is engaging, where, and how often.',
+    src: "/images/Democraphics & Participation.png",
+    badge: "06 — DEMOGRAPHICS & PARTICIPATION",
+    caption: "73.4% civic engagement in 30 days.",
+    sub: "Participation trends mapped by age, gender, and LGA. Top-performing local governments ranked by response rate."
   },
   {
-    src: 'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Project%20Accountability-2RCpmCYxXkyFsOeJXXrwBh4m0nGi7D.png',
-    alt: 'Projects & Discrepancy Tracker',
-    overlay:
-      'Projects & Discrepancy Tracker — Official status vs citizen-reported reality, side by side.',
-  },
+    src: "/images/Project Accountability.png",
+    badge: "07 — PROJECTS & ACCOUNTABILITY",
+    caption: "Official status vs. citizen reality.",
+    sub: "Cross-referencing government project records against what citizens report on the ground. Discrepancies flagged automatically."
+  }
 ]
 
 export function DashboardStack() {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const [visibleIndices, setVisibleIndices] = useState<number[]>([])
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const index = parseInt(entry.target.getAttribute('data-index') || '-1')
-          if (entry.isIntersecting && index !== -1) {
-            setVisibleIndices((prev) => {
-              if (!prev.includes(index)) {
-                return [...prev, index].sort((a, b) => a - b)
-              }
-              return prev
-            })
-          }
-        })
-      },
-      {
-        threshold: 0.2,
-        rootMargin: '100px',
-      }
-    )
-
-    const cards = containerRef.current?.querySelectorAll('[data-index]')
-    cards?.forEach((card) => observer.observe(card))
-
-    return () => {
-      cards?.forEach((card) => observer.unobserve(card))
-    }
-  }, [])
-
   return (
-    <div
-      ref={containerRef}
-      className="relative mx-auto max-w-3xl px-6 py-20 lg:px-10"
-    >
-      <div className="space-y-12">
-        {dashboardImages.map((image, index) => {
-          const isVisible = visibleIndices.includes(index)
-          const totalOffset = index * 60
+    <div className="w-full">
 
-          return (
+      {/* Section header */}
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 pt-20 pb-16">
+        <span className="text-xs font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">
+          The Product
+        </span>
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-neutral-950 dark:text-white mt-2 max-w-2xl">
+          Governance Intelligence Dashboard
+        </h2>
+        <p className="mt-4 text-base text-neutral-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+          A role-specific intelligence layer for federal, state, and local government — delivering AI-synthesised civic signal from Delta State's citizen network.
+        </p>
+      </div>
+
+      {/*
+        CASCADING FULL-BLEED STACK ANIMATION
+        ─────────────────────────────────────
+        Each screen lives in a 220vh scroll container.
+        The card inside is sticky top-0 + h-screen, so it pins to
+        the viewport while the next container scrolls into view.
+        Because z-index increments per card, each new card slides up
+        and covers the previous one — exactly like the Raenest reference.
+        No libraries. Pure CSS sticky + z-index stacking.
+      */}
+      <div className="relative">
+        {screens.map((screen, index) => (
+          <div
+            key={index}
+            style={{ height: "220vh" }}
+            className="relative"
+          >
             <div
-              key={index}
-              data-index={index}
-              style={{
-                transform: isVisible
-                  ? `translateY(${totalOffset}px)`
-                  : `translateY(${totalOffset + 40}px)`,
-                opacity: isVisible ? 1 : 0,
-                transition: 'all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)',
-              }}
-              className="relative overflow-hidden rounded-2xl bg-[#F5F4F0] shadow-lg"
+              className="sticky top-0 h-screen w-full overflow-hidden"
+              style={{ zIndex: 10 + index }}
             >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                width={2480}
-                height={1500}
-                className="h-auto w-full object-cover"
-              />
+              <div className="relative w-full h-full">
+                <Image
+                  src={screen.src}
+                  alt={screen.caption}
+                  fill
+                  className="object-cover object-top"
+                  sizes="100vw"
+                  priority={index === 0}
+                />
 
-              {/* Overlay badge */}
-              <div className="absolute bottom-6 left-6 max-w-xs">
-                <div className="rounded-lg bg-[#1A1209]/85 px-4 py-3 text-sm text-[#F5F0E8]">
-                  {image.overlay}
+                {/* Bottom gradient scrim */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent pointer-events-none" />
+
+                {/* Badge — top left */}
+                <div className="absolute top-8 left-8 md:top-10 md:left-12">
+                  <span className="text-xs font-mono tracking-widest text-white/55 uppercase">
+                    {screen.badge}
+                  </span>
+                </div>
+
+                {/* Counter — top right */}
+                <div className="absolute top-8 right-8 md:top-10 md:right-12">
+                  <span className="text-xs font-mono text-white/35">
+                    {String(index + 1).padStart(2, "0")} / {String(screens.length).padStart(2, "0")}
+                  </span>
+                </div>
+
+                {/* Caption — bottom left */}
+                <div className="absolute bottom-10 left-8 md:bottom-14 md:left-12 max-w-lg">
+                  <p className="text-2xl md:text-3xl font-bold text-white leading-tight mb-2">
+                    {screen.caption}
+                  </p>
+                  <p className="text-sm md:text-base text-white/65 leading-relaxed">
+                    {screen.sub}
+                  </p>
                 </div>
               </div>
             </div>
-          )
-        })}
+          </div>
+        ))}
       </div>
+
+      {/* Breathing room after stack */}
+      <div className="h-24 bg-[#FAF8F5] dark:bg-[#121212]" />
+
     </div>
   )
 }

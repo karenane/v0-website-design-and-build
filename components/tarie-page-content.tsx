@@ -101,10 +101,9 @@ export function TariePageContent() {
       </section>
 
       {/* ─── Full-bleed: Governance Intelligence Dashboard (light mode) ─── */}
-      {/* Hosted asset — swap to /images/tarie/... if a local copy is added to public/ */}
       <FullBleed className="my-10 md:my-14">
         <img
-          src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence-jNZ4BmlqLnKE68roCT9NQDyslblHLy.png"
+          src="/images/Overview_Governance_Intelligence.png"
           alt="Tarié Governance Intelligence Dashboard — Overview, light mode"
           className="w-full h-auto block"
         />
