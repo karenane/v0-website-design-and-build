@@ -281,7 +281,7 @@ function TariePageContent() {
             <TariePipelineFlow />
           </div>
         </ProseSection>
-      </section>
+git push      </section>
 
       <section id="learning" className="py-24 md:py-32">
         <ProseSection>
