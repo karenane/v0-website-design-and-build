@@ -1,11 +1,22 @@
 'use client'
 
-import React from 'react'
+import React, { lazy, Suspense } from 'react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { TarieHero } from '@/components/tarie-hero'
 import { CaseStudyBody } from '@/components/tarie-body'
-import { TariePipelineFlow } from '@/components/tarie-pipeline'
+
+// Omni export protection — tries all common naming patterns
+const TariePipelineFlow = lazy(() =>
+  import('@/components/TariePipeline')
+    .catch(() => import('@/components/tarie-pipeline'))
+    .catch(() => import('@/components/Tarie-Pipeline'))
+    .catch(() => import('@/components/tariepipeline'))
+    .catch(() => import('@/components/TariePipelineFlow'))
+    .then((mod) => ({
+      default: mod.TariePipelineFlow ?? mod.default,
+    }))
+)
 
 function ProseSection({
   children,
@@ -277,7 +288,9 @@ function TariePageContent() {
           </div>
 
           <div className="mt-16">
-            <TariePipelineFlow />
+            <Suspense fallback={<div className="h-32" />}>
+              <TariePipelineFlow />
+            </Suspense>
           </div>
         </ProseSection>
       </section>
