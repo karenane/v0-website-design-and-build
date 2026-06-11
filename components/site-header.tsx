@@ -12,6 +12,12 @@ export function SiteHeader() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
 
+  // Hide the top nav on individual case study pages (/work/*, but not /work):
+  // they have their own ← back link + floating section tabs
+  if (pathname.startsWith('/work/') && pathname !== '/work') {
+    return null
+  }
+
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/85 backdrop-blur-md">
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-6 lg:px-10">

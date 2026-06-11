@@ -1,59 +1,80 @@
-import React from "react"
+'use client'
+
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
+import { ArrowLeft } from 'lucide-react'
+
+// Must mirror the section ids rendered by TariePageContent
+const sections = [
+  { id: 'overview',   label: 'Overview' },
+  { id: 'problem',    label: 'Problem Statement' },
+  { id: 'systems',    label: 'The Systems Problem' },
+  { id: 'innovation', label: 'The Innovation' },
+  { id: 'learning',   label: 'Ongoing Learning' },
+]
 
 export function TarieHero() {
+  const [active, setActive] = useState('overview')
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id)
+        })
+      },
+      // Trigger when a section heading crosses the upper third of the viewport
+      { rootMargin: '-15% 0px -70% 0px' },
+    )
+
+    sections.forEach(({ id }) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+
+    return () => observer.disconnect()
+  }, [])
+
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }
+
   return (
-    <section className="w-full bg-[#FAF8F5] dark:bg-[#121212] text-[#1A1A1A] dark:text-[#F5F5F5] pt-12 pb-6 transition-colors duration-300">
-      <div className="mx-auto max-w-7xl px-6 md:px-12">
-        
-        {/* Desktop Split / Mobile Stacked Hero Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Column Area: Restoring the Missing Title */}
-          <div className="lg:col-span-7 space-y-4">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-neutral-900 dark:text-white leading-[1.1]">
-              Tarié — Modernizing Governance Systems for Africa
-            </h1>
-            <p className="text-lg md:text-xl text-neutral-600 dark:text-zinc-400 max-w-2xl font-medium leading-relaxed">
-              Through modernizing governance infrastructure, over 200 million people can have direct, modernized channels to influence policies that affect their everyday lives.
-            </p>
-          </div>
+    <div className="sticky top-0 z-50 border-b border-[#E5E3DF] dark:border-zinc-800
+                    bg-[#FAF8F5]/90 dark:bg-[#121212]/90 backdrop-blur-md
+                    transition-colors duration-300">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-5 px-6 md:px-8
+                      overflow-x-auto hide-scrollbar">
+        <Link
+          href="/work"
+          className="flex flex-shrink-0 items-center gap-2 font-mono text-[11px]
+                     tracking-[0.18em] uppercase text-[#888] transition-colors
+                     hover:text-[#1A1A1A] dark:text-zinc-500 dark:hover:text-white"
+        >
+          <ArrowLeft className="size-3.5" />
+          Back to Work
+        </Link>
 
-          {/* Right Column: Metadata & Interactive Tags Group */}
-          <div className="lg:col-span-5 space-y-6 lg:pl-6 pt-2">
-            {/* Meta Grid */}
-            <div className="grid grid-cols-2 gap-y-4 gap-x-6 text-sm border-b border-gray-200 dark:border-zinc-800 pb-6">
-              <div>
-                <span className="block text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-zinc-500 mb-1">Role</span>
-                <span className="font-medium">Founder & Designer</span>
-              </div>
-              <div>
-                <span className="block text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-zinc-500 mb-1">Timeline</span>
-                <span className="font-medium">2023 – Present</span>
-              </div>
-              <div className="col-span-2">
-                <span className="block text-xs font-semibold tracking-wider uppercase text-neutral-400 dark:text-zinc-500 mb-1">Status</span>
-                <div className="flex items-center gap-2 mt-1">
-                  <span className="w-2 h-2 rounded-full bg-emerald-500" />
-                  <span className="font-medium text-emerald-600 dark:text-emerald-400 text-sm">Pilot Active — Delta State, Nigeria</span>
-                </div>
-              </div>
-            </div>
+        <span className="h-4 w-px flex-shrink-0 bg-[#E5E3DF] dark:bg-zinc-800" />
 
-            {/* Sub-Page Navigation Tags Cloud */}
-            <div className="flex flex-wrap gap-2">
-              {["AI for GovTech", "Systems Design", "Product Management", "Civic Tech", "Design Engineering", "Systems Thinking"].map((tag, i) => (
-                <span 
-                  key={i} 
-                  className="px-3.5 py-1.5 bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 text-xs font-medium rounded-full shadow-sm"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-
-        </div>
+        <nav aria-label="Case study sections" className="flex items-center gap-1">
+          {sections.map((section) => (
+            <button
+              key={section.id}
+              type="button"
+              onClick={() => scrollToSection(section.id)}
+              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium
+                          transition-colors ${
+                            active === section.id
+                              ? 'bg-[#7C3AED]/[0.08] text-[#7C3AED]'
+                              : 'text-[#888] hover:text-[#1A1A1A] dark:text-zinc-500 dark:hover:text-white'
+                          }`}
+            >
+              {section.label}
+            </button>
+          ))}
+        </nav>
       </div>
-    </section>
+    </div>
   )
 }
