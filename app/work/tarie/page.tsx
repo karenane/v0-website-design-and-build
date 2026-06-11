@@ -35,29 +35,65 @@ function FullBleed({
   );
 }
 
-export default function TarieWorkPage() {
-  return (
-    <div className="flex min-h-screen flex-col bg-[#FAF8F5] dark:bg-[#121212]">
-      {/* 1. Header (No double-nav confusion) */}
-      <SiteHeader /> 
-      
-      {/* 2. Full-Bleed Top Banner, Title, Description, and Tags */}
-      <TarieHero /> 
-      
-      {/* 3. Floating Action Menu Shell housing your narrative content */}
-      <CaseStudyBody>
-        {/* This calls the local function below directly—no missing file errors! */}
-        <TariePageContent /> 
-        
-        {/* 4. The Sticky Cascading Dashboard Steps */}
-        <TariePipelineFlow /> 
-      </CaseStudyBody>
+{/* ─── OVERVIEW: Two-column header (Image 4 layout reference) ─── */}
+<section id="overview" className="pt-16 pb-12">
+  <ProseSection>
+    {/* Thin rule above */}
+    <div className="border-t border-[#E5E3DF] pt-8 md:pt-10">
+      <div className="flex flex-col md:grid md:grid-cols-[200px_1fr] gap-8 md:gap-14">
 
-      {/* 5. Footer */}
-      <SiteFooter /> 
+        {/* Left column — metadata */}
+        <div className="flex flex-col gap-4 pt-1">
+          <span className="font-mono text-[11px] tracking-[0.18em] text-[#7C3AED] uppercase">
+            01 / Ventures
+          </span>
+          <span className="text-sm text-[#888] font-normal">2023 – Present</span>
+          <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full
+                           bg-emerald-50 border border-emerald-200
+                           text-emerald-700 text-xs font-medium w-fit">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 flex-shrink-0" />
+            Pilot Active — Delta State, Nigeria
+          </span>
+        </div>
+
+        {/* Right column — title, roles, tags */}
+        <div className="flex flex-col gap-7">
+          <h1 className="text-[2.6rem] md:text-5xl lg:text-[3.4rem] font-bold
+                         text-[#0A0A0A] leading-[1.06] tracking-tight">
+            Tarié — Modernizing Governance Systems for Africa
+          </h1>
+          <p className="text-[15px] text-[#888] font-normal leading-relaxed">
+            Founder · End-to-End Product Designer · Systems Thinker · Design Engineer
+          </p>
+          <div className="flex flex-col gap-3">
+            <span className="font-mono text-[10px] tracking-[0.2em] text-[#ABABAB] uppercase">
+              Core Competencies
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {[
+                'AI for GovTech',
+                'Systems Design',
+                'Product Management',
+                'Gov Tech',
+                'Design Engineering',
+                'Systems Thinking',
+                'Product Marketing',
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="px-3 py-1 rounded-full border border-[#7C3AED]/25
+                             text-[#7C3AED] text-xs font-medium bg-[#7C3AED]/[0.03]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  )
-}
+  </ProseSection>
+</section>
 
 function TariePageContent() {
   return (
@@ -65,18 +101,7 @@ function TariePageContent() {
       {/* Section 1: Overview */}
       <section id="overview" className="py-24 md:py-32">
         <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-6 bg-white dark:bg-zinc-900/50 border border-gray-200 dark:border-zinc-800/80 rounded-2xl p-8">
-          {[
-            { value: '240M+', label: "Nigeria's population" },
-            { value: '774', label: 'Local Government Areas' },
-            { value: '35%', label: 'Population under 35' },
-            { value: '8,809', label: 'Wards' },
-          ].map((stat) => (
-            <div key={stat.label}>
-              <p className="text-3xl md:text-4xl font-extrabold tracking-tight text-neutral-900 dark:text-white">
-                {stat.value}
-              </p>
-              <p className="mt-2 text-xs text-neutral-500 dark:text-zinc-400 font-medium">{stat.label}</p>
-            </div>
+
           ))}
         </div>
         <p className="text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
@@ -88,6 +113,36 @@ function TariePageContent() {
           OS.
         </p>
       </section>
+      {/* ─── FULL-BLEED: Governance Intelligence Dashboard (light mode) ─── */}
+{/* This sits between the overview section and the AI text section. */}
+{/* No side margins — full viewport width like other dashboard images on the page */}
+<FullBleed className="my-10 md:my-14">
+  <img
+    src="/images/tarie/governance-intelligence-dashboard-light.png"
+    alt="Tarié Governance Intelligence Dashboard — Overview, light mode"
+    className="w-full h-auto block"
+  />
+</FullBleed>
+{/* ─── CENTERED TEXT SECTION: AI infrastructure statement ─── */}
+{/* Dark background section, center-aligned, styled after Image 6 reference */}
+<section className="py-20 md:py-28 bg-[#17120E]">
+  <div className="max-w-[620px] mx-auto px-6 md:px-8 text-center">
+    <p className="text-[#7C3AED] font-mono text-[11px] tracking-[0.22em] uppercase mb-7">
+      What We Built
+    </p>
+    <h2 className="text-[1.85rem] md:text-4xl lg:text-[2.75rem] font-bold
+                   text-[#F5F0E8] leading-[1.1] tracking-tight mb-8">
+      Africa's first AI-powered governance intelligence infrastructure.
+    </h2>
+    <p className="text-[15px] md:text-base text-[#9B9590] leading-[1.75]">
+      AI isn't a feature — it's built into the system. Through modernizing governance
+      infrastructure, over 200 million people can have direct, modernized channels to
+      influence policies that affect their everyday lives — propose, track, and verify
+      development projects for their communities, and communicate with their elected
+      government officials through the Tarié Governance OS.
+    </p>
+  </div>
+</section>
 
       {/* Section 2: Problem Statement */}
       <section id="problem" className="py-24 md:py-32">
@@ -98,9 +153,30 @@ function TariePageContent() {
           How can Africans move past the aftermath of colonialism and design
           governance systems that work for everyone inside them?
         </blockquote>
+<div className="mt-10 mb-2">
+  <div className="rounded-2xl border border-[#E8E5E0] bg-white px-6 py-7 md:px-8 md:py-8">
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-4">
+      {[
+        { value: '240M+', label: "Nigeria's population" },
+        { value: '774',   label: 'Local Government Areas' },
+        { value: '35%',   label: 'Population under 35' },
+        { value: '8,809', label: 'Wards across Nigeria' },
+      ].map(({ value, label }) => (
+        <div key={value} className="flex flex-col gap-1">
+          <span className="text-2xl md:text-[1.75rem] font-bold text-[#0A0A0A] tracking-tight">
+            {value}
+          </span>
+          <span className="text-[13px] text-[#999] font-normal leading-snug">
+            {label}
+          </span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
         <div className="mt-12 space-y-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
           <p>
-            Nigeria&apos;s democratic institutions are failing — not because
+            Nigeria's democratic institutions are failing — not because
             of bad leaders alone, but because the infrastructure connecting
             citizens to governance was never built. Inherited from a colonial
             era designed for extraction, not participation, this gap has
@@ -110,8 +186,8 @@ function TariePageContent() {
           <p>
             Growing up in Niger Delta — the oil capital of Nigeria, yet one
             of its most underdeveloped regions — I saw firsthand how the
-            distance between a local community&apos;s needs and a federal
-            policy office isn&apos;t just miles. It&apos;s a complete absence
+            distance between a local community's needs and a federal
+            policy office isn't just miles. It's a complete absence
             of functional infrastructure.
           </p>
         </div>
@@ -119,6 +195,7 @@ function TariePageContent() {
 
       {/* Section 3: The Systems Problem */}
       <section id="systems" className="py-24 md:py-32">
+        <ProseSection></ProseSection>
         <p className="text-xs uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
           The Systems Problem
         </p>
@@ -206,7 +283,7 @@ function TariePageContent() {
           Ongoing Learning
         </p>
         <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl">
-          We&apos;re building in new territory.
+          We're building in new territory.
         </h2>
         <p className="mt-8 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
           Tarié operates in an entirely new terrain. Market positioning continues to evolve — acquisition will involve local channels: radio stations, billboards, community leaders, and grassroots organizing where citizen frustration is highest.
@@ -233,6 +310,7 @@ function TariePageContent() {
           ))}
         </div>
       </section>
+       </ProseSection>
     </>
   )
 }
