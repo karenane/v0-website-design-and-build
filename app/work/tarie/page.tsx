@@ -278,9 +278,7 @@ function TariePageContent() {
           </div>
 
           <div className="mt-16">
-            <Suspense fallback={<div className="h-32" />}>
-              <TariePipelineFlow />
-            </Suspense>
+            <TariePipelineFlow />
           </div>
         </ProseSection>
       </section>
