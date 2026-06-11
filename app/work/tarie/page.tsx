@@ -1,22 +1,12 @@
 'use client'
 
-import React, { lazy, Suspense } from 'react'
+import React from 'react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { TarieHero } from '@/components/tarie-hero'
 import { CaseStudyBody } from '@/components/tarie-body'
 
-// Omni export protection — tries all common naming patterns
-const TariePipelineFlow = lazy(() =>
-  import('@/components/TariePipeline')
-    .catch(() => import('@/components/tarie-pipeline'))
-    .catch(() => import('@/components/Tarie-Pipeline'))
-    .catch(() => import('@/components/tariepipeline'))
-    .catch(() => import('@/components/TariePipelineFlow'))
-    .then((mod) => ({
-      default: mod.TariePipelineFlow ?? mod.default,
-    }))
-)
+import { TariePipelineFlow } from '@/components/tarie-pipeline'
 
 function ProseSection({
   children,
