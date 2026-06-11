@@ -103,7 +103,7 @@ export function TariePageContent() {
       {/* ─── Full-bleed: Governance Intelligence Dashboard (light mode) ─── */}
       <FullBleed className="my-10 md:my-14">
         <img
-          src="/images/Overview_Governance_Intelligence.png"
+          src="/images/Overview_Governance Intelligence.png"
           alt="Tarié Governance Intelligence Dashboard — Overview, light mode"
           className="w-full h-auto block"
         />
