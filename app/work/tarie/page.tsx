@@ -7,6 +7,34 @@ import { TarieHero } from '@/components/tarie-hero'
 import { CaseStudyBody } from '@/components/tarie-body'
 import { TariePipelineFlow } from '@/components/tarie-pipeline'
 
+function ProseSection({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`max-w-[720px] mx-auto px-6 md:px-8 ${className}`}>
+      {children}
+    </div>
+  );
+}
+
+function FullBleed({
+  children,
+  className = '',
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={`w-full overflow-hidden ${className}`}>
+      {children}
+    </div>
+  );
+}
+
 export default function TarieWorkPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF8F5] dark:bg-[#121212]">
