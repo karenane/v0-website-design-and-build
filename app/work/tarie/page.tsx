@@ -6,7 +6,6 @@ import { SiteFooter } from '@/components/site-footer'
 import { TarieHero } from '@/components/tarie-hero'
 import { CaseStudyBody } from '@/components/tarie-body'
 import { TariePipelineFlow } from '@/components/tarie-pipeline'
-
 function ProseSection({
   children,
   className = '',
