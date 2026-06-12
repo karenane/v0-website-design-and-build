@@ -14,32 +14,38 @@ export type SocialLink = {
   label: string
   href: string
   handle: string
-  icon: 'x' | 'linkedin' | 'medium' | 'instagram'
+  icon: 'x' | 'linkedin' | 'medium' | 'instagram' | 'substack'
 }
 
 export const socialLinks: SocialLink[] = [
   {
-    label: 'X',
-    href: 'https://x.com/kareniyakoregha',
-    handle: '@kareniyakoregha',
-    icon: 'x',
-  },
-  {
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/kareniyakoregha',
-    handle: 'in/kareniyakoregha',
+    href: 'https://www.linkedin.com/in/karen-e-iyakoregha-153813188/',
+    handle: 'in/karen-e-iyakoregha',
     icon: 'linkedin',
   },
   {
+    label: 'X',
+    href: 'https://x.com/karenane_i',
+    handle: '@karenane_i',
+    icon: 'x',
+  },
+  {
+    label: 'Substack',
+    href: 'https://substack.com/@karenane',
+    handle: '@karenane',
+    icon: 'substack',
+  },
+  {
     label: 'Medium',
-    href: 'https://medium.com/@kareniyakoregha',
-    handle: '@kareniyakoregha',
+    href: 'https://karenane.medium.com/',
+    handle: '@karenane',
     icon: 'medium',
   },
   {
     label: 'Instagram',
-    href: 'https://www.instagram.com/kareniyakoregha',
-    handle: '@kareniyakoregha',
+    href: 'https://www.instagram.com/karenane_/',
+    handle: '@karenane_',
     icon: 'instagram',
   },
 ]
