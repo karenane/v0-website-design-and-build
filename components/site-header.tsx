@@ -47,6 +47,12 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/contact"
+            className="hidden items-center rounded-full bg-primary px-5 py-2 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 md:inline-flex"
+          >
+            Invite me to speak
+          </Link>
           <ThemeToggle />
           <button
             type="button"
@@ -77,6 +83,13 @@ export function SiteHeader() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/contact"
+              onClick={() => setOpen(false)}
+              className="mt-3 inline-flex w-fit items-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+            >
+              Invite me to speak
+            </Link>
           </div>
         </div>
       )}
