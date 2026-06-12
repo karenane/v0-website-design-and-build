@@ -390,53 +390,6 @@ export const founderProjects: FounderProject[] = [
   },
 ]
 
-export type Appearance = {
-  type: string
-  title: string
-  detail: string
-}
-
-export const appearances: Appearance[] = [
-  {
-    type: 'Conference',
-    title: 'Designing for Civic Trust',
-    detail: 'How product design rebuilds the relationship between citizens and the state.',
-  },
-  {
-    type: 'Panel',
-    title: 'African Systems Thinking',
-    detail: 'Why inherited governance architecture fails — and what to build instead.',
-  },
-  {
-    type: 'Podcast',
-    title: 'Building Govtech from 0→1',
-    detail: 'Lessons from founding an AI governance platform in an emerging market.',
-  },
-  {
-    type: 'Keynote',
-    title: 'Scaling Products in Hard Markets',
-    detail: 'Designing for 10M+ users across fintech, crypto, and automotive.',
-  },
-  {
-    type: 'Workshop',
-    title: 'AI for Public Systems',
-    detail: 'A hands-on session on applying AI to governance intelligence.',
-  },
-  {
-    type: 'Fireside',
-    title: 'The Changemaker Path',
-    detail: 'From the Niger Delta to building for the whole continent.',
-  },
-]
-
-export const speakingTopics = [
-  'Governance Design',
-  'Civic Technology',
-  'African Systems Thinking',
-  'AI Product Strategy',
-  'Building Products That Challenge Structural Failures',
-]
-
 export const techStack = [
   { name: 'Figma', domain: 'figma.com' },
   { name: 'Framer', domain: 'framer.com' },
