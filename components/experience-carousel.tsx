@@ -7,22 +7,20 @@ import { earlierWork } from '@/lib/site-data'
 
 const ORDER = ['punterclash', 'kuda', 'bundle', 'invygo', 'andela', 'gooddeeds']
 
-/* Company logos stand in for the company name on each card. Good Deeds has
-   no logo asset, so its card falls back to a text name. bundle.png is a
-   broken crop, so the merged card leads with the Binance mark (rendered
-   larger via its size override). */
-const LOGOS: Record<string, { src: string; name: string; size?: string }[]> = {
-  punterclash: [{ src: '/logos/punterclash.png', name: 'PunterClash' }],
-  kuda: [{ src: '/logos/kuda.png', name: 'Kuda' }],
-  bundle: [
-    {
-      src: '/logos/binance.png',
-      name: 'Bundle × Binance',
-      size: 'h-12 max-w-[210px]',
-    },
+/* Company logos stand in for the company name on each card. Heights are
+   tuned per asset so every mark reads at the same optical size as the
+   Binance one (binance.png carries baked-in padding; the full-bleed
+   wordmarks don't). Good Deeds has no logo asset, so its card falls back
+   to a text name. bundle.png is a broken crop, so the merged card leads
+   with the Binance mark. */
+const LOGOS: Record<string, { src: string; name: string; size: string }[]> = {
+  punterclash: [
+    { src: '/logos/punterclash.png', name: 'PunterClash', size: 'h-9' },
   ],
-  andela: [{ src: '/logos/andela.png', name: 'Andela' }],
-  invygo: [{ src: '/logos/invygo.png', name: 'Invygo' }],
+  kuda: [{ src: '/logos/kuda.png', name: 'Kuda', size: 'h-7' }],
+  bundle: [{ src: '/logos/binance.png', name: 'Bundle × Binance', size: 'h-12' }],
+  andela: [{ src: '/logos/andela.png', name: 'Andela', size: 'h-8' }],
+  invygo: [{ src: '/logos/invygo.png', name: 'Invygo', size: 'h-8' }],
 }
 
 const projects = ORDER.map((id) =>
@@ -114,11 +112,11 @@ export function ExperienceCarousel() {
           <article
             key={project.id}
             data-card
-            className="flex w-[400px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card sm:w-[460px]"
+            className="flex w-[400px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:w-[460px]"
           >
             <div className="flex flex-1 flex-col px-6 py-6">
               {LOGOS[project.id] ? (
-                <div className="flex items-center justify-between gap-3">
+                <div className="flex h-12 items-center justify-between gap-3">
                   <h3 className="flex items-center gap-3">
                     {LOGOS[project.id].map((logo) => (
                       <Image
@@ -127,7 +125,7 @@ export function ExperienceCarousel() {
                         alt={`${logo.name} logo`}
                         width={200}
                         height={60}
-                        className={`${logo.size ?? 'h-8 max-w-[150px]'} w-auto object-contain dark:rounded-md dark:bg-primary dark:p-1`}
+                        className={`${logo.size} w-auto max-w-[210px] object-contain dark:rounded-md dark:bg-primary dark:p-1`}
                       />
                     ))}
                     <span className="sr-only">{project.company}</span>
@@ -137,8 +135,8 @@ export function ExperienceCarousel() {
                   </span>
                 </div>
               ) : (
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-heading text-lg font-bold tracking-tight text-foreground">
+                <div className="flex h-12 items-center justify-between gap-3">
+                  <h3 className="font-heading text-2xl font-bold tracking-tight text-foreground">
                     {project.company}
                   </h3>
                   <span className="shrink-0 text-xs text-muted-foreground">
@@ -147,30 +145,44 @@ export function ExperienceCarousel() {
                 </div>
               )}
 
-              <span className="mt-3 inline-flex w-fit rounded-full bg-secondary px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-secondary-foreground">
-                {project.title}
-              </span>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span className="inline-flex w-fit rounded-full bg-secondary px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-secondary-foreground">
+                  {project.title}
+                </span>
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
 
               <p className="mt-4 text-pretty text-sm font-medium leading-relaxed text-foreground">
                 {project.oneLiner}
               </p>
 
-              <div className="mt-4 space-y-2 text-sm leading-relaxed">
-                <p className="text-muted-foreground">
-                  <span className="font-medium text-foreground/70">
-                    Challenge —{' '}
-                  </span>
-                  {project.challenge}
-                </p>
-                <p className="text-muted-foreground">
-                  <span className="font-medium text-foreground/70">
-                    Solution —{' '}
-                  </span>
-                  {project.solution}
-                </p>
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-border bg-secondary/40 p-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    Challenge
+                  </p>
+                  <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                    {project.challenge}
+                  </p>
+                </div>
+                <div className="rounded-xl border border-border bg-secondary/40 p-4">
+                  <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
+                    Solution
+                  </p>
+                  <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
+                    {project.solution}
+                  </p>
+                </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap gap-x-6 gap-y-4">
+              <div className="mt-auto flex flex-wrap gap-x-6 gap-y-4 pt-6">
                 {project.stats.map((stat) => (
                   <div key={stat.label} className="max-w-[150px]">
                     <p className="font-heading text-xl font-bold leading-none text-foreground">
@@ -180,17 +192,6 @@ export function ExperienceCarousel() {
                       {stat.label}
                     </p>
                   </div>
-                ))}
-              </div>
-
-              <div className="mt-auto flex flex-wrap gap-2 pt-6">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
-                  >
-                    {tag}
-                  </span>
                 ))}
               </div>
             </div>
