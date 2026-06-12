@@ -5,11 +5,9 @@ export type Logo = {
 
 /* Individual company logos cropped from the brand strip */
 export const companyLogos: Logo[] = [
-  { name: 'PunterClash', src: '/logos/punterclash.png' },
   { name: 'Kuda', src: '/logos/kuda.png' },
-  { name: 'Bundle', src: '/logos/bundle.png' },
-  { name: 'Andela', src: '/logos/andela.png' },
   { name: 'Binance', src: '/logos/binance.png' },
+  { name: 'Andela', src: '/logos/andela.png' },
 ]
 
 export type SocialLink = {
@@ -114,32 +112,11 @@ export const earlierWork: WorkProject[] = [
   },
   {
     id: 'bundle',
-    company: 'Bundle',
-    year: '2021 – 2022',
+    company: 'Bundle × Binance',
+    year: '2022',
     title: 'Lead Product Designer',
     oneLiner:
-      'Building the social and web layer for crypto — navigating regulatory crisis and going global.',
-    challenge:
-      'CBN crypto ban pulled Bundle from Nigerian app stores, halting growth for 541,311 users overnight.',
-    solution:
-      'Led end-to-end design of the Bundle Web App and P2P fiat payment system, enabling access in restricted markets and global expansion.',
-    stats: [
-      { value: '788,555+', label: 'users' },
-      { value: '106', label: 'countries' },
-      { value: '36', label: 'markets' },
-    ],
-    tags: ['Web3', 'Crypto', 'Fintech', 'Growth'],
-    image:
-      'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bundle-TjtqXysDZyn8qgo4zRtah1II9FoSwB.png',
-    wide: true,
-  },
-  {
-    id: 'binance',
-    company: 'Binance',
-    year: '2021 – 2022',
-    title: 'Lead Product Designer',
-    oneLiner:
-      'Building the social and web layer for crypto — navigating regulatory crisis and going global. (Bundle was acquired by Binance.)',
+      'A start-up that offers a secure way for customers to buy and sell cryptocurrency by making the process simple and user-friendly for everyone.',
     challenge:
       'CBN crypto ban pulled Bundle from Nigerian app stores, halting growth for 541,311 users overnight.',
     solution:
@@ -152,11 +129,12 @@ export const earlierWork: WorkProject[] = [
     tags: ['Web3', 'Crypto', 'Fintech', 'Growth'],
     image:
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/bundle-TjtqXysDZyn8qgo4zRtah1II9FoSwB.png',
+    wide: true,
   },
   {
     id: 'invygo',
     company: 'Invygo',
-    year: '2022 – 2023',
+    year: '2023',
     title: 'Senior Product Designer',
     oneLiner:
       'Data-driven design for a car subscription platform across UAE and KSA.',
@@ -206,6 +184,24 @@ export const earlierWork: WorkProject[] = [
     image:
       'https://hebbkx1anhila5yf.public.blob.vercel-storage.com/image-51O5GKx78SbERr4tTsWPhDvg083tWC.png',
     wide: true,
+  },
+  {
+    id: 'gooddeeds',
+    company: 'Good Deeds',
+    year: '2024 – 2025',
+    title: 'Lead Product Manager',
+    oneLiner:
+      "Transforming a founder's vision into an actionable 0→1 strategy for a social impact platform.",
+    challenge:
+      'An ambitious vision for connecting help-givers and help-seekers — with no product definition, roadmap, or operating model to build from.',
+    solution:
+      'Defined the 0→1 roadmap and revenue projections using Lean UX, architected the full information architecture and user flows, and established match-systems, automated moderation policies, and seasonal optimization frameworks for high-volume traffic.',
+    stats: [
+      { value: '0→1', label: 'product strategy & roadmap' },
+      { value: '2-sided', label: 'help-giver / help-seeker matching' },
+    ],
+    tags: ['Social Impact', 'Product Strategy', 'Lean UX', '0→1'],
+    image: '/placeholder.svg',
   },
   {
     id: 'onecard',

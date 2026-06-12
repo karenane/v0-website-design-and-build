@@ -43,7 +43,7 @@ export function CaseStudyBody({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="w-full bg-[#FAF8F5] dark:bg-[#121212] relative transition-colors duration-300">
+    <div className="w-full bg-background relative transition-colors duration-300">
 
       {/* Floating bottom section nav */}
       <div className="fixed bottom-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">

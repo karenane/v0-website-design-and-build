@@ -8,15 +8,14 @@ type FeaturedProject = {
   description: string
   tags: string[]
   href: string
-  meta?: string
 }
 
 const tarie: FeaturedProject = {
   company: 'Tarié',
-  title: "Africa's first citizen-government digital system, powered by AI",
+  title: 'Governance Intelligence',
   description:
-    'Governance Intelligence — a two-sided platform pairing a citizen app with an AI-powered government dashboard, designed and built from zero.',
-  tags: ['Govtech', 'AI', 'Civic', '0→1'],
+    "Africa's first citizen-government modernized governance system. A two-sided platform pairing a citizen app with an AI-powered government intelligence interface.",
+  tags: ['Govtech', 'Systems Design', 'Design Engineering', '0→1 Strategy'],
   href: '/work/tarie',
 }
 
@@ -27,7 +26,6 @@ const comms: FeaturedProject = {
     'A 0→1 venture building the infrastructure layer for African entertainment — from product vision to brand and go-to-market.',
   tags: ['Entertainment', 'Infrastructure', '0→1'],
   href: '/work/comms',
-  meta: 'ACTIVE · FOUNDER & CEO',
 }
 
 function ReadMore() {
@@ -56,8 +54,8 @@ function Tags({ tags }: { tags: string[] }) {
 
 export function FeaturedWork() {
   return (
-    <section className="bg-background py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+    <section className="bg-background py-20 lg:py-24">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="flex flex-col gap-4">
           <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
             Case studies
@@ -67,7 +65,7 @@ export function FeaturedWork() {
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14">
           {/* Tarié */}
           <Link
             href={tarie.href}
@@ -81,18 +79,8 @@ export function FeaturedWork() {
                 sizes="(max-width: 768px) 100vw, 50vw"
                 className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
               />
-              {/* Floating frosted caption badge */}
-              <div className="absolute bottom-4 left-4 max-w-[78%] rounded-xl border border-white/20 bg-foreground/65 px-4 py-3 shadow-lg backdrop-blur-md">
-                <p className="font-heading text-sm font-semibold leading-tight text-background">
-                  Tarié Governance Intelligence
-                </p>
-                <p className="mt-1 text-xs leading-snug text-background/80">
-                  Africa&apos;s first citizen-government digital system, powered
-                  by AI
-                </p>
-              </div>
             </div>
-            <div className="flex flex-1 flex-col p-6 lg:p-8">
+            <div className="flex flex-1 flex-col p-5 lg:p-6">
               <span className="text-sm font-semibold text-foreground">
                 {tarie.company}
               </span>
@@ -125,7 +113,7 @@ export function FeaturedWork() {
                 className="h-auto w-1/2 max-w-[260px] object-contain transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
-            <div className="flex flex-1 flex-col p-6 lg:p-8">
+            <div className="flex flex-1 flex-col p-5 lg:p-6">
               <span className="text-sm font-semibold text-foreground">
                 {comms.company}
               </span>
@@ -135,11 +123,6 @@ export function FeaturedWork() {
               <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
                 {comms.description}
               </p>
-              {comms.meta ? (
-                <p className="mt-4 font-mono text-xs uppercase tracking-wider text-muted-foreground">
-                  {comms.meta}
-                </p>
-              ) : null}
               <div className="mt-5">
                 <Tags tags={comms.tags} />
               </div>

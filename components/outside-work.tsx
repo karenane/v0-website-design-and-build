@@ -134,7 +134,7 @@ export function OutsideWork() {
           </div>
 
           {/* Currently watching — wide dark card */}
-          <div className="group relative flex items-center gap-5 overflow-hidden rounded-[20px] border border-border bg-[#0d0b0a] p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:col-span-2">
+          <div className="group relative flex items-center gap-5 overflow-hidden rounded-[20px] border border-border bg-primary p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg dark:bg-card sm:col-span-2">
             <div className="pointer-events-none absolute -left-10 top-1/2 size-56 -translate-y-1/2 rounded-full bg-sky-500/20 blur-3xl" />
             <img
               src="/images/fragrant-flower.png"

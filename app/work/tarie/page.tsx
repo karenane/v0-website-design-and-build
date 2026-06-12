@@ -6,7 +6,7 @@ import { TariePageContent } from '@/components/tarie-page-content'
 
 export default function TariePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[#FAF8F5] dark:bg-[#121212]">
+    <div className="flex min-h-screen flex-col bg-background">
       {/* SiteHeader hides itself on /work/* sub-pages via its pathname guard */}
       <SiteHeader />
       <TarieHero />

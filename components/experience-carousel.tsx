@@ -5,7 +5,25 @@ import Image from 'next/image'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { earlierWork } from '@/lib/site-data'
 
-const ORDER = ['punterclash', 'kuda', 'bundle', 'binance', 'andela']
+const ORDER = ['punterclash', 'kuda', 'bundle', 'invygo', 'andela', 'gooddeeds']
+
+/* Company logos stand in for the company name on each card. Good Deeds has
+   no logo asset, so its card falls back to a text name. bundle.png is a
+   broken crop, so the merged card leads with the Binance mark (rendered
+   larger via its size override). */
+const LOGOS: Record<string, { src: string; name: string; size?: string }[]> = {
+  punterclash: [{ src: '/logos/punterclash.png', name: 'PunterClash' }],
+  kuda: [{ src: '/logos/kuda.png', name: 'Kuda' }],
+  bundle: [
+    {
+      src: '/logos/binance.png',
+      name: 'Bundle × Binance',
+      size: 'h-12 max-w-[210px]',
+    },
+  ],
+  andela: [{ src: '/logos/andela.png', name: 'Andela' }],
+  invygo: [{ src: '/logos/invygo.png', name: 'Invygo' }],
+}
 
 const projects = ORDER.map((id) =>
   earlierWork.find((p) => p.id === id),
@@ -42,14 +60,15 @@ export function ExperienceCarousel() {
 
   return (
     <section className="overflow-hidden border-t border-border bg-secondary/40">
-      <div className="mx-auto max-w-7xl px-6 py-20 md:py-20 lg:px-10">
-        <div className="mb-12 flex items-end justify-between gap-6">
+      <div className="mx-auto max-w-7xl px-6 pb-12 pt-20 md:pb-14 md:pt-24 lg:px-10">
+        <div className="flex items-end justify-between gap-6">
           <div className="flex flex-col gap-2">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
               Work Experiences
             </p>
             <h2 className="font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
-              Products built across fintech, crypto, and AI.
+              Products built across fintech, crypto, e-commerce and SAAS
+              Enterprises.
             </h2>
             <p className="max-w-2xl text-pretty leading-relaxed text-muted-foreground">
               A closer look at the products, the problems they faced, and the
@@ -83,7 +102,7 @@ export function ExperienceCarousel() {
         onMouseLeave={() => setPaused(false)}
         onFocusCapture={() => setPaused(true)}
         onBlurCapture={() => setPaused(false)}
-        className="hide-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-4 lg:px-10"
+        className="hide-scrollbar flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth px-6 pb-20 md:pb-24 lg:px-10"
       >
         {/* leading spacer so first card aligns with content edge on large screens */}
         <div
@@ -95,27 +114,38 @@ export function ExperienceCarousel() {
           <article
             key={project.id}
             data-card
-            className="flex w-[600px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card sm:w-[680px]"
+            className="flex w-[400px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card sm:w-[460px]"
           >
-            <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-secondary">
-              <Image
-                src={project.image || '/placeholder.svg'}
-                alt={`${project.company} project visual`}
-                fill
-                sizes="560px"
-                className="object-cover"
-              />
-            </div>
-
             <div className="flex flex-1 flex-col px-6 py-6">
-              <div className="flex items-baseline justify-between gap-3">
-                <h3 className="font-heading text-lg font-bold tracking-tight text-foreground">
-                  {project.company}
-                </h3>
-                <span className="shrink-0 text-xs text-muted-foreground">
-                  {project.year}
-                </span>
-              </div>
+              {LOGOS[project.id] ? (
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="flex items-center gap-3">
+                    {LOGOS[project.id].map((logo) => (
+                      <Image
+                        key={logo.src}
+                        src={logo.src}
+                        alt={`${logo.name} logo`}
+                        width={200}
+                        height={60}
+                        className={`${logo.size ?? 'h-8 max-w-[150px]'} w-auto object-contain dark:rounded-md dark:bg-primary dark:p-1`}
+                      />
+                    ))}
+                    <span className="sr-only">{project.company}</span>
+                  </h3>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    {project.year}
+                  </span>
+                </div>
+              ) : (
+                <div className="flex items-baseline justify-between gap-3">
+                  <h3 className="font-heading text-lg font-bold tracking-tight text-foreground">
+                    {project.company}
+                  </h3>
+                  <span className="shrink-0 text-xs text-muted-foreground">
+                    {project.year}
+                  </span>
+                </div>
+              )}
 
               <span className="mt-3 inline-flex w-fit rounded-full bg-secondary px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-secondary-foreground">
                 {project.title}

@@ -59,10 +59,10 @@ export function DashboardStack() {
         <span className="text-xs font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">
           The Product
         </span>
-        <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-neutral-950 dark:text-white mt-2 max-w-2xl">
+        <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-2 max-w-2xl">
           Governance Intelligence Dashboard
         </h2>
-        <p className="mt-4 text-base text-neutral-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+        <p className="mt-4 text-base text-muted-foreground max-w-2xl leading-relaxed">
           A role-specific intelligence layer for federal, state, and local government — delivering
           AI-synthesised civic signal from Delta State&apos;s citizen network.
         </p>
@@ -127,7 +127,7 @@ export function DashboardStack() {
       </div>
 
       {/* Breathing room after the stack */}
-      <div className="h-24 bg-[#FAF8F5] dark:bg-[#121212]" />
+      <div className="h-24 bg-background" />
 
     </div>
   )

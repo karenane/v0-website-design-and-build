@@ -31,7 +31,7 @@ export function SocialProof() {
       </div>
       <p className="text-sm text-muted-foreground">
         <span className="font-heading font-bold text-foreground">15M+ users</span>{' '}
-        reached across product and systems work
+        reached
       </p>
     </div>
   )

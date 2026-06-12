@@ -41,50 +41,44 @@ export function TechStack() {
 
       {/* 4-Quadrant Skills Grid Insertion */}
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="my-12 bg-transparent border border-gray-300/60 rounded-3xl overflow-hidden">
-          <div className="grid grid-cols-1 md:grid-cols-2">
-            {[
-              {
-                title: "Product & Strategy",
-                tags: ["Product Strategy", "Systems Thinking", "0→1 Product Building", "Go-to-Market", "Roadmapping", "Stakeholder Management"]
-              },
-              {
-                title: "Design",
-                tags: ["Product Design", "Design Systems", "Interaction Design", "Prototyping", "User Research", "Information Architecture"]
-              },
-              {
-                title: "Growth & Data",
-                tags: ["A/B Experimentation", "Data-Driven Design", "Conversion Optimization", "Retention", "Analytics"]
-              },
-              {
-                title: "Building",
-                tags: ["AI Product Development", "Rapid Prototyping", "Frontend Vibe-Coding", "No-Code / Low-Code", "Brand & Visual Design"]
-              }
-            ].map((category, index) => (
-              <div 
-                key={index} 
-                className={`p-8 space-y-4 border-gray-300/60
-                  ${index === 0 ? 'border-b md:border-r' : ''}
-                  ${index === 1 ? 'border-b' : ''}
-                  ${index === 2 ? 'border-b md:border-b-0 md:border-r' : ''}
-                `}
-              >
-                <h3 className="text-xl font-bold font-heading text-gray-900">
-                  {category.title}
-                </h3>
-                <div className="flex flex-wrap gap-2.5">
-                  {category.tags.map((tag, i) => (
-                    <span 
-                      key={i} 
-                      className="px-4 py-1.5 bg-[#FAF8F5]/80 border border-gray-300/50 text-sm text-gray-800 rounded-full font-medium"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14">
+          {[
+            {
+              title: "Product & Strategy",
+              tags: ["Product Strategy", "Systems Thinking", "0→1 Product Building", "Go-to-Market", "Roadmapping", "Stakeholder Management"]
+            },
+            {
+              title: "Design",
+              tags: ["Product Design", "Design Systems", "Interaction Design", "Prototyping", "User Research", "Information Architecture"]
+            },
+            {
+              title: "Growth & Data",
+              tags: ["A/B Experimentation", "Data-Driven Design", "Conversion Optimization", "Retention", "Analytics"]
+            },
+            {
+              title: "Building",
+              tags: ["AI Product Development", "Rapid Prototyping", "Frontend Vibe-Coding", "No-Code / Low-Code", "Brand & Visual Design"]
+            }
+          ].map((category) => (
+            <div
+              key={category.title}
+              className="rounded-2xl border border-border bg-card p-8 shadow-sm transition-shadow duration-300 hover:shadow-md"
+            >
+              <h3 className="text-xl font-bold font-heading text-highlight">
+                {category.title}
+              </h3>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                {category.tags.map((tag, i) => (
+                  <span
+                    key={i}
+                    className="px-4 py-1.5 bg-secondary/60 border border-border text-sm text-foreground/90 rounded-full font-medium"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
         </div>
       </div>
 

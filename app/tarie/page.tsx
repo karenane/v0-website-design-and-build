@@ -10,7 +10,7 @@ export default function TarieRedirect() {
   }, [router])
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] dark:bg-[#121212] flex items-center justify-center text-sm text-neutral-400">
+    <div className="min-h-screen bg-background flex items-center justify-center text-sm text-muted-foreground">
       Loading case study...
     </div>
   )

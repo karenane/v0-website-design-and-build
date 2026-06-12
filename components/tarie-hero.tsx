@@ -4,7 +4,7 @@ import { ThemeToggle } from '@/components/theme-toggle'
 
 export function TarieHero() {
   return (
-    <section className="w-full bg-[#FAF8F5] dark:bg-[#121212] transition-colors duration-300">
+    <section className="w-full bg-background transition-colors duration-300">
       <div className="mx-auto max-w-7xl px-6 py-20 md:py-28 lg:px-10">
 
         {/* Top row: back link + appearance toggle */}
