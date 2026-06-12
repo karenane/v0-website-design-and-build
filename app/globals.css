@@ -172,3 +172,129 @@
 .hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* Long-form essay prose (/writing/[slug]) — styles raw HTML from Medium's feed. */
+.prose-karen {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: var(--foreground);
+}
+
+.prose-karen > * + * {
+  margin-top: 1.4em;
+}
+
+.prose-karen h1,
+.prose-karen h2,
+.prose-karen h3,
+.prose-karen h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin-top: 2.2em;
+}
+
+.prose-karen h1 {
+  font-size: 1.6em;
+}
+
+.prose-karen h2 {
+  font-size: 1.45em;
+}
+
+.prose-karen h3 {
+  font-size: 1.3em;
+}
+
+.prose-karen h4 {
+  font-size: 1.15em;
+}
+
+.prose-karen a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+  transition: text-decoration-color 0.2s ease;
+}
+
+.prose-karen a:hover {
+  text-decoration-color: var(--foreground);
+}
+
+.prose-karen blockquote {
+  border-left: 2px solid var(--accent);
+  padding-left: 1.25rem;
+  font-style: italic;
+  color: var(--muted-foreground);
+}
+
+.prose-karen figure {
+  margin-top: 2.25em;
+  margin-bottom: 2.25em;
+}
+
+.prose-karen img {
+  width: 100%;
+  height: auto;
+  border-radius: calc(var(--radius) * 1.4);
+  border: 1px solid var(--border);
+}
+
+.prose-karen figcaption {
+  margin-top: 0.75em;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
+}
+
+.prose-karen ul,
+.prose-karen ol {
+  padding-left: 1.5rem;
+}
+
+.prose-karen ul {
+  list-style: disc;
+}
+
+.prose-karen ol {
+  list-style: decimal;
+}
+
+.prose-karen li + li {
+  margin-top: 0.6em;
+}
+
+.prose-karen hr {
+  border-color: var(--border);
+  margin-top: 2.5em;
+  margin-bottom: 2.5em;
+}
+
+.prose-karen strong {
+  font-weight: 700;
+}
+
+.prose-karen pre {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--secondary);
+  padding: 1rem 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.prose-karen :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--secondary);
+  border-radius: calc(var(--radius) * 0.6);
+  padding: 0.15em 0.4em;
+}
+
+.prose-karen > :first-child {
+  margin-top: 0;
+}
