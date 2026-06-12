@@ -28,27 +28,35 @@ const steps = [
   },
 ]
 
+// Horizontal stepper — slides sideways when the row is wider than the viewport
 export function TariePipelineFlow() {
   return (
     <div className="w-full">
-      <p className="font-mono text-[10px] tracking-[0.2em] text-[#ABABAB] uppercase mb-8">
+      <p className="font-mono text-[10px] tracking-[0.2em] text-[#ABABAB] dark:text-zinc-500 uppercase mb-8">
         How It Works
       </p>
-      <div className="relative flex flex-col gap-0">
-        {steps.map((step, i) => (
-          <div key={step.number} className="flex gap-6 group">
-            {/* Left: number + connector line */}
-            <div className="flex flex-col items-center">
-              <div className="w-8 h-8 rounded-full border border-[#7C3AED]/40 bg-[#7C3AED]/[0.04]
-                              flex items-center justify-center flex-shrink-0">
-                <span className="font-mono text-[10px] text-[#7C3AED]">{step.number}</span>
+
+      <div
+        className="overflow-x-auto pb-3 -mx-6 px-6 lg:-mx-10 lg:px-10 snap-x"
+        style={{ scrollbarWidth: 'thin' }}
+      >
+        <div className="flex items-stretch w-max xl:w-full">
+          {steps.map((step, i) => (
+            <div
+              key={step.number}
+              className="flex flex-col w-[240px] xl:w-auto xl:flex-1 flex-shrink-0 pr-8 last:pr-0 snap-start"
+            >
+              {/* Number + horizontal connector */}
+              <div className="flex items-center mb-5">
+                <div className="w-8 h-8 rounded-full border border-[#7C3AED]/40 bg-[#7C3AED]/[0.04]
+                                flex items-center justify-center flex-shrink-0">
+                  <span className="font-mono text-[10px] text-[#7C3AED]">{step.number}</span>
+                </div>
+                {i < steps.length - 1 && (
+                  <div className="h-px flex-1 bg-[#7C3AED]/20 ml-3" />
+                )}
               </div>
-              {i < steps.length - 1 && (
-                <div className="w-px flex-1 bg-[#7C3AED]/20 my-1 min-h-[2rem]" />
-              )}
-            </div>
-            {/* Right: content */}
-            <div className="pb-8">
+
               <p className="text-sm font-semibold text-[#1A1A1A] dark:text-white mb-1">
                 {step.label}
               </p>
@@ -56,8 +64,8 @@ export function TariePipelineFlow() {
                 {step.description}
               </p>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   )

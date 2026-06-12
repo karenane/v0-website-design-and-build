@@ -1,80 +1,45 @@
-'use client'
-
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
-
-// Must mirror the section ids rendered by TariePageContent
-const sections = [
-  { id: 'overview',   label: 'Overview' },
-  { id: 'problem',    label: 'Problem Statement' },
-  { id: 'systems',    label: 'The Systems Problem' },
-  { id: 'innovation', label: 'The Innovation' },
-  { id: 'learning',   label: 'Ongoing Learning' },
-]
+import { ThemeToggle } from '@/components/theme-toggle'
 
 export function TarieHero() {
-  const [active, setActive] = useState('overview')
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(entry.target.id)
-        })
-      },
-      // Trigger when a section heading crosses the upper third of the viewport
-      { rootMargin: '-15% 0px -70% 0px' },
-    )
-
-    sections.forEach(({ id }) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
-
-    return () => observer.disconnect()
-  }, [])
-
-  const scrollToSection = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   return (
-    <div className="sticky top-0 z-50 border-b border-[#E5E3DF] dark:border-zinc-800
-                    bg-[#FAF8F5]/90 dark:bg-[#121212]/90 backdrop-blur-md
-                    transition-colors duration-300">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-5 px-6 md:px-8
-                      overflow-x-auto hide-scrollbar">
-        <Link
-          href="/work"
-          className="flex flex-shrink-0 items-center gap-2 font-mono text-[11px]
-                     tracking-[0.18em] uppercase text-[#888] transition-colors
-                     hover:text-[#1A1A1A] dark:text-zinc-500 dark:hover:text-white"
-        >
-          <ArrowLeft className="size-3.5" />
-          Back to Work
-        </Link>
+    <section className="w-full bg-[#FAF8F5] dark:bg-[#121212] transition-colors duration-300">
+      <div className="mx-auto max-w-7xl px-6 py-20 md:py-28 lg:px-10">
 
-        <span className="h-4 w-px flex-shrink-0 bg-[#E5E3DF] dark:bg-zinc-800" />
+        {/* Top row: back link + appearance toggle */}
+        <div className="flex items-center justify-between">
+          <Link
+            href="/work"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="size-4" />
+            Back to work
+          </Link>
+          <ThemeToggle />
+        </div>
 
-        <nav aria-label="Case study sections" className="flex items-center gap-1">
-          {sections.map((section) => (
-            <button
-              key={section.id}
-              type="button"
-              onClick={() => scrollToSection(section.id)}
-              className={`whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-medium
-                          transition-colors ${
-                            active === section.id
-                              ? 'bg-[#7C3AED]/[0.08] text-[#7C3AED]'
-                              : 'text-[#888] hover:text-[#1A1A1A] dark:text-zinc-500 dark:hover:text-white'
-                          }`}
-            >
-              {section.label}
-            </button>
-          ))}
-        </nav>
+        <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          Tarié · December 2025 – Present
+        </p>
+
+        <h1 className="mt-6 max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
+          Modernizing Governance Systems for{' '}
+          <span className="text-purple-600 dark:text-purple-400">Africa</span>
+        </h1>
+
+        <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
+          Founder · End-to-End Product Designer · Systems Thinker · Design Engineer
+        </p>
+
+        <div className="mt-8 inline-flex items-center gap-2 px-3 py-1 bg-emerald-50/60 border border-emerald-200 dark:bg-emerald-950/20 dark:border-emerald-900/50 rounded-full">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+          <span className="text-xs font-medium text-emerald-800 dark:text-emerald-400">
+            Pilot Active — Delta State, Nigeria
+          </span>
+        </div>
+
       </div>
-    </div>
+    </section>
   )
 }
