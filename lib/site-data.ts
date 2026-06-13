@@ -52,6 +52,7 @@ export const socialLinks: SocialLink[] = [
 
 export const navLinks = [
   { href: '/work', label: 'Work' },
+  { href: '/ventures', label: 'Ventures' },
   { href: '/', label: 'About' },
   { href: '/writing', label: 'Writing' },
   { href: '/speaking', label: 'Speaking' },
