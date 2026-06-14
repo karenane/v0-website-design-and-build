@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { Play, Pause } from 'lucide-react'
+import { Play, Pause, ChevronLeft, ChevronRight } from 'lucide-react'
 import { TariePipelineFlow } from '@/components/tarie-pipeline'
 import { DashboardStack } from '@/components/dashboard-stack'
 
@@ -125,8 +125,8 @@ export function TariePageContent() {
 
       {/* ── SECTION 1: OVERVIEW ─────────────────────────────────────── */}
       <section id="overview">
-        {/* Product demo leads the case study — desktop frame, within the page margin */}
-        <HeroVideo />
+        {/* Product demo leads the case study — multi-clip carousel in a desktop frame, within the page margin */}
+        <HeroCarousel />
 
         {/* Dark centered statement — deep warm espresso band (on-palette, no green) */}
         <div className="py-20 md:py-28 bg-[#1F1813]">
@@ -591,20 +591,73 @@ export function TariePageContent() {
   )
 }
 
-/* ─── Hero product demo — desktop browser frame, autoplay muted loop ──────── */
-function HeroVideo() {
-  const videoRef = useRef<HTMLVideoElement>(null)
+/* ─── Hero product demo — multi-clip carousel in a desktop browser frame ───── */
+const heroClips = [
+  {
+    src: '/tarie-governance-overview.mp4',
+    poster: '/images/Overview_Governance%20Intelligence.png',
+    label: 'Governance Intelligence',
+  },
+  {
+    src: '/tarie-intelligence.mp4',
+    poster: '/images/Intelligence%20_%20AI%20Analyst.png',
+    label: 'AI Analyst',
+  },
+  {
+    src: '/tarie-product-tour.mp4',
+    poster: '/images/Citizens%20Reports.png',
+    label: 'Citizen Reports & Projects',
+  },
+]
+
+/* Each slide dwells ~7s before auto-advancing; clips loop so none freeze. */
+const CLIP_DWELL_MS = 7000
+
+function HeroCarousel() {
+  const [current, setCurrent] = useState(0)
   const [playing, setPlaying] = useState(true)
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([])
+
+  const go = (next: number) => {
+    const count = heroClips.length
+    setCurrent(((next % count) + count) % count)
+  }
+
+  /* Play the active clip from its start; pause + rewind the rest. */
+  useEffect(() => {
+    videoRefs.current.forEach((v, i) => {
+      if (!v) return
+      if (i === current) {
+        if (playing) {
+          try {
+            v.currentTime = 0
+          } catch {}
+          void v.play()
+        }
+      } else {
+        v.pause()
+        try {
+          v.currentTime = 0
+        } catch {}
+      }
+    })
+  }, [current, playing])
+
+  /* Auto-advance while playing — paused state stops the cycle. */
+  useEffect(() => {
+    if (!playing) return
+    const t = setTimeout(() => go(current + 1), CLIP_DWELL_MS)
+    return () => clearTimeout(t)
+  }, [current, playing])
 
   const toggle = () => {
-    const v = videoRef.current
-    if (!v) return
-    if (v.paused) {
-      void v.play()
-      setPlaying(true)
-    } else {
-      v.pause()
+    const v = videoRefs.current[current]
+    if (playing) {
+      v?.pause()
       setPlaying(false)
+    } else {
+      void v?.play()
+      setPlaying(true)
     }
   }
 
@@ -623,24 +676,39 @@ function HeroVideo() {
           </div>
         </div>
 
-        {/* Video + center control */}
-        <div className="group relative bg-black" style={{ aspectRatio: '2880 / 1720' }}>
-          <video
-            ref={videoRef}
-            className="h-full w-full object-cover"
-            src="/tarie-intelligence-interface.mp4"
-            poster="/images/Overview_Governance%20Intelligence.png"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-          />
+        {/* Video stage — stacked clips crossfade, controls overlay */}
+        <div
+          className="group relative bg-black"
+          style={{ aspectRatio: '16 / 9' }}
+          role="group"
+          aria-roledescription="carousel"
+          aria-label="Tarié product demo clips"
+        >
+          {heroClips.map((clip, i) => (
+            <video
+              key={clip.src}
+              ref={(el) => {
+                videoRefs.current[i] = el
+              }}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+                i === current ? 'opacity-100' : 'opacity-0'
+              }`}
+              src={clip.src}
+              poster={clip.poster}
+              muted
+              loop
+              playsInline
+              preload={i === current ? 'auto' : 'none'}
+              aria-hidden={i === current ? undefined : true}
+            />
+          ))}
+
+          {/* Full-stage play/pause toggle — sits beneath the arrows & dots */}
           <button
             type="button"
             onClick={toggle}
-            aria-label={playing ? 'Pause video' : 'Play video'}
-            className="absolute inset-0 flex items-center justify-center"
+            aria-label={playing ? 'Pause' : 'Play'}
+            className="absolute inset-0 z-10 flex items-center justify-center"
           >
             <span className="flex size-14 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur-sm transition-all duration-300 group-hover:scale-105 group-hover:bg-black/55">
               {playing ? (
@@ -650,6 +718,47 @@ function HeroVideo() {
               )}
             </span>
           </button>
+
+          {/* Prev / next arrows — reveal on hover or keyboard focus */}
+          <button
+            type="button"
+            onClick={() => go(current - 1)}
+            aria-label="Previous clip"
+            className="absolute left-3 top-1/2 z-20 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white opacity-0 ring-1 ring-white/20 backdrop-blur-sm transition-all duration-300 hover:bg-[var(--highlight)] hover:ring-[var(--highlight)] focus-visible:opacity-100 group-hover:opacity-100"
+          >
+            <ChevronLeft className="size-5" />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(current + 1)}
+            aria-label="Next clip"
+            className="absolute right-3 top-1/2 z-20 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white opacity-0 ring-1 ring-white/20 backdrop-blur-sm transition-all duration-300 hover:bg-[var(--highlight)] hover:ring-[var(--highlight)] focus-visible:opacity-100 group-hover:opacity-100"
+          >
+            <ChevronRight className="size-5" />
+          </button>
+
+          {/* Clip label + dot navigation */}
+          <div className="absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-4 bg-gradient-to-t from-black/55 to-transparent px-4 pb-3.5 pt-10">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/85">
+              {heroClips[current].label}
+            </span>
+            <div className="flex items-center gap-2">
+              {heroClips.map((clip, i) => (
+                <button
+                  key={clip.src}
+                  type="button"
+                  onClick={() => go(i)}
+                  aria-label={`Show ${clip.label}`}
+                  aria-current={i === current}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                    i === current
+                      ? 'w-6 bg-[var(--highlight)]'
+                      : 'w-1.5 bg-white/45 hover:bg-white/70'
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </Container>
