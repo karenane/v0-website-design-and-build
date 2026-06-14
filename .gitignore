@@ -9,6 +9,11 @@ __v0_jsx-dev-runtime.ts
 # Environment variables
 .env*.local
 
+# Tarié access codes — RAW codes for distribution, written by
+# scripts/generate-access-codes.mjs. NEVER commit this. Only the salted hashes
+# (lib/access/access-hashes.ts) are safe to push.
+access-codes.private.json
+
 # Common ignores
 node_modules
 .next/

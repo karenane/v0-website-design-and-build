@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { SocialIcon } from '@/components/social-icon'
 import { socialLinks } from '@/lib/site-data'
 
@@ -33,8 +34,15 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom line */}
-        <div className="mt-10 border-t border-border pt-6">
+        <div className="mt-10 flex items-center justify-between border-t border-border pt-6">
           <p className="text-xs text-muted-foreground">Made with love · 2026</p>
+          {/* Discreet entry to the password-protected admin dashboard (/admin/codes). */}
+          <Link
+            href="/admin/codes"
+            className="text-xs text-muted-foreground/50 transition-colors hover:text-foreground"
+          >
+            Admin
+          </Link>
         </div>
       </div>
     </footer>
