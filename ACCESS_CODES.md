@@ -33,7 +33,7 @@ fresh window later (unless you revoke it).
 | `lib/access/access-hashes.ts` | ✅ yes | Salted SHA-256 hashes + a salt **fingerprint** (not the salt). Safe to push. |
 | `lib/access/hash-code.ts` | ✅ yes | Shared hashing helper (server + generator). |
 | `lib/access/server.ts` | ✅ yes | Server-only: salt resolution, tiers, signed cookies, admin check. |
-| `lib/access/store.ts` | ✅ yes | Server-only: Upstash Redis / in-memory store + masked-code loader. |
+| `lib/access/store.ts` | ✅ yes | Server-only: Redis (ioredis, TCP) / in-memory store + masked-code loader. |
 | `components/tarie-access-gate.tsx` | ✅ yes | The lockdown overlay + session/expiry logic. |
 | `components/admin-dashboard.tsx` | ✅ yes | The `/admin/codes` UI. |
 | `app/api/access/*`, `app/api/admin/*` | ✅ yes | Validate / session / admin routes. |
@@ -58,27 +58,30 @@ Variables** (Production + Preview). See `.env.local.example` for the template.
 | --- | --- | --- |
 | `ACCESS_CODE_SALT` | **Required** | Secret salt the codes were hashed with. Without it the gate fails closed (nobody can unlock). |
 | `ADMIN_PASSWORD` | **Required for admin** | Password for `/admin/codes`. Keep it strong and **different from any access code**. |
-| `UPSTASH_REDIS_REST_URL` | Recommended | Upstash Redis REST URL — durable, shared store. |
-| `UPSTASH_REDIS_REST_TOKEN` | Recommended | Upstash Redis REST token. |
+| `REDIS_URL` | Recommended | Redis connection string (`redis://`/`rediss://`) — durable, shared store. Vercel's "Redis" integration injects it. |
 | `ACCESS_SESSION_SECRET` | Optional | Dedicated cookie-signing secret. Defaults to `ACCESS_CODE_SALT`. |
 
 > The current `ACCESS_CODE_SALT` value lives in your **`.env.local`** (and in
 > `access-codes.private.json` under `"salt"`). It is deliberately **not** written
 > into any committed file. Copy it from there into Vercel.
 
-### Datastore (Upstash Redis)
+### Datastore (Redis)
 
 Without Redis, the store falls back to an **in-memory** map: it resets on restart
 and isn't shared across serverless instances, so on Vercel usage/revocation won't
 persist (the dashboard shows an amber warning). To make it durable:
 
-1. Vercel → your project → **Storage / Marketplace → Upstash → Redis** (or create
-   a database at [upstash.com](https://upstash.com)).
-2. Linking via Vercel auto-injects the credentials. The app accepts **either**
-   naming the integration uses: `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`
-   (native Upstash) **or** `KV_REST_API_URL` + `KV_REST_API_TOKEN` (Vercel KV-style).
-   For local dev, copy one matching pair into `.env.local`.
+1. Vercel → your project → **Storage → Marketplace → Redis** (any provider that
+   gives a Redis connection string works).
+2. Linking via Vercel auto-injects a `REDIS_URL` (a `redis://`/`rediss://` TCP
+   connection string). The store uses **ioredis** (a TCP client) and also accepts
+   `KV_URL`, or any `*_URL` whose value is a `redis://`/`rediss://` string. For
+   local dev, copy the connection string into `.env.local` as `REDIS_URL`.
 3. Redeploy. The dashboard badge flips from **In-memory** to **Redis**.
+
+> The current store client is **ioredis**, not `@upstash/redis`. The Upstash REST
+> client only speaks to an `https://…upstash.io` REST endpoint and **cannot** use
+> a `redis://` TCP URL — which is why a plain connection string needs the TCP client.
 
 ## ⚠️ Rollout order (important — don't break the live gate)
 
@@ -87,7 +90,7 @@ Because the salt now lives only in the environment, deploying the new code
 
 1. In Vercel, add `ACCESS_CODE_SALT` (the value from your `.env.local`) and
    `ADMIN_PASSWORD` — **before** you push.
-2. (Recommended) Add the two Upstash vars too.
+2. (Recommended) Add `REDIS_URL` too (durable store).
 3. Then commit + push. Commit `lib/access/access-hashes.ts`; **never** commit
    `.env.local` or `access-codes.private.json`.
 

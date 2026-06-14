@@ -9,6 +9,7 @@ import {
   type Tier,
 } from '@/lib/access/server'
 import {
+  REDIS_ENV_KEYS,
   STORE_BACKEND,
   extend,
   listMeta,
@@ -76,6 +77,7 @@ export async function GET() {
     ok: true,
     backend: STORE_BACKEND,
     labelsResolved: Object.keys(labels).length > 0,
+    redisEnvKeys: REDIS_ENV_KEYS,
     stats,
     codes,
   })

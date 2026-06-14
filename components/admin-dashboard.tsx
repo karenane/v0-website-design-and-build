@@ -186,13 +186,9 @@ export function AdminDashboard() {
             Using an <strong>ephemeral in-memory store</strong>. Changes reset when the server
             restarts and aren’t shared across serverless instances. Set{' '}
             <code className="rounded bg-black/10 px-1 py-0.5 font-mono text-xs dark:bg-white/10">
-              UPSTASH_REDIS_REST_URL
+              REDIS_URL
             </code>{' '}
-            and{' '}
-            <code className="rounded bg-black/10 px-1 py-0.5 font-mono text-xs dark:bg-white/10">
-              UPSTASH_REDIS_REST_TOKEN
-            </code>{' '}
-            for durable, live tracking.
+            (a Redis connection string) for durable, live tracking.
           </span>
         </div>
       )}
