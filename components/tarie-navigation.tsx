@@ -46,7 +46,7 @@ export function TarieNavigation({ activeSection }: TarieNavigationProps) {
               onClick={() => scrollToSection(section.id)}
               className={`whitespace-nowrap px-3 py-2 text-sm font-medium transition-colors ${
                 activeSection === section.id
-                  ? 'border-b-2 border-[#7C3AED] text-[#7C3AED]'
+                  ? 'border-b-2 border-[var(--highlight)] text-[var(--highlight)]'
                   : 'text-gray-600 hover:text-[#1A1A1A]'
               }`}
             >
@@ -66,7 +66,7 @@ export function TarieNavigation({ activeSection }: TarieNavigationProps) {
           onClick={() => scrollToSection(section.id)}
           className={`block w-full text-left py-2 text-sm font-medium transition-colors ${
             activeSection === section.id
-              ? 'border-l-2 border-[#7C3AED] pl-3 text-[#7C3AED]'
+              ? 'border-l-2 border-[var(--highlight)] pl-3 text-[var(--highlight)]'
               : 'pl-5 text-gray-600 hover:text-[#1A1A1A]'
           }`}
         >

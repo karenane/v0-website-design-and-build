@@ -57,7 +57,7 @@ export default async function ArticlePage({ params }: Props) {
               {article.categories.map((cat) => (
                 <span
                   key={cat}
-                  className="rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs font-medium text-muted-foreground"
+                  className="rounded-full border border-[var(--highlight)]/40 bg-[var(--highlight)]/10 px-3 py-1 text-xs font-medium text-[var(--highlight)]"
                 >
                   {cat}
                 </span>

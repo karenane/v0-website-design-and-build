@@ -65,12 +65,14 @@
   --muted-foreground: oklch(0.5 0.018 60);
   --accent: oklch(0.78 0.06 70);
   --accent-foreground: oklch(0.255 0.022 50);
-  --highlight: #7c3aed;
+  /* Terracotta — the single brand accent. Warm clay that complements the
+     deep-brown + beige palette. (Replaced the previous purple highlight.) */
+  --highlight: #b25533;
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.88 0.016 75);
   --input: oklch(0.88 0.016 75);
   --ring: oklch(0.6 0.04 65);
-  --chart-1: oklch(0.55 0.25 295);
+  --chart-1: oklch(0.58 0.13 45);
   --chart-2: oklch(0.7 0.07 70);
   --chart-3: oklch(0.5 0.02 60);
   --chart-4: oklch(0.4 0.02 55);
@@ -101,12 +103,13 @@
   --muted-foreground: oklch(0.72 0.02 70);
   --accent: oklch(0.45 0.05 65);
   --accent-foreground: oklch(0.945 0.012 85);
-  --highlight: #a78bfa;
+  /* Terracotta, lifted for contrast on the dark-brown background. */
+  --highlight: #e08b5f;
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.6 0.04 65);
-  --chart-1: oklch(0.62 0.22 295);
+  --chart-1: oklch(0.7 0.12 45);
   --chart-2: oklch(0.7 0.07 70);
   --chart-3: oklch(0.6 0.02 60);
   --chart-4: oklch(0.5 0.02 55);
@@ -162,6 +165,47 @@
 .marquee-pause:hover .animate-marquee,
 .marquee-pause:hover .animate-marquee-reverse {
   animation-play-state: paused;
+}
+
+/* Hero entrance — staggered rise for hero text, soft fade for hero media.
+   Base opacity:0 + fill-mode forwards keeps elements hidden through their
+   animation-delay, so there's no flash before the stagger begins. */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-rise {
+  opacity: 0;
+  animation: hero-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-fade {
+  opacity: 0;
+  animation: hero-fade-in 0.9s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise,
+  .hero-fade {
+    animation: none;
+    opacity: 1;
+  }
 }
 
 .hide-scrollbar {
@@ -298,3 +342,5 @@
 .prose-karen > :first-child {
   margin-top: 0;
 }
+
+/* hero entrance animation defined above */

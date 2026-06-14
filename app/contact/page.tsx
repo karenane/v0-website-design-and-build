@@ -18,12 +18,9 @@ export default function ContactPage() {
       <SiteHeader />
       <main className="flex-1">
         <section>
-          <div className="mx-auto max-w-6xl px-6 py-20 md:py-28">
+          <div className="mx-auto max-w-6xl px-6 py-20 md:py-28 lg:px-10">
             {/* Hero */}
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Connect
-            </p>
-            <h1 className="mt-6 max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
+            <h1 className="max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
               Let&apos;s talk.
             </h1>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">

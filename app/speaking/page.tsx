@@ -116,6 +116,7 @@ const TOPICS = [
 ]
 
 // ─── Badge ────────────────────────────────────────────────────────────────────
+// Semantic status badge — color + dot convey each engagement's state.
 
 const BADGE_STYLES: Record<BadgeVariant, string> = {
   amber:
@@ -124,6 +125,7 @@ const BADGE_STYLES: Record<BadgeVariant, string> = {
   green:
     'bg-emerald-100/70 text-emerald-900 ring-1 ring-emerald-600/30 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-700/60',
 }
+
 const BADGE_DOT: Record<BadgeVariant, string> = {
   amber: 'bg-amber-600 dark:bg-amber-400',
   teal: 'bg-teal-600 dark:bg-teal-400',
@@ -223,7 +225,7 @@ export default function SpeakingPage() {
       <SiteHeader />
       <main className="flex-1">
         {/* Hero */}
-        <section className="border-b border-border bg-background py-20 lg:py-28">
+        <section className="border-b border-border bg-background py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-6 lg:px-10">
             <h1 className="max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.06] tracking-tight text-foreground md:text-5xl lg:text-6xl">
               Speaking, talks and appearances
@@ -252,7 +254,7 @@ export default function SpeakingPage() {
         {/* Topics */}
         <section className="border-b border-border bg-secondary/40">
           <div className="mx-auto max-w-6xl px-6 py-16 md:py-20 lg:px-10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-highlight">
               Topics
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -276,9 +278,9 @@ export default function SpeakingPage() {
         </section>
 
         {/* Selected appearances */}
-        <section className="bg-background py-16 lg:py-20">
+        <section className="bg-background py-16 md:py-20">
           <div className="mx-auto max-w-6xl px-6 lg:px-10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-highlight">
               Selected appearances
             </p>
             {ENGAGEMENTS.map((e, i) => (
@@ -292,9 +294,9 @@ export default function SpeakingPage() {
         </section>
 
         {/* CTA */}
-        <section className="border-t border-border bg-secondary/30 py-20 lg:py-28">
+        <section className="border-t border-border bg-secondary/40 py-20 md:py-28">
           <div className="mx-auto max-w-6xl px-6 lg:px-10">
-            <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
+            <p className="text-xs font-bold uppercase tracking-[0.22em] text-highlight">
               Get in touch
             </p>
             <h2 className="mt-5 max-w-xl text-balance font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">

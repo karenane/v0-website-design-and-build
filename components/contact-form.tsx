@@ -58,7 +58,7 @@ export function ContactForm() {
   if (status === 'sent') {
     return (
       <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-background p-6">
-        <CheckCircle2 className="size-8 text-emerald-600 dark:text-emerald-400" />
+        <CheckCircle2 className="size-8 text-[var(--highlight)]" />
         <div>
           <p className="font-heading text-lg font-semibold tracking-tight text-foreground">
             Message sent.

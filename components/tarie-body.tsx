@@ -49,7 +49,7 @@ export function CaseStudyBody({ children }: { children: React.ReactNode }) {
       <div className="fixed bottom-6 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
         <nav
           aria-label="Case study sections"
-          className="flex items-center gap-1 p-1.5 bg-white/80 dark:bg-black/80 backdrop-blur-xl rounded-full border border-neutral-200/80 dark:border-zinc-800/80 shadow-xl pointer-events-auto max-w-full overflow-x-auto"
+          className="flex items-center gap-1 p-1.5 bg-white/80 dark:bg-[#1F1813]/85 backdrop-blur-xl rounded-full border border-neutral-200/80 dark:border-zinc-800/80 shadow-xl pointer-events-auto max-w-full overflow-x-auto"
           style={{ scrollbarWidth: 'none' }}
         >
           {sections.map((sec) => (
@@ -59,7 +59,7 @@ export function CaseStudyBody({ children }: { children: React.ReactNode }) {
               onClick={(e) => scrollTo(e, sec.id)}
               className={`px-3.5 py-2 text-xs font-semibold rounded-full whitespace-nowrap transition-all duration-200
                 ${activeSection === sec.id
-                  ? 'bg-purple-600 text-white shadow-sm scale-105'
+                  ? 'bg-[var(--highlight)] text-white shadow-sm scale-105'
                   : 'text-neutral-600 dark:text-zinc-400 hover:text-neutral-950 dark:hover:text-white'
                 }`}
             >

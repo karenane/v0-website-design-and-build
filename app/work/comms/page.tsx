@@ -40,7 +40,7 @@ export default function CommsWorkPage() {
               <ArrowLeft className="size-4" />
               Back to work
             </Link>
-            <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="mt-10 font-mono text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
               COMMS · Founder &amp; CEO
             </p>
             <h1 className="mt-6 max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">

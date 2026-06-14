@@ -46,7 +46,7 @@ export default function HomePage() {
         />
 
         {/* Stats divider */}
-        <section className="border-y border-border bg-secondary/40">
+        <section className="border-b border-border bg-secondary/40">
           <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-border px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-10">
             {stats.map((stat) => (
               <div key={stat.label} className="px-2 py-8 sm:px-6">
@@ -62,7 +62,7 @@ export default function HomePage() {
         </section>
 
         {/* Intro: portrait beside text */}
-        <section className="bg-background py-20 lg:py-28">
+        <section className="bg-background py-20 md:py-28">
           <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[0.85fr_1fr] lg:gap-16 lg:px-10">
             <div className="relative order-2 aspect-[4/5] overflow-hidden rounded-2xl border border-border bg-accent/30 lg:order-1">
               <Image
@@ -74,7 +74,7 @@ export default function HomePage() {
               />
             </div>
             <div className="order-1 lg:order-2">
-              <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-highlight">
                 Hi, I&apos;m Karenane — call me Karen
               </p>
               <h2 className="mt-5 text-balance font-heading text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl">

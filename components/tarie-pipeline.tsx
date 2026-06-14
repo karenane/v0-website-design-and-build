@@ -48,12 +48,12 @@ export function TariePipelineFlow() {
             >
               {/* Number + horizontal connector */}
               <div className="flex items-center mb-5">
-                <div className="w-8 h-8 rounded-full border border-[#7C3AED]/40 bg-[#7C3AED]/[0.04]
+                <div className="w-8 h-8 rounded-full border border-[var(--highlight)]/40 bg-[var(--highlight)]/[0.04]
                                 flex items-center justify-center flex-shrink-0">
-                  <span className="font-mono text-[10px] text-[#7C3AED]">{step.number}</span>
+                  <span className="font-mono text-[10px] text-[var(--highlight)]">{step.number}</span>
                 </div>
                 {i < steps.length - 1 && (
-                  <div className="h-px flex-1 bg-[#7C3AED]/20 ml-3" />
+                  <div className="h-px flex-1 bg-[var(--highlight)]/20 ml-3" />
                 )}
               </div>
 

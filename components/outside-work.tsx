@@ -2,9 +2,9 @@ import { Music, Music2, Play } from 'lucide-react'
 
 export function OutsideWork() {
   return (
-    <section className="border-t border-border bg-background py-20 lg:py-28">
+    <section className="border-t border-border bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
-        <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
+        <p className="text-xs font-medium uppercase tracking-[0.22em] text-highlight">
           Outside of work
         </p>
         <h2 className="mt-4 max-w-2xl text-balance font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
@@ -16,7 +16,7 @@ export function OutsideWork() {
           <div className="group relative flex flex-col rounded-[20px] border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:col-span-2 sm:row-span-2">
             <div className="flex items-center gap-2 text-muted-foreground">
               <Music className="size-4" />
-              <p className="font-mono text-xs uppercase tracking-wider">
+              <p className="font-mono text-xs font-bold uppercase tracking-wider">
                 Music, playlists &amp; discovery
               </p>
             </div>
@@ -31,7 +31,7 @@ export function OutsideWork() {
                   loading="lazy"
                 />
                 <div>
-                  <p className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                     On repeat
                   </p>
                   <p className="mt-1 font-heading text-base font-bold leading-snug tracking-tight text-foreground">
@@ -87,7 +87,7 @@ export function OutsideWork() {
 
           {/* Tennis — bold typographic */}
           <div className="group flex flex-col justify-between rounded-[20px] border border-border bg-foreground p-6 text-background shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-            <p className="font-mono text-xs uppercase tracking-wider text-background/60">
+            <p className="font-mono text-xs font-bold uppercase tracking-wider text-background/60">
               On court
             </p>
             <p className="text-balance font-heading text-3xl font-bold leading-[1.05] tracking-tight">
@@ -104,7 +104,7 @@ export function OutsideWork() {
               loading="lazy"
             />
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
                 Current read
               </p>
               <p className="mt-2 text-pretty font-heading text-base font-bold leading-snug tracking-tight text-foreground">
@@ -143,7 +143,7 @@ export function OutsideWork() {
               loading="lazy"
             />
             <div className="relative">
-              <p className="font-mono text-[11px] uppercase tracking-wider text-white/50">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-white/50">
                 Currently binging
               </p>
               <p className="mt-2 text-pretty font-heading text-xl font-bold leading-snug tracking-tight text-white">

@@ -55,8 +55,8 @@ export function DashboardStack() {
     <div className="w-full">
 
       {/* Section header */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-16">
-        <span className="text-xs font-bold uppercase tracking-widest text-purple-600 dark:text-purple-400">
+      <div className="max-w-6xl mx-auto px-6 lg:px-10 pt-20 pb-16">
+        <span className="text-xs font-bold uppercase tracking-widest text-[var(--highlight)]">
           The Product
         </span>
         <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mt-2 max-w-2xl">

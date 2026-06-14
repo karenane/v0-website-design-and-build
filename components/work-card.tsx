@@ -6,7 +6,7 @@ export function WorkCard({ project }: { project: WorkProject }) {
   return (
     <article
       className={cn(
-        'group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-[#7C3AED]/50 hover:shadow-[0_12px_40px_-12px_rgba(124,58,237,0.35)]',
+        'group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-highlight/50 hover:shadow-[0_12px_40px_-12px_rgba(178,85,51,0.35)]',
         project.wide && 'lg:col-span-2',
       )}
     >
@@ -28,7 +28,7 @@ export function WorkCard({ project }: { project: WorkProject }) {
           <span className="text-xs text-muted-foreground">{project.year}</span>
         </div>
 
-        <span className="mt-3 inline-flex w-fit rounded-full bg-secondary px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-secondary-foreground">
+        <span className="mt-3 inline-flex w-fit rounded-full border border-[var(--highlight)]/40 bg-[var(--highlight)]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-[var(--highlight)]">
           {project.title}
         </span>
 
@@ -50,7 +50,7 @@ export function WorkCard({ project }: { project: WorkProject }) {
         <div className="mt-6 flex flex-wrap gap-x-8 gap-y-4">
           {project.stats.map((stat) => (
             <div key={stat.label} className="max-w-[150px]">
-              <p className="font-heading text-2xl font-bold leading-none text-[#7C3AED]">
+              <p className="font-heading text-2xl font-bold leading-none text-highlight">
                 {stat.value}
               </p>
               <p className="mt-1.5 text-xs leading-snug text-muted-foreground">
@@ -64,7 +64,7 @@ export function WorkCard({ project }: { project: WorkProject }) {
           {project.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+              className="rounded-full border border-[var(--highlight)]/40 bg-[var(--highlight)]/10 px-2.5 py-1 text-[11px] font-medium text-[var(--highlight)]"
             >
               {tag}
             </span>

@@ -36,7 +36,7 @@ function CategoryPill({
 
 function ArticleTag({ label }: { label: string }) {
   return (
-    <span className="rounded-full border border-border bg-secondary/60 px-3 py-1 text-xs font-medium text-muted-foreground">
+    <span className="rounded-full border border-[var(--highlight)]/40 bg-[var(--highlight)]/10 px-3 py-1 text-xs font-medium text-[var(--highlight)]">
       {label}
     </span>
   )
@@ -47,10 +47,10 @@ function ArticleTag({ label }: { label: string }) {
 function FeaturedEssay({ article }: { article: ArticleSummary }) {
   return (
     <section className="border-b border-border bg-background">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 py-16 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-20">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 py-16 md:py-20 lg:grid-cols-2 lg:gap-16 lg:px-10">
         {/* Left col */}
         <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-highlight">
             Featured Essay
           </p>
           <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
@@ -123,7 +123,7 @@ export function WritingIndex({ articles }: { articles: ArticleSummary[] }) {
   // Feed unavailable (or nothing approved in it) — point at Medium instead.
   if (articles.length === 0) {
     return (
-      <section className="bg-background py-16 lg:py-20">
+      <section className="bg-background py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="rounded-2xl border border-border bg-card px-8 py-16 text-center">
             <p className="text-pretty text-base text-muted-foreground">
@@ -180,7 +180,7 @@ export function WritingIndex({ articles }: { articles: ArticleSummary[] }) {
       {featured && activeCategory === 'All' && <FeaturedEssay article={featured} />}
 
       {/* All articles grid */}
-      <section className="bg-background py-16 lg:py-20">
+      <section className="bg-background py-16 md:py-20">
         <div className="mx-auto max-w-6xl px-6 lg:px-10">
           <div className="mb-10 flex items-end justify-between gap-4">
             <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground">

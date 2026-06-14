@@ -61,7 +61,7 @@ export function ExperienceCarousel() {
       <div className="mx-auto max-w-7xl px-6 pb-12 pt-20 md:pb-14 md:pt-24 lg:px-10">
         <div className="flex items-end justify-between gap-6">
           <div className="flex flex-col gap-2">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-highlight">
               Work Experiences
             </p>
             <h2 className="font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
@@ -146,13 +146,13 @@ export function ExperienceCarousel() {
               )}
 
               <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="inline-flex w-fit rounded-full bg-secondary px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-secondary-foreground">
+                <span className="inline-flex w-fit rounded-full border border-[var(--highlight)]/40 bg-[var(--highlight)]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-wide text-[var(--highlight)]">
                   {project.title}
                 </span>
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+                    className="rounded-full border border-[var(--highlight)]/40 bg-[var(--highlight)]/10 px-2.5 py-1 text-[11px] font-medium text-[var(--highlight)]"
                   >
                     {tag}
                   </span>

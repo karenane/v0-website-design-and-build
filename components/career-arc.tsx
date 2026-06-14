@@ -56,10 +56,10 @@ function Panel({
 
 export function CareerArc() {
   return (
-    <section className="border-t border-border bg-background py-20 lg:py-28">
+    <section className="border-t border-border bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="max-w-2xl">
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-highlight">
             Career Arc
           </p>
           <h2 className="mt-4 text-balance font-heading text-3xl font-bold tracking-tight text-foreground md:text-4xl">
@@ -73,7 +73,7 @@ export function CareerArc() {
             <article className="rounded-2xl border border-border bg-card p-7 lg:p-10">
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-[200px_1fr]">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                     Chapter 01
                   </p>
                   <h3 className="mt-3 font-heading text-2xl font-bold tracking-tight text-foreground">
@@ -120,7 +120,7 @@ export function CareerArc() {
             <article className="rounded-2xl border border-border bg-card p-7 lg:p-10">
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-[200px_1fr]">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                     Chapter 02
                   </p>
                   <h3 className="mt-3 font-heading text-2xl font-bold tracking-tight text-foreground">
@@ -149,7 +149,7 @@ export function CareerArc() {
             <article className="overflow-hidden rounded-2xl border border-foreground bg-foreground p-8 text-background lg:p-12">
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-[200px_1fr]">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-background/60">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-background/60">
                     Chapter 03 · Now
                   </p>
                   <h3 className="mt-3 font-heading text-3xl font-bold tracking-tight lg:text-4xl">

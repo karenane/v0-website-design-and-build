@@ -39,7 +39,7 @@ export function FounderProjects() {
                 {project.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full border border-border px-2.5 py-1 text-[11px] font-medium text-muted-foreground"
+                    className="rounded-full border border-[var(--highlight)]/40 bg-[var(--highlight)]/10 px-2.5 py-1 text-[11px] font-medium text-[var(--highlight)]"
                   >
                     {tag}
                   </span>

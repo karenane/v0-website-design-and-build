@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { Play, Pause } from 'lucide-react'
 import { TariePipelineFlow } from '@/components/tarie-pipeline'
 import { DashboardStack } from '@/components/dashboard-stack'
 
@@ -67,7 +68,7 @@ function Container({
   className?: string
 }) {
   return (
-    <div className={`max-w-7xl mx-auto px-6 lg:px-10 ${className}`}>
+    <div className={`max-w-6xl mx-auto px-6 lg:px-10 ${className}`}>
       {children}
     </div>
   )
@@ -124,26 +125,20 @@ export function TariePageContent() {
 
       {/* ── SECTION 1: OVERVIEW ─────────────────────────────────────── */}
       <section id="overview">
-        {/* Full-bleed dashboard shot leads the case study */}
-        <div className="w-full overflow-hidden my-10 md:my-14">
-          <img
-            src="/images/Overview_Governance Intelligence.png"
-            alt="Tarié Governance Intelligence Dashboard — Overview, light mode"
-            className="w-full h-auto block"
-          />
-        </div>
+        {/* Product demo leads the case study — desktop frame, within the page margin */}
+        <HeroVideo />
 
-        {/* Dark centered statement — deep Tarié green, matching the app's onboarding */}
-        <div className="py-20 md:py-28 bg-[#0D1F14]">
+        {/* Dark centered statement — deep warm espresso band (on-palette, no green) */}
+        <div className="py-20 md:py-28 bg-[#1F1813]">
           <div className="max-w-[620px] mx-auto px-6 md:px-8 text-center">
-            <p className="text-[#8FCE7E] font-mono text-[11px] tracking-[0.22em] uppercase mb-7">
+            <p className="text-[#E08B5F] font-mono text-[11px] font-bold tracking-[0.22em] uppercase mb-7">
               Overview
             </p>
             <h2 className="text-[1.85rem] md:text-4xl lg:text-[2.75rem] font-bold
                            text-[#F5F0E8] leading-[1.1] tracking-tight mb-8">
               Africa&apos;s first AI-powered governance intelligence infrastructure.
             </h2>
-            <p className="text-[15px] md:text-base text-[#A9BCA8] leading-[1.75]">
+            <p className="text-[15px] md:text-base text-[#C7BBAE] leading-[1.75]">
               AI isn&apos;t a feature — it&apos;s built into the system. Through modernizing governance
               infrastructure, over 200 million people can have direct, modernized channels to
               influence policies that affect their everyday lives — propose, track, and verify
@@ -158,12 +153,12 @@ export function TariePageContent() {
       <section id="problem" className="py-24 md:py-32">
         <Container>
           <Fade>
-            <p className="text-xs uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
               The Problem
             </p>
           </Fade>
           <Fade className="mt-8">
-            <blockquote className="border-l-4 border-purple-600 dark:border-purple-400 pl-6
+            <blockquote className="border-l-4 border-[var(--highlight)] pl-6
                                    text-2xl italic text-neutral-900 dark:text-white md:text-3xl
                                    leading-snug max-w-3xl">
               &ldquo;How can Africans move past the aftermath of colonialism and design governance
@@ -206,7 +201,7 @@ export function TariePageContent() {
       <section id="systems-problem" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <p className="text-xs uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
               The Systems Problem
             </p>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl max-w-3xl">
@@ -248,7 +243,7 @@ export function TariePageContent() {
           <div className="mt-16 grid gap-12 md:grid-cols-2">
             <Fade>
               <div className="border-t border-[#E5E5E0] dark:border-zinc-800 pt-12 h-full">
-                <p className="text-xs uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
+                <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
                   The Citizen Problem
                 </p>
                 <div className="mt-6 space-y-4 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
@@ -271,7 +266,7 @@ export function TariePageContent() {
             </Fade>
             <Fade>
               <div className="border-t border-[#E5E5E0] dark:border-zinc-800 pt-12 h-full">
-                <p className="text-xs uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
+                <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
                   The Officials Problem
                 </p>
                 <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
@@ -290,9 +285,9 @@ export function TariePageContent() {
 
         {/* Full-bleed band — same treatment as the Overview statement */}
         <Fade className="mt-20 md:mt-24">
-          <div className="py-20 md:py-28 bg-[#0D1F14]">
+          <div className="py-20 md:py-28 bg-[#1F1813]">
             <div className="max-w-[620px] mx-auto px-6 md:px-8 text-center">
-              <p className="text-[#8FCE7E] font-mono text-[11px] tracking-[0.22em] uppercase mb-7">
+              <p className="text-[#E08B5F] font-mono text-[11px] font-bold tracking-[0.22em] uppercase mb-7">
                 The Result and Current State of Governance in Africa
               </p>
               <h3 className="text-[1.6rem] md:text-3xl lg:text-[2.25rem] font-bold
@@ -301,7 +296,7 @@ export function TariePageContent() {
                 because the connective tissue between the state and its people is severed —
                 doesn&apos;t exist.
               </h3>
-              <p className="text-[15px] md:text-base text-[#A9BCA8] leading-[1.75]">
+              <p className="text-[15px] md:text-base text-[#C7BBAE] leading-[1.75]">
                 Nigeria&apos;s declining voter turnout, widespread civic disengagement among youth,
                 and the persistence of corruption despite repeated anti-corruption campaigns
                 all point to the same diagnosis: citizens have no reliable infrastructure for
@@ -319,7 +314,7 @@ export function TariePageContent() {
       <section id="innovation" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <p className="text-xs uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
               The Innovation
             </p>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl max-w-3xl">
@@ -360,7 +355,7 @@ export function TariePageContent() {
                     'Communicate with elected officials',
                   ].map((f) => (
                     <li key={f} className="flex gap-3 text-[#1A1A1A] dark:text-gray-100">
-                      <span className="text-purple-600 dark:text-purple-400 mt-0.5">→</span>
+                      <span className="text-[var(--highlight)] mt-0.5">→</span>
                       <span>{f}</span>
                     </li>
                   ))}
@@ -368,7 +363,7 @@ export function TariePageContent() {
               </div>
 
               {/* Bridge */}
-              <div className="flex items-center justify-center bg-purple-600 px-6 py-8 md:py-0">
+              <div className="flex items-center justify-center bg-[var(--highlight)] px-6 py-8 md:py-0">
                 <div className="flex flex-col items-center gap-2 text-white">
                   <span className="text-2xl">⇌</span>
                   <span
@@ -381,7 +376,7 @@ export function TariePageContent() {
               </div>
 
               {/* Government Layer */}
-              <div className="bg-neutral-950 p-8 md:p-10">
+              <div className="bg-[#1F1813] p-8 md:p-10">
                 <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-white mb-6">
                   Government Intelligence Layer
                 </h3>
@@ -393,7 +388,7 @@ export function TariePageContent() {
                     'Role-specific intelligence feeds',
                   ].map((f) => (
                     <li key={f} className="flex gap-3 text-neutral-300">
-                      <span className="text-purple-400 mt-0.5">→</span>
+                      <span className="text-[var(--highlight)] mt-0.5">→</span>
                       <span>{f}</span>
                     </li>
                   ))}
@@ -408,14 +403,14 @@ export function TariePageContent() {
       <section id="the-bet" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <div className="bg-purple-600 dark:bg-purple-700 rounded-2xl p-10 md:p-16">
-              <p className="text-xs uppercase tracking-[0.15em] text-purple-200 mb-4">
+            <div className="bg-[var(--highlight)] rounded-2xl p-10 md:p-16">
+              <p className="text-xs font-bold uppercase tracking-[0.15em] text-white/70 mb-4">
                 The Bet
               </p>
               <h2 className="text-3xl md:text-4xl font-bold text-white leading-[1.2] max-w-2xl">
                 Governance is infrastructure. And infrastructure can be rebuilt.
               </h2>
-              <div className="mt-8 space-y-4 text-base md:text-lg text-purple-100 leading-[1.75] max-w-3xl">
+              <div className="mt-8 space-y-4 text-base md:text-lg text-white/90 leading-[1.75] max-w-3xl">
                 <p>
                   In 5–10 years, the data Tarié generates compounds into something unprecedented:
                   an empirical foundation for reimagining governance — designed by Africans, for
@@ -442,7 +437,7 @@ export function TariePageContent() {
       <section id="mobile-app" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800 overflow-hidden">
         <Container>
           <Fade>
-            <p className="text-xs uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
               The Citizen App
             </p>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl">
@@ -464,7 +459,7 @@ export function TariePageContent() {
       <section id="what-was-built" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <p className="text-xs uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
               My Role
             </p>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl max-w-3xl">
@@ -486,7 +481,7 @@ export function TariePageContent() {
               ].map((tag) => (
                 <span
                   key={tag}
-                  className="px-3 py-1.5 border border-purple-300/80 dark:border-purple-900/60 text-purple-800 dark:text-purple-400 text-xs font-medium rounded-full bg-purple-50/30 dark:bg-transparent whitespace-nowrap"
+                  className="px-3 py-1.5 rounded-full border border-[var(--highlight)]/40 bg-[var(--highlight)]/10 text-[var(--highlight)] text-xs font-medium whitespace-nowrap"
                 >
                   {tag}
                 </span>
@@ -502,7 +497,7 @@ export function TariePageContent() {
       <section id="ongoing-learning" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <p className="text-xs uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
+            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
               Ongoing Learning
             </p>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl">
@@ -522,7 +517,7 @@ export function TariePageContent() {
           <Fade className="mt-12">
             <div className="grid gap-6 sm:grid-cols-3">
               {[
-                { title: 'Proposed Pilot Region', sub: 'Delta State, 25 LGAs', status: 'Active conversations', color: 'bg-green-500' },
+                { title: 'Proposed Pilot Region', sub: 'Delta State, 25 LGAs', status: 'Active conversations', color: 'bg-[var(--highlight)]' },
                 { title: 'Fundraising', sub: 'Applying to accelerators & incubators', status: 'In progress', color: 'bg-yellow-500' },
                 { title: 'Elections', sub: 'Nigeria General Elections Jan/Feb 2027', status: 'Strategic window', color: 'bg-blue-500' },
               ].map((card) => (
@@ -532,7 +527,7 @@ export function TariePageContent() {
                 >
                   <div className="flex items-center gap-2 mb-3">
                     <span className={`inline-block size-2 rounded-full ${card.color}`} />
-                    <p className="text-xs uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
+                    <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
                       {card.status}
                     </p>
                   </div>
@@ -561,7 +556,7 @@ export function TariePageContent() {
             <span className="text-xs uppercase font-bold tracking-widest text-neutral-400 dark:text-zinc-500">
               Next Project
             </span>
-            <span className="text-2xl font-bold text-neutral-950 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+            <span className="text-2xl font-bold text-neutral-950 dark:text-white group-hover:text-[var(--highlight)] transition-colors">
               COMMS →
             </span>
           </Link>
@@ -593,6 +588,71 @@ export function TariePageContent() {
       `}</style>
 
     </>
+  )
+}
+
+/* ─── Hero product demo — desktop browser frame, autoplay muted loop ──────── */
+function HeroVideo() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(true)
+
+  const toggle = () => {
+    const v = videoRef.current
+    if (!v) return
+    if (v.paused) {
+      void v.play()
+      setPlaying(true)
+    } else {
+      v.pause()
+      setPlaying(false)
+    }
+  }
+
+  return (
+    <Container className="my-10 md:my-14">
+      <div className="overflow-hidden rounded-xl border border-[#E5E5E0] bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 md:rounded-2xl">
+        {/* Title bar — desktop window chrome */}
+        <div className="flex items-center gap-2 border-b border-[#E5E5E0] bg-neutral-100/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/80">
+          <span className="size-3 rounded-full bg-neutral-300 dark:bg-zinc-700" />
+          <span className="size-3 rounded-full bg-neutral-300 dark:bg-zinc-700" />
+          <span className="size-3 rounded-full bg-neutral-300 dark:bg-zinc-700" />
+          <div className="ml-3 flex-1">
+            <div className="mx-auto w-fit max-w-full rounded-md bg-white px-3 py-1 font-mono text-[11px] text-neutral-500 ring-1 ring-black/5 dark:bg-zinc-800 dark:text-zinc-400 dark:ring-white/5">
+              app.tarie.org
+            </div>
+          </div>
+        </div>
+
+        {/* Video + center control */}
+        <div className="group relative bg-black" style={{ aspectRatio: '2880 / 1720' }}>
+          <video
+            ref={videoRef}
+            className="h-full w-full object-cover"
+            src="/tarie-intelligence-interface.mp4"
+            poster="/images/Overview_Governance%20Intelligence.png"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+          />
+          <button
+            type="button"
+            onClick={toggle}
+            aria-label={playing ? 'Pause video' : 'Play video'}
+            className="absolute inset-0 flex items-center justify-center"
+          >
+            <span className="flex size-14 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur-sm transition-all duration-300 group-hover:scale-105 group-hover:bg-black/55">
+              {playing ? (
+                <Pause className="size-6" />
+              ) : (
+                <Play className="size-6 translate-x-0.5" />
+              )}
+            </span>
+          </button>
+        </div>
+      </div>
+    </Container>
   )
 }
 
@@ -659,8 +719,8 @@ function WhatWasBuiltBento() {
       <Fade>
         <div className="h-full rounded-3xl border border-[#E5E5E0] dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5 shadow-sm flex flex-col">
           <div className="rounded-2xl overflow-hidden h-32 border border-[#E5E5E0]/60 dark:border-zinc-800/60
-                          bg-gradient-to-br from-purple-100/80 via-indigo-50 to-blue-100/60
-                          dark:from-purple-950/40 dark:via-zinc-900 dark:to-zinc-900">
+                          bg-gradient-to-br from-[#F4DACB]/80 via-[#FAEEE5] to-[#F7EFE6]/60
+                          dark:from-[#B25533]/25 dark:via-zinc-900 dark:to-zinc-900">
             <SystemsMapIllustration />
           </div>
           <h3 className="mt-5 text-base font-bold text-[#1A1A1A] dark:text-white">
@@ -678,8 +738,8 @@ function WhatWasBuiltBento() {
       <Fade className="md:row-span-2">
         <div className="h-full flex flex-col gap-4">
           <div className="flex-1 rounded-3xl border border-[#E5E5E0] dark:border-zinc-800 shadow-sm overflow-hidden
-                          bg-gradient-to-b from-purple-100/70 via-pink-50/80 to-rose-100/60
-                          dark:from-purple-950/30 dark:via-zinc-900 dark:to-zinc-900
+                          bg-gradient-to-b from-[#F4DACB]/70 via-[#FBF1EA]/80 to-[#F7EFE6]/60
+                          dark:from-[#B25533]/20 dark:via-zinc-900 dark:to-zinc-900
                           p-4 flex flex-col justify-center">
             <BriefCarousel />
           </div>
@@ -729,8 +789,8 @@ function WhatWasBuiltBento() {
       <Fade>
         <div className="h-full rounded-3xl border border-[#E5E5E0] dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5 shadow-sm flex flex-col">
           <div className="rounded-2xl overflow-hidden h-32 border border-[#E5E5E0]/60 dark:border-zinc-800/60
-                          bg-gradient-to-br from-emerald-100/70 via-teal-50 to-green-100/50
-                          dark:from-emerald-950/40 dark:via-zinc-900 dark:to-zinc-900">
+                          bg-gradient-to-br from-[#F4DACB]/80 via-[#FAEEE5] to-[#F7EFE6]/60
+                          dark:from-[#B25533]/25 dark:via-zinc-900 dark:to-zinc-900">
             <SignalIllustration />
           </div>
           <h3 className="mt-5 text-base font-bold text-[#1A1A1A] dark:text-white">
@@ -785,7 +845,7 @@ function BriefCarousel() {
             {failed[i] ? (
               /* Branded stand-in until the slide export is added */
               <div className="w-full h-full flex flex-col items-center justify-center gap-3 px-8 text-center bg-[#F4EAD7]">
-                <span className="font-serif text-3xl font-bold text-[#1C6B3C] lowercase">tarié</span>
+                <span className="font-serif text-3xl font-bold text-[#B25533] lowercase">tarié</span>
                 <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#A4543F]">
                   Systems brief · {String(i + 1).padStart(2, '0')}
                 </span>
@@ -817,7 +877,7 @@ function BriefCarousel() {
             onClick={() => setIndex(i)}
             className={`h-1.5 rounded-full transition-all duration-300 ${
               i === index
-                ? 'w-5 bg-purple-600 dark:bg-purple-400'
+                ? 'w-5 bg-[var(--highlight)]'
                 : 'w-1.5 bg-neutral-400/50 dark:bg-zinc-600 hover:bg-neutral-500/70'
             }`}
           />
@@ -837,32 +897,32 @@ function SystemsMapIllustration() {
     <svg viewBox="0 0 360 240" className="w-full h-full" role="img"
          aria-label="Systems map: citizens, officials, and agencies connected through one governance core">
       {/* Faint orbit rings */}
-      <circle cx="180" cy="120" r="56" fill="none" className="stroke-purple-600/10 dark:stroke-purple-400/15" strokeWidth="1" />
-      <circle cx="180" cy="120" r="92" fill="none" className="stroke-purple-600/10 dark:stroke-purple-400/10" strokeWidth="1" />
+      <circle cx="180" cy="120" r="56" fill="none" className="stroke-[var(--highlight)]/10" strokeWidth="1" />
+      <circle cx="180" cy="120" r="92" fill="none" className="stroke-[var(--highlight)]/10" strokeWidth="1" />
 
       {/* Spokes */}
       {nodes.map(([x, y], i) => (
         <line key={i} x1="180" y1="120" x2={x} y2={y}
-              className="stroke-purple-600/25 dark:stroke-purple-400/25" strokeWidth="1.25" />
+              className="stroke-[var(--highlight)]/25" strokeWidth="1.25" />
       ))}
 
       {/* Outer nodes */}
       {nodes.map(([x, y], i) => (
         <g key={i}>
           <circle cx={x} cy={y} r="12"
-                  className="fill-white dark:fill-zinc-800 stroke-purple-600/40 dark:stroke-purple-400/40"
+                  className="fill-white dark:fill-zinc-800 stroke-[var(--highlight)]/40"
                   strokeWidth="1.25" />
-          <circle cx={x} cy={y} r="3.5" className="fill-purple-600/60 dark:fill-purple-400/70" />
+          <circle cx={x} cy={y} r="3.5" className="fill-[var(--highlight)]/60" />
         </g>
       ))}
 
       {/* Stray signal dots */}
-      <circle cx="142" cy="84" r="3" className="fill-purple-600/30 dark:fill-purple-400/40" />
-      <circle cx="226" cy="160" r="3" className="fill-purple-600/30 dark:fill-purple-400/40" />
-      <circle cx="206" cy="74" r="2.5" className="fill-purple-600/20 dark:fill-purple-400/30" />
+      <circle cx="142" cy="84" r="3" className="fill-[var(--highlight)]/30" />
+      <circle cx="226" cy="160" r="3" className="fill-[var(--highlight)]/30" />
+      <circle cx="206" cy="74" r="2.5" className="fill-[var(--highlight)]/20" />
 
       {/* Core */}
-      <circle cx="180" cy="120" r="24" className="fill-purple-600" />
+      <circle cx="180" cy="120" r="24" className="fill-[var(--highlight)]" />
       <text x="180" y="120" dy="5" textAnchor="middle"
             className="fill-white font-bold" style={{ fontSize: 14 }}>
         T
@@ -874,15 +934,15 @@ function SystemsMapIllustration() {
 /* Priority bars — scope, prioritize, sequence */
 function RoadmapIllustration() {
   const rows = [
-    { tag: 'P0', width: '85%', fill: 'bg-purple-600' },
-    { tag: 'P1', width: '62%', fill: 'bg-purple-400/80' },
-    { tag: 'P2', width: '42%', fill: 'bg-purple-300/70 dark:bg-purple-800/70' },
+    { tag: 'P0', width: '85%', fill: 'bg-[var(--highlight)]' },
+    { tag: 'P1', width: '62%', fill: 'bg-[var(--highlight)]/70' },
+    { tag: 'P2', width: '42%', fill: 'bg-[var(--highlight)]/40' },
     { tag: 'P3', width: '26%', fill: 'bg-neutral-300 dark:bg-zinc-700' },
   ]
   return (
     <div className="rounded-2xl border border-[#E5E5E0]/60 dark:border-zinc-800/60 p-4 h-32 flex flex-col justify-center gap-2.5
-                    bg-gradient-to-br from-amber-100/70 via-orange-50 to-rose-100/50
-                    dark:from-amber-950/30 dark:via-zinc-900 dark:to-zinc-900">
+                    bg-gradient-to-br from-[#F4DACB]/80 via-[#FAEEE5] to-[#F7EFE6]/60
+                    dark:from-[#B25533]/25 dark:via-zinc-900 dark:to-zinc-900">
       {rows.map((row) => (
         <div key={row.tag} className="flex items-center gap-3">
           <span className="font-mono text-[9px] text-neutral-400 dark:text-zinc-500 w-5 flex-shrink-0">
@@ -912,8 +972,8 @@ function ToolCloudIllustration() {
   ]
   return (
     <div className="relative h-32 rounded-2xl overflow-hidden border border-[#E5E5E0]/70 dark:border-zinc-800/70
-                    bg-gradient-to-b from-purple-200/70 via-pink-100/60 to-rose-100/70
-                    dark:from-purple-950/50 dark:via-zinc-900 dark:to-zinc-900">
+                    bg-gradient-to-b from-[#EFC9B4]/70 via-[#F6E2D4]/60 to-[#F7EFE6]/70
+                    dark:from-[#B25533]/30 dark:via-zinc-900 dark:to-zinc-900">
       {chips.map((chip) => (
         <span
           key={chip.name}
@@ -935,24 +995,24 @@ function SignalIllustration() {
          aria-label="Signal arcs radiating from a source toward scattered citizen dots">
       {/* Radiating arcs */}
       <path d="M 91.6 75 A 55 55 0 0 1 91.6 165" fill="none"
-            className="stroke-purple-600/45 dark:stroke-purple-400/50" strokeWidth="2" strokeLinecap="round" />
+            className="stroke-[var(--highlight)]/45" strokeWidth="2" strokeLinecap="round" />
       <path d="M 117.4 38.1 A 100 100 0 0 1 117.4 201.9" fill="none"
-            className="stroke-purple-600/30 dark:stroke-purple-400/35" strokeWidth="2" strokeLinecap="round" />
+            className="stroke-[var(--highlight)]/30" strokeWidth="2" strokeLinecap="round" />
       <path d="M 143.2 1.2 A 145 145 0 0 1 143.2 238.8" fill="none"
-            className="stroke-purple-600/15 dark:stroke-purple-400/20" strokeWidth="2" strokeLinecap="round" />
+            className="stroke-[var(--highlight)]/15" strokeWidth="2" strokeLinecap="round" />
 
       {/* Citizen dots being reached */}
-      <circle cx="205" cy="62" r="4" className="fill-purple-600/50 dark:fill-purple-400/60" />
-      <circle cx="252" cy="112" r="5" className="fill-purple-600/70 dark:fill-purple-400/80" />
-      <circle cx="218" cy="172" r="4" className="fill-purple-600/50 dark:fill-purple-400/60" />
-      <circle cx="292" cy="74" r="3.5" className="fill-purple-600/35 dark:fill-purple-400/45" />
-      <circle cx="304" cy="152" r="4.5" className="fill-purple-600/45 dark:fill-purple-400/55" />
+      <circle cx="205" cy="62" r="4" className="fill-[var(--highlight)]/50" />
+      <circle cx="252" cy="112" r="5" className="fill-[var(--highlight)]/70" />
+      <circle cx="218" cy="172" r="4" className="fill-[var(--highlight)]/50" />
+      <circle cx="292" cy="74" r="3.5" className="fill-[var(--highlight)]/35" />
+      <circle cx="304" cy="152" r="4.5" className="fill-[var(--highlight)]/45" />
       <circle cx="332" cy="114" r="3" className="fill-neutral-400/60 dark:fill-zinc-600" />
       <circle cx="262" cy="200" r="3" className="fill-neutral-400/60 dark:fill-zinc-600" />
       <circle cx="276" cy="36" r="3" className="fill-neutral-400/60 dark:fill-zinc-600" />
 
       {/* Source */}
-      <circle cx="60" cy="120" r="18" className="fill-purple-600" />
+      <circle cx="60" cy="120" r="18" className="fill-[var(--highlight)]" />
       <circle cx="60" cy="120" r="6" className="fill-white" />
     </svg>
   )

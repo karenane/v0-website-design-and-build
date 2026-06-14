@@ -23,11 +23,8 @@ export default async function WritingPage() {
       <main className="flex-1">
         {/* Hero */}
         <section className="border-b border-border bg-background">
-          <div className="mx-auto max-w-6xl px-6 py-20 lg:px-10 lg:py-28">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Writing
-            </p>
-            <h1 className="mt-6 max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.06] tracking-tight text-foreground md:text-5xl lg:text-6xl">
+          <div className="mx-auto max-w-6xl px-6 py-20 md:py-28 lg:px-10">
+            <h1 className="max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.06] tracking-tight text-foreground md:text-5xl lg:text-6xl">
               Notes on systems, governance &amp; building.
             </h1>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg">

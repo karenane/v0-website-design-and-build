@@ -71,7 +71,7 @@ export function TechStack() {
                 {category.tags.map((tag, i) => (
                   <span
                     key={i}
-                    className="px-4 py-1.5 bg-secondary/60 border border-border text-sm text-foreground/90 rounded-full font-medium"
+                    className="px-4 py-1.5 bg-[var(--highlight)]/10 border border-[var(--highlight)]/40 text-sm text-[var(--highlight)] rounded-full font-medium"
                   >
                     {tag}
                   </span>

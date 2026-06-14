@@ -23,7 +23,7 @@ export function SkillsSection() {
                 {group.skills.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-muted-foreground"
+                    className="rounded-full border border-[var(--highlight)]/40 bg-[var(--highlight)]/10 px-3 py-1.5 text-xs font-medium text-[var(--highlight)]"
                   >
                     {skill}
                   </span>

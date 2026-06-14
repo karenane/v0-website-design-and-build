@@ -43,7 +43,7 @@ function Tags({ tags }: { tags: string[] }) {
       {tags.map((tag) => (
         <span
           key={tag}
-          className="rounded-full bg-secondary px-3 py-1 text-xs font-medium text-secondary-foreground"
+          className="rounded-full border border-[var(--highlight)]/40 bg-[var(--highlight)]/10 px-3 py-1 text-xs font-medium text-[var(--highlight)]"
         >
           {tag}
         </span>
@@ -57,7 +57,7 @@ export function FeaturedWork() {
     <section className="bg-background py-20 lg:py-24">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="flex flex-col gap-4">
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-highlight">
             Case studies
           </p>
           <h2 className="max-w-xl text-balance font-heading text-3xl font-semibold tracking-tight text-foreground md:text-4xl">

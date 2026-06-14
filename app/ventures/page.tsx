@@ -16,6 +16,30 @@ export const metadata: Metadata = {
 // (request 2026-06-13). Flip to true to restore them.
 const SHOW_TARIE_DETAILS = false
 
+// Hand-drawn marker circle around a word — terracotta accent (cf. Squiggle on /work).
+function Circled({ children }: { children: React.ReactNode }) {
+  return (
+    <span className="relative inline-block">
+      {children}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 100 50"
+        preserveAspectRatio="none"
+        className="pointer-events-none absolute -left-[8%] -top-[16%] h-[132%] w-[116%] text-highlight"
+      >
+        <path
+          d="M50 5 C76 3 95 13 94 25 C93 40 70 46 47 46 C21 46 6 37 6 24 C6 11 31 4 58 4 C73 4 87 7 93 12"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="3"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+    </span>
+  )
+}
+
 export default function VenturesPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -24,11 +48,9 @@ export default function VenturesPage() {
         {/* ── HERO ─────────────────────────────────────────────────────── */}
         <section className="border-b border-border">
           <div className="mx-auto max-w-6xl px-6 py-20 md:py-28 lg:px-10">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-              Ventures
-            </p>
-            <h1 className="mt-6 max-w-4xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-              Systems I&apos;m building — Two First-of-Its-Kind Ventures
+            <h1 className="max-w-4xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
+              Systems I&apos;m building — <Circled>Two</Circled>{' '}
+              First-of-Its-Kind Ventures
             </h1>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
               The ventures I build are bets on better systems. Tarié modernizes
@@ -44,7 +66,7 @@ export default function VenturesPage() {
           <div className="mx-auto max-w-6xl px-6 py-20 md:py-28 lg:px-10">
             {/* Header — logo + sector + live status */}
             <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-              <span className="inline-flex items-center rounded-xl bg-[#F5F0E8] px-4 py-2.5 ring-1 ring-border">
+              <span className="inline-flex items-center rounded-xl bg-white px-4 py-2.5 ring-1 ring-border">
                 <Image
                   src="/images/tarie logo no bg.png"
                   alt="Tarié"
@@ -53,7 +75,7 @@ export default function VenturesPage() {
                   className="h-8 w-auto"
                 />
               </span>
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                 Governance Infrastructure
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100/70 px-3 py-1 text-xs font-medium text-emerald-900 ring-1 ring-emerald-600/30 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-700/60">
@@ -73,7 +95,7 @@ export default function VenturesPage() {
 
             {/* Thesis */}
             <div className="mt-12 max-w-3xl">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-highlight">
                 The Thesis
               </p>
               <div className="mt-6 space-y-6 text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -111,13 +133,13 @@ export default function VenturesPage() {
 
             {/* The solution — two interconnected products, plain text */}
             <div className="mt-16 md:mt-20">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-highlight">
                 The Solution — Two Interconnected Products
               </p>
               <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-12">
                 <div className="border-t border-border pt-6">
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-[#1C6B3C] dark:text-[#8FCE7E]">
+                    <span className="font-mono text-xs text-highlight">
                       01
                     </span>
                     <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -137,7 +159,7 @@ export default function VenturesPage() {
                 </div>
                 <div className="border-t border-border pt-6">
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-xs text-[#1C6B3C] dark:text-[#8FCE7E]">
+                    <span className="font-mono text-xs text-highlight">
                       02
                     </span>
                     <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -165,8 +187,8 @@ export default function VenturesPage() {
             </div>
 
             {/* AI layer + CTA */}
-            <blockquote className="mt-12 max-w-2xl border-l-2 border-[#7C3AED]/50 pl-5">
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#7C3AED] dark:text-[#A78BFA]">
+            <blockquote className="mt-12 max-w-2xl border-l-2 border-highlight/50 pl-5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-highlight">
                 The AI Layer
               </p>
               <p className="mt-2 text-pretty text-lg leading-relaxed text-foreground">
@@ -208,7 +230,7 @@ export default function VenturesPage() {
                   COMMS
                 </span>
               </span>
-              <span className="font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
                 Cultural Infrastructure
               </span>
             </div>
@@ -266,17 +288,19 @@ export default function VenturesPage() {
         </section>
 
         {/* ── HOW THEY FIT TOGETHER (closing statement) ────────────────── */}
-        <section className="bg-[#0D1F14]">
-          <div className="mx-auto max-w-3xl px-6 py-24 text-center md:py-32 lg:px-10">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#8FCE7E]">
-              How they fit together
-            </p>
-            <h2 className="mt-7 text-balance font-heading text-2xl font-bold uppercase leading-[1.3] tracking-tight text-[#F5F0E8] md:text-[1.75rem] lg:text-[2rem]">
-              Africa&apos;s development challenges aren&apos;t resource
-              problems—they&apos;re infrastructure and narrative problems. Comms
-              coordinates the narrative layer that shapes civic development,
-              Tarié builds the operational connective tissue.
-            </h2>
+        <section className="border-t border-border bg-background">
+          <div className="mx-auto max-w-5xl px-6 py-20 md:py-28 lg:px-10">
+            <div className="rounded-3xl bg-foreground px-8 py-16 text-center text-background md:px-16 md:py-20">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-background/60">
+                How they fit together
+              </p>
+              <h2 className="mx-auto mt-7 max-w-3xl text-balance font-heading text-2xl font-bold uppercase leading-[1.3] tracking-tight md:text-[1.75rem] lg:text-[2rem]">
+                Africa&apos;s development challenges aren&apos;t resource
+                problems—they&apos;re infrastructure and narrative problems. Comms
+                coordinates the narrative layer that shapes civic development,
+                Tarié builds the operational connective tissue.
+              </h2>
+            </div>
           </div>
         </section>
       </main>
