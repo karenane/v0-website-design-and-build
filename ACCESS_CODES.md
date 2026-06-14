@@ -74,9 +74,10 @@ persist (the dashboard shows an amber warning). To make it durable:
 
 1. Vercel → your project → **Storage / Marketplace → Upstash → Redis** (or create
    a database at [upstash.com](https://upstash.com)).
-2. Linking via Vercel auto-injects `UPSTASH_REDIS_REST_URL` +
-   `UPSTASH_REDIS_REST_TOKEN`. For local dev, copy the same two values into
-   `.env.local`.
+2. Linking via Vercel auto-injects the credentials. The app accepts **either**
+   naming the integration uses: `UPSTASH_REDIS_REST_URL` + `UPSTASH_REDIS_REST_TOKEN`
+   (native Upstash) **or** `KV_REST_API_URL` + `KV_REST_API_TOKEN` (Vercel KV-style).
+   For local dev, copy one matching pair into `.env.local`.
 3. Redeploy. The dashboard badge flips from **In-memory** to **Redis**.
 
 ## ⚠️ Rollout order (important — don't break the live gate)

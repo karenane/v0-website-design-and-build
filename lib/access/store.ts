@@ -23,17 +23,17 @@ const KEY = (hash: string) => `tarie:code:${hash}`
 
 export type StoreBackend = 'redis' | 'memory'
 
-const redisConfigured =
-  !!process.env.UPSTASH_REDIS_REST_URL && !!process.env.UPSTASH_REDIS_REST_TOKEN
+// Accept both the native Upstash integration (UPSTASH_REDIS_REST_*) and the
+// Vercel KV / Marketplace naming (KV_REST_API_*) — the same Upstash database is
+// injected under different var names depending on how it was connected.
+const redisUrl = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL
+const redisToken = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN
+
+const redisConfigured = !!redisUrl && !!redisToken
 
 export const STORE_BACKEND: StoreBackend = redisConfigured ? 'redis' : 'memory'
 
-const redis = redisConfigured
-  ? new Redis({
-      url: process.env.UPSTASH_REDIS_REST_URL!,
-      token: process.env.UPSTASH_REDIS_REST_TOKEN!,
-    })
-  : null
+const redis = redisConfigured ? new Redis({ url: redisUrl!, token: redisToken! }) : null
 
 // In-memory fallback (module-scoped; survives within a single server process).
 const mem = new Map<string, CodeMeta>()
