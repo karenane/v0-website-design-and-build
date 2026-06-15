@@ -39,44 +39,67 @@ export function TechStack() {
         </p>
       </div>
 
-      {/* 4-Quadrant Skills Grid Insertion */}
+      {/* Capability index — clean list, one discipline per row */}
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:mt-14">
+        <div className="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
           {[
             {
-              title: "Product & Strategy",
-              tags: ["Product Strategy", "Systems Thinking", "0→1 Product Building", "Go-to-Market", "Roadmapping", "Stakeholder Management"]
+              title: 'Product & Strategy',
+              skills: [
+                'Product Strategy',
+                'Systems Thinking',
+                '0→1 Product Building',
+                'Go-to-Market',
+                'Roadmapping',
+                'Stakeholder Management',
+              ],
             },
             {
-              title: "Design",
-              tags: ["Product Design", "Design Systems", "Interaction Design", "Prototyping", "User Research", "Information Architecture"]
+              title: 'Design',
+              skills: [
+                'Product Design',
+                'Design Systems',
+                'Interaction Design',
+                'Prototyping',
+                'User Research',
+                'Information Architecture',
+              ],
             },
             {
-              title: "Growth & Data",
-              tags: ["A/B Experimentation", "Data-Driven Design", "Conversion Optimization", "Retention", "Analytics"]
+              title: 'Growth & Data',
+              skills: [
+                'A/B Experimentation',
+                'Data-Driven Design',
+                'Conversion Optimization',
+                'Retention',
+                'Analytics',
+              ],
             },
             {
-              title: "Building",
-              tags: ["AI Product Development", "Rapid Prototyping", "Frontend Vibe-Coding", "No-Code / Low-Code", "Brand & Visual Design"]
-            }
+              title: 'Building',
+              skills: [
+                'AI Product Development',
+                'Rapid Prototyping',
+                'Frontend Vibe-Coding',
+                'No-Code / Low-Code',
+                'Brand & Visual Design',
+              ],
+            },
           ].map((category) => (
-            <div
-              key={category.title}
-              className="rounded-2xl border border-border bg-card p-8 shadow-sm transition-shadow duration-300 hover:shadow-md"
-            >
-              <h3 className="text-xl font-bold font-heading text-highlight">
+            <div key={category.title}>
+              <h3 className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-highlight">
                 {category.title}
               </h3>
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                {category.tags.map((tag, i) => (
-                  <span
-                    key={i}
-                    className="px-4 py-1.5 bg-[var(--highlight)]/10 border border-[var(--highlight)]/40 text-sm text-[var(--highlight)] rounded-full font-medium"
+              <ul className="mt-5 border-t border-border">
+                {category.skills.map((skill) => (
+                  <li
+                    key={skill}
+                    className="border-b border-border py-2.5 text-[15px] leading-snug text-foreground"
                   >
-                    {tag}
-                  </span>
+                    {skill}
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

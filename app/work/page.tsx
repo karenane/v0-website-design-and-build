@@ -3,8 +3,9 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { LogoBar } from '@/components/logo-bar'
 import { SocialProof } from '@/components/social-proof'
-import { ExperienceCarousel } from '@/components/experience-carousel'
+import { ExperienceFaq } from '@/components/experience-faq'
 import { FeaturedWork } from '@/components/featured-work'
+import { DesignPhilosophy } from '@/components/design-philosophy'
 import { TechStack } from '@/components/tech-stack'
 
 export const metadata: Metadata = {
@@ -64,8 +65,11 @@ export default function WorkPage() {
         {/* Selected work */}
         <FeaturedWork />
 
-        {/* Work experience carousel */}
-        <ExperienceCarousel />
+        {/* Design philosophy — editorial long-form */}
+        <DesignPhilosophy />
+
+        {/* Work experience — FAQ-style accordion */}
+        <ExperienceFaq />
 
         {/* Tech stack (merged capabilities) */}
         <TechStack />
