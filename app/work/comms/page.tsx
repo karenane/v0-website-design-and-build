@@ -14,15 +14,15 @@ export const metadata: Metadata = {
 const pillars = [
   {
     title: 'Entertainment',
-    body: 'A platform built around how African audiences actually discover, consume, and pay for entertainment — designed for the realities of the market, not imported assumptions.',
+    body: 'A platform built around how African audiences actually discover, consume, and pay for entertainment, designed for the realities of the market, not imported assumptions.',
   },
   {
     title: 'Infrastructure',
-    body: 'The connective layer between creators, distributors, and audiences — the rails that the next generation of African entertainment products can build on top of.',
+    body: 'The connective layer between creators, distributors, and audiences, the rails that the next generation of African entertainment products can build on top of.',
   },
   {
     title: '0→1 Building',
-    body: 'Built from zero — product vision, system design, brand, and go-to-market — as Founder & CEO, with the same end-to-end ownership that defines the rest of this work.',
+    body: 'Built from zero (product vision, system design, brand, and go-to-market) as Founder & CEO, with the same end-to-end ownership that defines the rest of this work.',
   },
 ]
 
@@ -48,7 +48,7 @@ export default function CommsWorkPage() {
             </h1>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
               A 0→1 venture building the infrastructure layer for African
-              entertainment — from product vision to brand and go-to-market.
+              entertainment, from product vision to brand and go-to-market.
             </p>
 
             <div className="mt-12 flex items-center justify-center overflow-hidden rounded-2xl border border-border bg-secondary px-6 py-20">

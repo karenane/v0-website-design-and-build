@@ -23,7 +23,7 @@ const comms: FeaturedProject = {
   company: 'COMMS',
   title: 'Building African entertainment infrastructure',
   description:
-    'A 0→1 venture building the infrastructure layer for African entertainment — from product vision to brand and go-to-market.',
+    'A 0→1 venture building the infrastructure layer for African entertainment, from product vision to brand and go-to-market.',
   tags: ['Entertainment', 'Infrastructure', '0→1'],
   href: '/work/comms',
 }

@@ -2,12 +2,16 @@ import { NextResponse } from 'next/server'
 import {
   ACCESS_COOKIE,
   ACCESS_COOKIE_TTL_MS,
+  ADMIN_ACCESS_HASH,
+  adminPasswordConfigured,
+  checkAdminPassword,
   cookieOptions,
   hashSubmittedCode,
   saltStatus,
   signToken,
   tierForHash,
   validityHoursFor,
+  validityMsFor,
 } from '@/lib/access/server'
 import { recordUse } from '@/lib/access/store'
 
@@ -27,6 +31,25 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: 'invalid' }, { status: 400 })
   }
 
+  const raw = String(body?.code ?? '')
+
+  // Owner shortcut: the admin password (same one as /admin/codes) also unlocks
+  // the case study. Checked against the raw input before canonicalization, and
+  // before the salt check so the owner can get in even if the salt is missing.
+  // Uses the extended (12h) window and a sentinel hash that the store can't revoke.
+  if (adminPasswordConfigured() && checkAdminPassword(raw)) {
+    const expiresAt = Date.now() + validityMsFor('extended')
+    const token = signToken({
+      h: ADMIN_ACCESS_HASH,
+      t: 'extended',
+      wexp: expiresAt,
+      exp: Date.now() + ACCESS_COOKIE_TTL_MS,
+    })
+    const res = NextResponse.json({ ok: true, tier: 'extended', expiresAt })
+    res.cookies.set(ACCESS_COOKIE, token, cookieOptions(ACCESS_COOKIE_TTL_MS))
+    return res
+  }
+
   const status = saltStatus()
   if (status !== 'ok') {
     // Salt not set or doesn't match the committed batch — fail closed.
@@ -36,7 +59,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: 'unavailable' }, { status: 503 })
   }
 
-  const raw = String(body?.code ?? '')
   const hash = await hashSubmittedCode(raw)
   const tier = hash ? tierForHash(hash) : null
   if (!hash || !tier) {

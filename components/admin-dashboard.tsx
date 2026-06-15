@@ -204,7 +204,7 @@ export function AdminDashboard() {
 
       {!data.labelsResolved && (
         <p className="mt-4 text-xs text-muted-foreground">
-          Codes are shown by hash prefix — the raw codes aren’t stored on the server. Run the
+          Codes are shown by hash prefix. The raw codes aren’t stored on the server. Run the
           dashboard locally (with <code className="font-mono">access-codes.private.json</code> present)
           to see masked codes.
         </p>

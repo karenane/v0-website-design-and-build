@@ -139,9 +139,9 @@ export function TariePageContent() {
               Africa&apos;s first AI-powered governance intelligence infrastructure.
             </h2>
             <p className="text-[15px] md:text-base text-[#C7BBAE] leading-[1.75]">
-              AI isn&apos;t a feature — it&apos;s built into the system. Through modernizing governance
+              AI isn&apos;t a feature. It&apos;s built into the system. Through modernizing governance
               infrastructure, over 200 million people can have direct, modernized channels to
-              influence policies that affect their everyday lives — propose, track, and verify
+              influence policies that affect their everyday lives: propose, track, and verify
               development projects for their communities, and communicate with their elected
               government officials through the Tarié Governance OS.
             </p>
@@ -180,15 +180,15 @@ export function TariePageContent() {
           <Fade className="mt-12">
             <div className="space-y-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100 max-w-3xl">
               <p>
-                Nigeria&apos;s democratic institutions are failing — not because of bad leaders alone,
+                Nigeria&apos;s democratic institutions are failing, not because of bad leaders alone,
                 but because the infrastructure connecting citizens to governance was never built.
                 Inherited from a colonial era designed for extraction, not participation, this gap
                 has persisted across administrations, parties, and decades. The problem is
                 structural and systemic. So is our solution.
               </p>
               <p>
-                Growing up in Niger Delta — the oil capital of Nigeria, yet one of its most
-                underdeveloped regions — I saw firsthand how the distance between a local
+                Growing up in Niger Delta, the oil capital of Nigeria, yet one of its most
+                underdeveloped regions, I saw firsthand how the distance between a local
                 community&apos;s needs and a federal policy office isn&apos;t just miles. It&apos;s a complete
                 absence of functional infrastructure.
               </p>
@@ -205,7 +205,7 @@ export function TariePageContent() {
               The Systems Problem
             </p>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl max-w-3xl">
-              A democracy that functions at the top — and is inaudible at the bottom.
+              A democracy that functions at the top and is inaudible at the bottom.
             </h2>
           </Fade>
 
@@ -214,14 +214,14 @@ export function TariePageContent() {
               <p>
                 All founding principles of democracy share the same belief: that it requires a
                 system guaranteeing the people the right to freely determine their own destiny.
-                In Nigeria — Africa&apos;s largest democracy with over 240 million people — this
+                In Nigeria, Africa&apos;s largest democracy with over 240 million people, this
                 promise has not been translated into infrastructure that bridges citizens and
                 their government at any meaningful scale.
               </p>
               <p>
                 Nigeria&apos;s governance framework was inherited from a colonial administration and
                 remains fundamentally unchanged from colonial-era systems established over 80
-                years ago — a system deliberately designed to control populations and extract
+                years ago, a system deliberately designed to control populations and extract
                 resources, not to serve them or hear them.
               </p>
               <p>
@@ -232,9 +232,9 @@ export function TariePageContent() {
                 and administrative boundaries.
               </p>
               <p>
-                This structural silence has consequences. With a population exceeding 240 million
-                — the majority of whom are under 35, digitally connected, and increasingly
-                politically aware — the absence of functional participation infrastructure has
+                This structural silence has consequences. With a population exceeding 240 million,
+                the majority of whom are under 35, digitally connected, and increasingly
+                politically aware, the absence of functional participation infrastructure has
                 become a profound source of civic disengagement and institutional illegitimacy.
               </p>
             </div>
@@ -251,7 +251,7 @@ export function TariePageContent() {
                     While technology has transformed how citizens communicate, work, and access
                     services globally, the architecture linking citizens to their government
                     persists largely untouched. Young Nigerians organize online, access
-                    information instantly, and report injustices on social media — yet none of
+                    information instantly, and report injustices on social media, yet none of
                     these tools connect them to the institutions responsible for their
                     communities&apos; futures.
                   </p>
@@ -270,7 +270,7 @@ export function TariePageContent() {
                   The Officials Problem
                 </p>
                 <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-                  Government officials operate within inherited frameworks they were born into —
+                  Government officials operate within inherited frameworks they were born into,
                   never trained to interrogate or improve them. This isn&apos;t an indictment of
                   individuals. It&apos;s an indictment of systems we haven&apos;t invested in. Reimagining
                   the system with the goal of building modern tools enables government officials
@@ -302,7 +302,7 @@ export function TariePageContent() {
                 all point to the same diagnosis: citizens have no reliable infrastructure for
                 participation, and government has no reliable infrastructure for direct
                 communications. Institutions that citizens cannot reach, cannot influence, and
-                cannot hold accountable are institutions that lose trust — and eventually,
+                cannot hold accountable are institutions that lose trust, and eventually,
                 legitimacy altogether.
               </p>
             </div>
@@ -325,10 +325,10 @@ export function TariePageContent() {
           <Fade className="mt-10">
             <p className="text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100 max-w-3xl">
               Tarié Governance OS is building the first locally-designed unified governance
-              operating system — a Governance Intelligence layer for government agencies and
+              operating system: a Governance Intelligence layer for government agencies and
               officials, and a Governance Participation layer for citizens. Our Citizen
-              Engagement Platform gives every Nigerian — regardless of literacy level, geography,
-              or income — a direct, structured channel to report issues, propose development
+              Engagement Platform gives every Nigerian, regardless of literacy level, geography,
+              or income, a direct, structured channel to report issues, propose development
               projects, track government accountability, and contribute their voices to the
               decisions that shape their lives.
             </p>
@@ -403,7 +403,7 @@ export function TariePageContent() {
       <section id="the-bet" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <div className="bg-[var(--highlight)] rounded-2xl p-10 md:p-16">
+            <div className="bg-[var(--highlight)] dark:bg-[#b25533] rounded-2xl p-10 md:p-16">
               <p className="text-xs font-bold uppercase tracking-[0.15em] text-white/70 mb-4">
                 The Bet
               </p>
@@ -413,7 +413,7 @@ export function TariePageContent() {
               <div className="mt-8 space-y-4 text-base md:text-lg text-white/90 leading-[1.75] max-w-3xl">
                 <p>
                   In 5–10 years, the data Tarié generates compounds into something unprecedented:
-                  an empirical foundation for reimagining governance — designed by Africans, for
+                  an empirical foundation for reimagining governance, designed by Africans, for
                   Africans, backed by evidence rather than ideology.
                 </p>
                 <p>
@@ -444,7 +444,7 @@ export function TariePageContent() {
               Governance in your pocket.
             </h2>
             <p className="mt-4 text-lg text-neutral-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-              A consumer-grade civic app built for every Nigerian — regardless of literacy level,
+              A consumer-grade civic app built for every Nigerian, regardless of literacy level,
               geography, or income. Report. Track. Engage.
             </p>
           </Fade>
@@ -506,8 +506,8 @@ export function TariePageContent() {
           </Fade>
           <Fade className="mt-8">
             <p className="text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100 max-w-3xl">
-              Tarié operates in an entirely new terrain. Market positioning continues to evolve —
-              acquisition will involve local channels: radio stations, billboards, social media
+              Tarié operates in an entirely new terrain. Market positioning continues to evolve.
+              Acquisition will involve local channels: radio stations, billboards, social media
               influencers, and community leaders. Communication, growth, and retention strategy
               will be determined as real users engage with the product. What we know is the
               problem. The market will teach us the rest.
@@ -836,7 +836,7 @@ function WhatWasBuiltBento() {
             Systems Design &amp; Strategy
           </h3>
           <p className="mt-2 text-sm leading-[1.65] text-[#555] dark:text-zinc-400">
-            Breaking down a structural systems problem into an actionable product roadmap —
+            Breaking down a structural systems problem into an actionable product roadmap:
             identifying the key stakeholders, mapping the system&apos;s failure points, and
             defining how technology could intervene and for whom.
           </p>
@@ -888,7 +888,7 @@ function WhatWasBuiltBento() {
             Design Engineering
           </h3>
           <p className="mt-2 text-sm leading-[1.65] text-[#555] dark:text-zinc-400">
-            Built the prototype using AI-assisted design and development tools — translating
+            Built the prototype using AI-assisted design and development tools, translating
             governance logic into working product flows.
           </p>
         </div>
@@ -907,7 +907,7 @@ function WhatWasBuiltBento() {
           </h3>
           <p className="mt-2 text-sm leading-[1.65] text-[#555] dark:text-zinc-400">
             Developed the positioning and communication strategy grounded in governance
-            education — because ignorance of how the system truly works has historically
+            education, because ignorance of how the system truly works has historically
             benefited those in power.
           </p>
         </div>

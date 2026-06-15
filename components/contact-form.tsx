@@ -64,7 +64,7 @@ export function ContactForm() {
             Message sent.
           </p>
           <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-            Thanks for reaching out — your message is on its way to my inbox
+            Thanks for reaching out. Your message is on its way to my inbox
             and I&apos;ll get back to you soon.
           </p>
         </div>

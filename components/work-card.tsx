@@ -38,11 +38,11 @@ export function WorkCard({ project }: { project: WorkProject }) {
 
         <div className="mt-4 space-y-2 text-sm leading-relaxed">
           <p className="text-muted-foreground">
-            <span className="font-medium text-foreground/70">Challenge — </span>
+            <span className="font-medium text-foreground/70">Challenge: </span>
             {project.challenge}
           </p>
           <p className="text-muted-foreground">
-            <span className="font-medium text-foreground/70">Solution — </span>
+            <span className="font-medium text-foreground/70">Solution: </span>
             {project.solution}
           </p>
         </div>

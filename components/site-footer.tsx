@@ -10,7 +10,14 @@ export function SiteFooter() {
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
             <p className="font-heading text-base font-semibold tracking-tight text-foreground">
-              Karenane E. Iyakoregha
+              {/* The "E" is a discreet, unmarked entry to the admin dashboard
+                  (/admin/codes) — looks like the rest of the name; only the
+                  owner knows it's clickable. Still password-gated server-side. */}
+              Karenane{' '}
+              <Link href="/admin/codes" aria-label="Admin" className="cursor-text text-inherit no-underline">
+                E
+              </Link>
+              . Iyakoregha
             </p>
             <div className="flex items-center gap-2">
               {socialLinks.map((social) => (
@@ -34,15 +41,8 @@ export function SiteFooter() {
         </div>
 
         {/* Bottom line */}
-        <div className="mt-10 flex items-center justify-between border-t border-border pt-6">
+        <div className="mt-10 border-t border-border pt-6">
           <p className="text-xs text-muted-foreground">Made with love · 2026</p>
-          {/* Discreet entry to the password-protected admin dashboard (/admin/codes). */}
-          <Link
-            href="/admin/codes"
-            className="text-xs text-muted-foreground/50 transition-colors hover:text-foreground"
-          >
-            Admin
-          </Link>
         </div>
       </div>
     </footer>

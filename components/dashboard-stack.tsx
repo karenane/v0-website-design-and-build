@@ -10,13 +10,13 @@ const screens = [
     src: '/images/Overview_Governance Intelligence.png',
     badge: '01 — EXECUTIVE OVERVIEW',
     caption: 'Good morning, Commissioner.',
-    sub: 'Civic signal across all 25 LGAs synthesised in real time. Zone status, active reports, and pending responses — at a glance.',
+    sub: 'Civic signal across all 25 LGAs synthesised in real time. Zone status, active reports, and pending responses, at a glance.',
   },
   {
     src: '/images/Overview_Governance Intelligence_darkmode.jpg',
     badge: '02 — DARK MODE',
     caption: 'Built for late-night governance sessions.',
-    sub: 'Full dark mode across every screen — designed for field use and low-light operations rooms.',
+    sub: 'Full dark mode across every screen, designed for field use and low-light operations rooms.',
   },
   {
     src: '/images/Citizens Reports.png',
@@ -28,7 +28,7 @@ const screens = [
     src: '/images/Alerts _ Escalations _png.png',
     badge: '04 — ALERTS & ESCALATIONS',
     caption: '8 active. 2 critical.',
-    sub: 'High-priority incidents routed to the right department — with severity scores, citizen count, and days unresolved.',
+    sub: 'High-priority incidents routed to the right department, with severity scores, citizen count, and days unresolved.',
   },
   {
     src: '/images/Intelligence _ AI Analyst.png',
@@ -63,7 +63,7 @@ export function DashboardStack() {
           Governance Intelligence Dashboard
         </h2>
         <p className="mt-4 text-base text-muted-foreground max-w-2xl leading-relaxed">
-          A role-specific intelligence layer for federal, state, and local government — delivering
+          A role-specific intelligence layer for federal, state, and local government, delivering
           AI-synthesised civic signal from Delta State&apos;s citizen network.
         </p>
       </div>

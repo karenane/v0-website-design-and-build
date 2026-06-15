@@ -85,7 +85,7 @@ export function CareerArc() {
                     I build products at the intersection of systems thinking,
                     strategy, product, and design. My background is in scaling
                     tech products for over 15 million users across West Africa,
-                    the Middle East, and North America—across financial
+                    the Middle East, and North America: financial
                     institutions, crypto, automotive, e-commerce, and AI.
                   </p>
                   <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
@@ -134,8 +134,8 @@ export function CareerArc() {
                   <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
                     In late 2025, I went through the Harvard Kennedy School and
                     Harvard Business School joint degree application process. The
-                    research it demanded—stress-testing ideas about
-                    governance, political economy, and institutional design— became the intellectual foundation for Tarié. The
+                    research it demanded (stress-testing ideas about
+                    governance, political economy, and institutional design) became the intellectual foundation for Tarié. The
                     application didn&apos;t produce a degree. It produced a
                     company.
                   </p>
@@ -146,10 +146,15 @@ export function CareerArc() {
 
           {/* Panel 3 — Current (most prominent) */}
           <Panel index={2}>
-            <article className="overflow-hidden rounded-2xl border border-foreground bg-foreground p-8 text-background lg:p-12">
+            {/* Inverted callout — dark in light mode, terracotta in dark mode
+                (matches the standardised "image 4" treatment: Tarié → The Bet,
+                Ventures → How they fit together). Dark-mode fill uses the DEEPER
+                terracotta #b25533 (not the lighter --highlight #e08b5f) so white
+                text clears WCAG AA contrast. */}
+            <article className="overflow-hidden rounded-2xl border border-foreground bg-foreground p-8 text-background lg:p-12 dark:border-[#b25533] dark:bg-[#b25533] dark:text-white">
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-[200px_1fr]">
                 <div>
-                  <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-background/60">
+                  <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-background/60 dark:text-white/80">
                     Chapter 03 · Now
                   </p>
                   <h3 className="mt-3 font-heading text-3xl font-bold tracking-tight lg:text-4xl">
@@ -158,20 +163,21 @@ export function CareerArc() {
                 </div>
                 <div>
                   <p className="text-balance font-heading text-xl font-bold leading-snug tracking-tight lg:text-2xl">
-                    Founder &amp; CEO, Tarié — Africa&apos;s first AI-powered
+                    Founder &amp; CEO, Tarié — Africa&apos;s first{' '}
+                    <span className="whitespace-nowrap">AI-powered</span>{' '}
                     governance intelligence infrastructure.
                   </p>
-                  <p className="mt-5 text-pretty leading-relaxed text-background/80">
+                  <p className="mt-5 text-pretty leading-relaxed text-background/80 dark:text-white">
                     I started it after asking a question nobody in Nigeria had
                     answered yet: what would governance look like if it was
                     actually designed for the people inside it? That question
-                    became a two-sided platform—a citizen-facing app and an
-                    AI-powered government intelligence dashboard—built from
+                    became a two-sided platform: a citizen-facing app and an
+                    AI-powered government intelligence dashboard, built from
                     zero.
                   </p>
-                  <p className="mt-4 text-pretty leading-relaxed text-background/80">
+                  <p className="mt-4 text-pretty leading-relaxed text-background/80 dark:text-white">
                     Building Tarié is, by definition, changemaking.
-                    Nigeria&apos;s governance architecture is over 70 years old—inherited, colonial, and never redesigned. Tarié is the
+                    Nigeria&apos;s governance architecture is over 70 years old: inherited, colonial, and never redesigned. Tarié is the
                     first serious attempt to change that at a systems level.
                     That&apos;s not a vision statement. That&apos;s the actual
                     work.

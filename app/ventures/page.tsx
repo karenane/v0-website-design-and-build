@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { TariePipelineFlow } from '@/components/tarie-pipeline'
+import { Squiggle } from '@/components/squiggle'
 
 export const metadata: Metadata = {
   title: 'Ventures — Karen Iyakoregha',
@@ -16,30 +17,6 @@ export const metadata: Metadata = {
 // (request 2026-06-13). Flip to true to restore them.
 const SHOW_TARIE_DETAILS = false
 
-// Hand-drawn marker circle around a word — terracotta accent (cf. Squiggle on /work).
-function Circled({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="relative inline-block">
-      {children}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 100 50"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute -left-[8%] -top-[16%] h-[132%] w-[116%] text-highlight"
-      >
-        <path
-          d="M50 5 C76 3 95 13 94 25 C93 40 70 46 47 46 C21 46 6 37 6 24 C6 11 31 4 58 4 C73 4 87 7 93 12"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="3"
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
-    </span>
-  )
-}
-
 export default function VenturesPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -49,7 +26,7 @@ export default function VenturesPage() {
         <section className="border-b border-border">
           <div className="mx-auto max-w-6xl px-6 py-20 md:py-28 lg:px-10">
             <h1 className="max-w-4xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-              Systems I&apos;m building — <Circled>Two</Circled>{' '}
+              Systems I&apos;m building — <Squiggle>Two</Squiggle>{' '}
               First-of-Its-Kind Ventures
             </h1>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
@@ -111,7 +88,7 @@ export default function VenturesPage() {
                   persisted across administrations, parties, and decades.
                 </p>
                 <p>
-                  The problem is structural and systemic. So is our solution — two
+                  The problem is structural and systemic. So is our solution: two
                   interconnected products, a unified Governance OS.
                 </p>
                 <p className="font-medium text-foreground/85">
@@ -153,7 +130,7 @@ export default function VenturesPage() {
                     A cross-platform mobile app (iOS and Android) that gives every
                     Nigerian a structured, direct channel to report issues, track
                     accountability, access services, and reach their
-                    representatives. Free for all citizens — and Tarié&apos;s
+                    representatives. Free for all citizens, and Tarié&apos;s
                     primary data-acquisition layer.
                   </p>
                 </div>
@@ -174,7 +151,7 @@ export default function VenturesPage() {
                     around Nigeria&apos;s existing governance structure, with
                     role-specific features mapped to federal, state, and local
                     tiers. It surfaces citizen data as actionable, AI-powered
-                    intelligence — a local government chairman sees different
+                    intelligence. A local government chairman sees different
                     signals than a federal minister.
                   </p>
                 </div>
@@ -192,7 +169,7 @@ export default function VenturesPage() {
                 The AI Layer
               </p>
               <p className="mt-2 text-pretty text-lg leading-relaxed text-foreground">
-                AI is central to the value proposition — not a feature.
+                AI is central to the value proposition, not a feature.
               </p>
             </blockquote>
               </>
@@ -241,7 +218,7 @@ export default function VenturesPage() {
             </h2>
             <p className="mt-6 max-w-3xl text-pretty text-xl leading-relaxed text-foreground/90">
               Building the connective tissue between African capital, stories, and
-              creators — using entertainment to repair broken systems.
+              creators, using entertainment to repair broken systems.
             </p>
 
             {/* Accelerator status */}
@@ -255,7 +232,7 @@ export default function VenturesPage() {
             {/* Thesis pull-quote */}
             <blockquote className="mt-10 max-w-2xl border-l-2 border-foreground/20 pl-5">
               <p className="text-pretty font-heading text-xl font-semibold leading-snug tracking-tight text-foreground md:text-2xl">
-                People don&apos;t lack values — they lack cultural evidence that
+                People don&apos;t lack values. They lack cultural evidence that
                 those values lead to good outcomes.
               </p>
             </blockquote>
@@ -266,7 +243,7 @@ export default function VenturesPage() {
                 Comms was selected for the African Impact Initiative&apos;s
                 accelerator bootcamp. It connects large capital institutions,
                 citizens, and creative talent to produce globally distributed
-                content with coordinated behavioral intent — turning
+                content with coordinated behavioral intent, turning
                 entertainment into a delivery system for civic values.
               </p>
               <p>
@@ -290,13 +267,16 @@ export default function VenturesPage() {
         {/* ── HOW THEY FIT TOGETHER (closing statement) ────────────────── */}
         <section className="border-t border-border bg-background">
           <div className="mx-auto max-w-5xl px-6 py-20 md:py-28 lg:px-10">
-            <div className="rounded-3xl bg-foreground px-8 py-16 text-center text-background md:px-16 md:py-20">
-              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-background/60">
+            {/* Inverted callout — dark in light mode, terracotta in dark mode
+                (standardised "image 4" treatment, matching Tarié's The Bet and
+                the About page's Current card). */}
+            <div className="rounded-3xl bg-foreground px-8 py-16 text-center text-background md:px-16 md:py-20 dark:bg-[#b25533] dark:text-white">
+              <p className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-background/60 dark:text-white/80">
                 How they fit together
               </p>
               <h2 className="mx-auto mt-7 max-w-3xl text-balance font-heading text-2xl font-bold uppercase leading-[1.3] tracking-tight md:text-[1.75rem] lg:text-[2rem]">
                 Africa&apos;s development challenges aren&apos;t resource
-                problems—they&apos;re infrastructure and narrative problems. Comms
+                problems. They&apos;re infrastructure and narrative problems. Comms
                 coordinates the narrative layer that shapes civic development,
                 Tarié builds the operational connective tissue.
               </h2>

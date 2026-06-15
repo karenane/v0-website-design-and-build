@@ -25,7 +25,7 @@ export function DesignPhilosophy() {
             <div className="max-w-2xl space-y-5">
               <p className="text-lg leading-relaxed text-foreground">
                 {
-                  "I didn't start as a designer. I started as someone who was deeply curious—about how things worked, why they were built the way they were, and what it would look like if they actually worked for the people using them. I've always been the person in the room who spots the pattern before it's been named, and cares enough to follow it somewhere."
+                  "I didn't start as a designer. I started as someone who was deeply curious about how things worked, why they were built the way they were, and what it would look like if they actually worked for the people using them. I've always been the person in the room who spots the pattern before it's been named, and cares enough to follow it somewhere."
                 }
               </p>
               <p className="leading-relaxed text-muted-foreground">
@@ -51,7 +51,7 @@ export function DesignPhilosophy() {
                 }
                 <Em>Tarié</Em>
                 {
-                  '—Africa’s First Governance intelligence OS is where that thinking found its largest surface.'
+                  ', Africa’s First Governance intelligence OS, is where that thinking found its largest surface.'
                 }
               </p>
               <p className="leading-relaxed text-muted-foreground">
@@ -61,7 +61,7 @@ export function DesignPhilosophy() {
               </p>
               <p className="leading-relaxed text-muted-foreground">
                 {
-                  'The work on this site is recent, intentional, and selected. If you want to go deeper into the broader body of work— earlier case studies, interaction details, process documentation— the old portfolio is here.'
+                  'The work on this site is recent, intentional, and selected. If you want to go deeper into the broader body of work (earlier case studies, interaction details, process documentation), the old portfolio is here.'
                 }
               </p>
             </div>

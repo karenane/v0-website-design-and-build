@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
+import { Squiggle } from '@/components/squiggle'
 
 export function TarieHero() {
   return (
@@ -33,8 +34,7 @@ export function TarieHero() {
         </div>
 
         <h1 className="mt-6 max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-          Modernizing Governance Systems for{' '}
-          <span className="text-[var(--highlight)]">Africa</span>
+          Modernizing Governance Systems for <Squiggle>Africa</Squiggle>
         </h1>
 
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">

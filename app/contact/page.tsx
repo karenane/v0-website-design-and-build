@@ -47,7 +47,7 @@ export default function ContactPage() {
                   Send a message
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  No public email here — fill this out and it lands directly
+                  No public email here. Fill this out and it lands directly
                   in my inbox.
                 </p>
                 <div className="mt-8">

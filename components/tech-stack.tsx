@@ -34,7 +34,7 @@ export function TechStack() {
           Tech stacks for a rapidly evolving world.
         </h2>
         <p className="mt-4 max-w-xl text-pretty leading-relaxed text-muted-foreground">
-          From product vision to production — the tools and disciplines I bring
+          From product vision to production, the tools and disciplines I bring
           to every engagement.
         </p>
       </div>

@@ -75,14 +75,14 @@ export default function HomePage() {
             </div>
             <div className="order-1 lg:order-2">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-highlight">
-                Hi, I&apos;m Karenane — call me Karen
+                Hi, I&apos;m Karenane, call me Karen
               </p>
               <h2 className="mt-5 text-balance font-heading text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl">
-                Scaling products for 15M+ users—now reimagining  governance systems for Africa.
+                Scaling products for 15M+ users—now reimagining governance systems for Africa.
               </h2>
               <p className="mt-6 text-pretty text-lg leading-relaxed text-foreground/90">
                 My background is in scaling tech products across West Africa,
-                the Middle East, and North America—financial institutions,
+                the Middle East, and North America: financial institutions,
                 crypto, automotive, e-commerce, and AI.
               </p>
               <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">

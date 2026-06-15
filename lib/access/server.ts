@@ -21,6 +21,15 @@ export type Tier = 'standard' | 'extended'
 export const ACCESS_COOKIE = 'tarie_access'
 export const ADMIN_COOKIE = 'tarie_admin'
 
+/**
+ * Sentinel "hash" baked into the access token when the *owner* unlocks the case
+ * study with the admin password (not a distributed code). It can never collide
+ * with a real code hash (those are 64-char hex), so the store treats it as an
+ * unknown key (empty meta → not revoked) and the session falls back to the
+ * window baked into the cookie. That makes the owner's access unrevokable.
+ */
+export const ADMIN_ACCESS_HASH = 'admin'
+
 /** How long the access cookie persists (the *window* is governed by the store). */
 export const ACCESS_COOKIE_TTL_MS = 14 * 24 * 60 * 60 * 1000 // 14 days
 /** How long an admin stays signed in. */
