@@ -1,4 +1,5 @@
 import { Music } from 'lucide-react'
+import { getPlaylistTracks } from '@/lib/spotify'
 
 /** Official Spotify glyph (single-colour, inherits currentColor). */
 function SpotifyIcon({ className }: { className?: string }) {
@@ -12,15 +13,10 @@ function SpotifyIcon({ className }: { className?: string }) {
 const PLAYLIST_URL =
   'https://open.spotify.com/playlist/2ksIAJXgu1QE83omoBjDPb?si=956d56a36d624d8b'
 
-// A few of the bangers on heavy rotation (from the playlist).
-const tracks: { title: string; artist: string }[] = [
-  { title: 'Commas', artist: 'Ayra Starr' },
-  { title: 'La La', artist: 'Davido, CKay' },
-  { title: 'Stamina', artist: 'Tiwa Savage, Ayra Starr' },
-  { title: 'Kolomental', artist: 'Victony' },
-]
-
-export function OutsideWork() {
+export async function OutsideWork() {
+  // First 4 tracks straight from the playlist (falls back to a curated list
+  // when Spotify credentials aren't set). Updating the playlist updates this.
+  const tracks = await getPlaylistTracks(4)
   return (
     <section className="border-t border-border bg-background py-20 md:py-28">
       <div className="mx-auto max-w-6xl px-6 lg:px-10">

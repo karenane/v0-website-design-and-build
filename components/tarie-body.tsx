@@ -1,6 +1,8 @@
 'use client'
 
 import React, { useEffect, useState } from 'react'
+import { useTheme } from 'next-themes'
+import { Moon, Sun } from 'lucide-react'
 
 // Must mirror the <section id>s rendered by TariePageContent
 const sections = [
@@ -17,6 +19,13 @@ const sections = [
 
 export function CaseStudyBody({ children }: { children: React.ReactNode }) {
   const [activeSection, setActiveSection] = useState('overview')
+
+  // The site header (with its theme toggle) is hidden on case-study pages, so
+  // the toggle lives here in the floating nav instead.
+  const { theme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const isDark = theme === 'dark'
 
   useEffect(() => {
     const handleScroll = () => {
@@ -66,6 +75,17 @@ export function CaseStudyBody({ children }: { children: React.ReactNode }) {
               {sec.label}
             </a>
           ))}
+
+          {/* Theme toggle — lives here since the site header is hidden */}
+          <span className="mx-1 h-5 w-px shrink-0 bg-neutral-300/70 dark:bg-zinc-700/70" aria-hidden />
+          <button
+            type="button"
+            aria-label="Toggle color theme"
+            onClick={() => setTheme(isDark ? 'light' : 'dark')}
+            className="flex size-8 shrink-0 items-center justify-center rounded-full text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+          >
+            {mounted && isDark ? <Sun className="size-4" /> : <Moon className="size-4" />}
+          </button>
         </nav>
       </div>
 

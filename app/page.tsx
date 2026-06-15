@@ -9,13 +9,14 @@ import { OutsideWork } from '@/components/outside-work'
 export const metadata: Metadata = {
   title: 'Karen Iyakoregha — Founder & Product Leader',
   description:
-    "Founder & CEO of Tarié, building Africa's first AI-powered governance intelligence infrastructure. Seven years scaling products for 10M+ users across fintech, crypto, automotive, e-commerce, and AI.",
+    "Founder & CEO of Tarié, building Africa's first AI-powered governance intelligence infrastructure. Seven years scaling products for 15M+ users across fintech, crypto, automotive, e-commerce, and AI.",
 }
 
 const stats = [
-  { value: '10M+', label: 'users reached across 3 regions' },
-  { value: '7 yrs', label: 'scaling products in hard markets' },
-  { value: 'Tarié', label: 'founder & CEO, governance AI' },
+  { value: '15M+', label: 'users reached' },
+  { value: '3 regions', label: 'West Africa · Middle East · North America' },
+  { value: '2 ventures', label: 'Tarié & Comms' },
+  { value: '7 years', label: 'across tech ecosystems' },
 ]
 
 export default function HomePage() {
@@ -35,7 +36,7 @@ export default function HomePage() {
             <p>
               Founder &amp; CEO of Tarié, building Africa&apos;s first
               AI-powered governance intelligence infrastructure. Seven years
-              scaling products for 10M+ users across fintech, crypto,
+              scaling products for 15M+ users across fintech, crypto,
               automotive, e-commerce, and AI.
             </p>
           }
@@ -45,15 +46,18 @@ export default function HomePage() {
           secondaryCta={{ label: 'Get in touch', href: '/contact' }}
         />
 
-        {/* Stats divider */}
-        <section className="border-b border-border bg-secondary/40">
-          <div className="mx-auto grid max-w-6xl grid-cols-1 divide-y divide-border px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-10">
+        {/* Stats divider — terracotta band, centered cells */}
+        <section className="border-y border-white/10 bg-[var(--highlight)] dark:bg-[#b25533]">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-white/15 lg:grid-cols-4">
             {stats.map((stat) => (
-              <div key={stat.label} className="px-2 py-8 sm:px-6">
-                <p className="font-heading text-3xl font-bold tracking-tight text-foreground">
+              <div
+                key={stat.label}
+                className="flex flex-col items-center bg-[var(--highlight)] px-4 py-10 text-center dark:bg-[#b25533]"
+              >
+                <p className="font-heading text-3xl font-bold tracking-tight text-white md:text-4xl">
                   {stat.value}
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                <p className="mx-auto mt-2 max-w-[13rem] text-sm leading-relaxed text-white/75">
                   {stat.label}
                 </p>
               </div>

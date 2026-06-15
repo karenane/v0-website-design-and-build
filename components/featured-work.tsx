@@ -72,12 +72,20 @@ export function FeaturedWork() {
             className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
           >
             <div className="relative aspect-[16/10] overflow-hidden">
+              {/* Light / dark dashboard previews — LGA Maps & Zones */}
               <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Overview_Governance%20Intelligence-Dh3uYXMJM0p6Q5UhwUGstyU7pz0Jt9.png"
-                alt="Tarié Governance Intelligence dashboard — executive overview"
+                src="/images/lga-map-zones-light.png"
+                alt="Tarié Governance Intelligence dashboard — LGA Maps & Zones"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.03]"
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] dark:hidden"
+              />
+              <Image
+                src="/images/lga-map-zones-dark.png"
+                alt="Tarié Governance Intelligence dashboard — LGA Maps & Zones"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="hidden object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] dark:block"
               />
             </div>
             <div className="flex flex-1 flex-col p-5 lg:p-6">
@@ -104,14 +112,11 @@ export function FeaturedWork() {
             href={comms.href}
             className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
           >
-            <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-secondary">
-              <Image
-                src="/logos/comms.png"
-                alt="COMMS logo"
-                width={320}
-                height={120}
-                className="h-auto w-1/2 max-w-[260px] object-contain transition-transform duration-500 group-hover:scale-[1.03]"
-              />
+            {/* Full-bleed COMMS wordmark — cream/navy in light, inverted in dark */}
+            <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#F4EEE2] text-[#16202B] dark:bg-[#16202B] dark:text-[#F4EEE2]">
+              <span className="font-heading text-5xl font-extrabold tracking-tight transition-transform duration-500 group-hover:scale-[1.03] sm:text-6xl md:text-7xl">
+                COMMS
+              </span>
             </div>
             <div className="flex flex-1 flex-col p-5 lg:p-6">
               <span className="text-sm font-semibold text-foreground">

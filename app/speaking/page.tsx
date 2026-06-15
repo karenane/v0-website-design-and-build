@@ -157,7 +157,11 @@ function EngagementCard({
 }) {
   return (
     <article className="border-b border-border py-14 last:border-0">
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-center lg:gap-14">
+      <div
+        className={`grid grid-cols-1 gap-8 lg:items-center lg:gap-14 ${
+          reverse ? 'lg:grid-cols-[0.72fr_1fr]' : 'lg:grid-cols-[1fr_0.72fr]'
+        }`}
+      >
         {/* Text column */}
         <div className={`flex flex-col gap-6 ${reverse ? 'lg:order-2' : ''}`}>
           {/* Date + badge */}

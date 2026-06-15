@@ -118,6 +118,27 @@ function AnimatedStat({
   )
 }
 
+/* ─── Editorial section label — magazine-style index + rule + eyebrow ─────── */
+function SectionLabel({
+  index,
+  children,
+  className = '',
+}: {
+  index: string
+  children: React.ReactNode
+  className?: string
+}) {
+  return (
+    <div className={`flex items-center gap-3 ${className}`}>
+      <span className="font-mono text-xs font-bold text-[var(--highlight)]">{index}</span>
+      <span className="h-px w-6 bg-[var(--highlight)]/40" aria-hidden />
+      <span className="text-xs font-bold uppercase tracking-[0.18em] text-neutral-500 dark:text-zinc-400">
+        {children}
+      </span>
+    </div>
+  )
+}
+
 /* ─── Main export ────────────────────────────────────────────────────────── */
 export function TariePageContent() {
   return (
@@ -128,34 +149,39 @@ export function TariePageContent() {
         {/* Product demo leads the case study — multi-clip carousel in a desktop frame, within the page margin */}
         <HeroCarousel />
 
-        {/* Dark centered statement — deep warm espresso band (on-palette, no green) */}
-        <div className="py-20 md:py-28 bg-[#1F1813]">
-          <div className="max-w-[620px] mx-auto px-6 md:px-8 text-center">
-            <p className="text-[#E08B5F] font-mono text-[11px] font-bold tracking-[0.22em] uppercase mb-7">
-              Overview
-            </p>
-            <h2 className="text-[1.85rem] md:text-4xl lg:text-[2.75rem] font-bold
-                           text-[#F5F0E8] leading-[1.1] tracking-tight mb-8">
-              Africa&apos;s first AI-powered governance intelligence infrastructure.
-            </h2>
-            <p className="text-[15px] md:text-base text-[#C7BBAE] leading-[1.75]">
-              AI isn&apos;t a feature. It&apos;s built into the system. Through modernizing governance
-              infrastructure, over 200 million people can have direct, modernized channels to
-              influence policies that affect their everyday lives: propose, track, and verify
-              development projects for their communities, and communicate with their elected
-              government officials through the Tarié Governance OS.
-            </p>
-          </div>
-        </div>
+        {/* Centered statement — contained terracotta card, within the page margin */}
+        <Container className="my-16 md:my-24">
+          <Fade>
+            <div className="rounded-2xl bg-[var(--highlight)] p-10 text-center dark:bg-[#b25533] md:p-16">
+              <div className="mx-auto max-w-[620px]">
+                <div className="mb-7 flex items-center justify-center gap-3">
+                  <span className="font-mono text-xs font-bold text-white">01</span>
+                  <span className="h-px w-6 bg-white/40" aria-hidden />
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-white/85">
+                    Overview
+                  </span>
+                </div>
+                <h2 className="mb-8 text-[1.85rem] font-bold leading-[1.1] tracking-tight text-white md:text-4xl lg:text-[2.75rem]">
+                  Africa&apos;s first AI-powered governance intelligence infrastructure.
+                </h2>
+                <p className="text-[15px] leading-[1.75] text-white/85 md:text-base">
+                  AI isn&apos;t a feature. It&apos;s built into the system. Through modernizing governance
+                  infrastructure, over 200 million people can have direct, modernized channels to
+                  influence policies that affect their everyday lives: propose, track, and verify
+                  development projects for their communities, and communicate with their elected
+                  government officials through the Tarié Governance OS.
+                </p>
+              </div>
+            </div>
+          </Fade>
+        </Container>
       </section>
 
       {/* ── SECTION 2: PROBLEM STATEMENT ────────────────────────────── */}
       <section id="problem" className="py-24 md:py-32">
         <Container>
           <Fade>
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
-              The Problem
-            </p>
+            <SectionLabel index="02">The Problem</SectionLabel>
           </Fade>
           <Fade className="mt-8">
             <blockquote className="border-l-4 border-[var(--highlight)] pl-6
@@ -179,7 +205,7 @@ export function TariePageContent() {
 
           <Fade className="mt-12">
             <div className="space-y-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100 max-w-3xl">
-              <p>
+              <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1.5 first-letter:font-heading first-letter:text-5xl first-letter:font-bold first-letter:leading-[0.72] first-letter:text-[var(--highlight)]">
                 Nigeria&apos;s democratic institutions are failing, not because of bad leaders alone,
                 but because the infrastructure connecting citizens to governance was never built.
                 Inherited from a colonial era designed for extraction, not participation, this gap
@@ -201,9 +227,7 @@ export function TariePageContent() {
       <section id="systems-problem" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
-              The Systems Problem
-            </p>
+            <SectionLabel index="03">The Systems Problem</SectionLabel>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl max-w-3xl">
               A democracy that functions at the top and is inaudible at the bottom.
             </h2>
@@ -283,47 +307,46 @@ export function TariePageContent() {
 
         </Container>
 
-        {/* Full-bleed band — same treatment as the Overview statement */}
-        <Fade className="mt-20 md:mt-24">
-          <div className="py-20 md:py-28 bg-[#1F1813]">
-            <div className="max-w-[620px] mx-auto px-6 md:px-8 text-center">
-              <p className="text-[#E08B5F] font-mono text-[11px] font-bold tracking-[0.22em] uppercase mb-7">
-                The Result and Current State of Governance in Africa
-              </p>
-              <h3 className="text-[1.6rem] md:text-3xl lg:text-[2.25rem] font-bold
-                             text-[#F5F0E8] leading-[1.15] tracking-tight mb-8">
-                This structural misalignment ensures that even well-intentioned policies fail
-                because the connective tissue between the state and its people is severed —
-                doesn&apos;t exist.
-              </h3>
-              <p className="text-[15px] md:text-base text-[#C7BBAE] leading-[1.75]">
-                Nigeria&apos;s declining voter turnout, widespread civic disengagement among youth,
-                and the persistence of corruption despite repeated anti-corruption campaigns
-                all point to the same diagnosis: citizens have no reliable infrastructure for
-                participation, and government has no reliable infrastructure for direct
-                communications. Institutions that citizens cannot reach, cannot influence, and
-                cannot hold accountable are institutions that lose trust, and eventually,
-                legitimacy altogether.
-              </p>
+        {/* Centered statement — same contained terracotta treatment as Overview */}
+        <Container className="mt-20 md:mt-24">
+          <Fade>
+            <div className="rounded-2xl bg-[var(--highlight)] p-10 text-center dark:bg-[#b25533] md:p-16">
+              <div className="mx-auto max-w-[620px]">
+                <p className="mb-7 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-white/70">
+                  The Result and Current State of Governance in Africa
+                </p>
+                <h3 className="mb-8 text-[1.6rem] font-bold leading-[1.15] tracking-tight text-white md:text-3xl lg:text-[2.25rem]">
+                  This structural misalignment ensures that even well-intentioned policies fail
+                  because the connective tissue between the state and its people is severed —
+                  doesn&apos;t exist.
+                </h3>
+                <p className="text-[15px] leading-[1.75] text-white/85 md:text-base">
+                  Nigeria&apos;s declining voter turnout, widespread civic disengagement among youth,
+                  and the persistence of corruption despite repeated anti-corruption campaigns
+                  all point to the same diagnosis: citizens have no reliable infrastructure for
+                  participation, and government has no reliable infrastructure for direct
+                  communications. Institutions that citizens cannot reach, cannot influence, and
+                  cannot hold accountable are institutions that lose trust, and eventually,
+                  legitimacy altogether.
+                </p>
+              </div>
             </div>
-          </div>
-        </Fade>
+          </Fade>
+        </Container>
       </section>
 
       {/* ── SECTION 4: THE INNOVATION ───────────────────────────────── */}
       <section id="innovation" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
-              The Innovation
-            </p>
+            <SectionLabel index="04">The Innovation</SectionLabel>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl max-w-3xl">
               Fixing the root cause by building the layer that was never built.
             </h2>
           </Fade>
 
           <Fade className="mt-10">
-            <p className="text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100 max-w-3xl">
+            <p className="max-w-3xl text-xl leading-[1.7] text-[#1A1A1A] dark:text-gray-100">
               Tarié Governance OS is building the first locally-designed unified governance
               operating system: a Governance Intelligence layer for government agencies and
               officials, and a Governance Participation layer for citizens. Our Citizen
@@ -404,9 +427,13 @@ export function TariePageContent() {
         <Container>
           <Fade>
             <div className="bg-[var(--highlight)] dark:bg-[#b25533] rounded-2xl p-10 md:p-16">
-              <p className="text-xs font-bold uppercase tracking-[0.15em] text-white/70 mb-4">
-                The Bet
-              </p>
+              <div className="mb-4 flex items-center gap-3">
+                <span className="font-mono text-xs font-bold text-white">05</span>
+                <span className="h-px w-6 bg-white/40" aria-hidden />
+                <span className="text-xs font-bold uppercase tracking-[0.18em] text-white/85">
+                  The Bet
+                </span>
+              </div>
               <h2 className="text-3xl md:text-4xl font-bold text-white leading-[1.2] max-w-2xl">
                 Governance is infrastructure. And infrastructure can be rebuilt.
               </h2>
@@ -437,9 +464,7 @@ export function TariePageContent() {
       <section id="mobile-app" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800 overflow-hidden">
         <Container>
           <Fade>
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
-              The Citizen App
-            </p>
+            <SectionLabel index="07">The Citizen App</SectionLabel>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl">
               Governance in your pocket.
             </h2>
@@ -459,9 +484,7 @@ export function TariePageContent() {
       <section id="what-was-built" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
-              My Role
-            </p>
+            <SectionLabel index="08">My Role</SectionLabel>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl max-w-3xl">
               End-to-end, from systems thinking to shipped prototype.
             </h2>
@@ -497,9 +520,7 @@ export function TariePageContent() {
       <section id="ongoing-learning" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <p className="text-xs font-bold uppercase tracking-[0.15em] text-neutral-500 dark:text-zinc-400">
-              Ongoing Learning
-            </p>
+            <SectionLabel index="09">Ongoing Learning</SectionLabel>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl">
               We&apos;re building in new territory.
             </h2>
@@ -819,90 +840,41 @@ function MobileAppMarquee() {
   )
 }
 
-/* ─── My Role — compact bento grid: 2 + carousel/logo + 2 ────────────────── */
+/* ─── My Role — compact bento grid: 2 + carousel + 2 ─────────────────────── */
 function WhatWasBuiltBento() {
   return (
-    <div className="mt-8 grid gap-4 md:grid-cols-3 max-w-5xl">
+    <div className="mt-8 grid max-w-5xl gap-4 md:grid-cols-3">
 
       {/* Systems Design & Strategy */}
-      <Fade>
-        <div className="h-full rounded-3xl border border-[#E5E5E0] dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5 shadow-sm flex flex-col">
-          <div className="rounded-2xl overflow-hidden h-32 border border-[#E5E5E0]/60 dark:border-zinc-800/60
-                          bg-gradient-to-br from-[#F4DACB]/80 via-[#FAEEE5] to-[#F7EFE6]/60
-                          dark:from-[#B25533]/25 dark:via-zinc-900 dark:to-zinc-900">
-            <SystemsMapIllustration />
-          </div>
-          <h3 className="mt-5 text-base font-bold text-[#1A1A1A] dark:text-white">
-            Systems Design &amp; Strategy
-          </h3>
-          <p className="mt-2 text-sm leading-[1.65] text-[#555] dark:text-zinc-400">
-            Breaking down a structural systems problem into an actionable product roadmap:
-            identifying the key stakeholders, mapping the system&apos;s failure points, and
-            defining how technology could intervene and for whom.
-          </p>
-        </div>
-      </Fade>
+      <BentoCard title="Systems Design & Strategy" illustration={<SystemsMapIllustration />}>
+        Breaking down a structural systems problem into an actionable product roadmap:
+        identifying the key stakeholders, mapping the system&apos;s failure points, and
+        defining how technology could intervene and for whom.
+      </BentoCard>
 
-      {/* Center — animated educational carousel + logo card (spans both rows) */}
+      {/* Center — social carousel filling the whole card (spans both rows) */}
       <Fade className="md:row-span-2">
-        <div className="h-full flex flex-col gap-4">
-          <div className="flex-1 rounded-3xl border border-[#E5E5E0] dark:border-zinc-800 shadow-sm overflow-hidden
-                          bg-gradient-to-b from-[#F4DACB]/70 via-[#FBF1EA]/80 to-[#F7EFE6]/60
-                          dark:from-[#B25533]/20 dark:via-zinc-900 dark:to-zinc-900
-                          p-4 flex flex-col justify-center">
-            <BriefCarousel />
-          </div>
-          <div className="rounded-3xl border border-neutral-200 bg-white shadow-sm px-6 py-4 flex items-center justify-center gap-3">
-            <Image
-              src="/images/tarie logo no bg.png"
-              alt="Tarié logo"
-              width={100}
-              height={48}
-              className="h-8 w-auto"
-            />
-            <span className="h-4 w-px bg-neutral-200" />
-            <span className="font-mono text-xs text-neutral-500">tarie.org</span>
-          </div>
+        <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-[#E5E5E0] bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/50">
+          <BriefCarousel />
         </div>
       </Fade>
 
       {/* Product Management */}
-      <Fade>
-        <div className="h-full rounded-3xl border border-[#E5E5E0] dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5 shadow-sm flex flex-col">
-          <RoadmapIllustration />
-          <h3 className="mt-5 text-base font-bold text-[#1A1A1A] dark:text-white">
-            Product Management
-          </h3>
-          <p className="mt-2 text-sm leading-[1.65] text-[#555] dark:text-zinc-400">
-            Applied first-principles thinking and systems thinking to define the problem scope,
-            prioritize the MVP, and sequence what gets built and why.
-          </p>
-        </div>
-      </Fade>
+      <BentoCard title="Product Management" illustration={<RoadmapIllustration />}>
+        Applied first-principles thinking and systems thinking to define the problem scope,
+        prioritize the MVP, and sequence what gets built and why.
+      </BentoCard>
 
-      {/* Design Engineering */}
-      <Fade>
-        <div className="h-full rounded-3xl border border-[#E5E5E0] dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5 shadow-sm flex flex-col">
-          <ToolCloudIllustration />
-          <h3 className="mt-5 text-base font-bold text-[#1A1A1A] dark:text-white">
-            Design Engineering
-          </h3>
-          <p className="mt-2 text-sm leading-[1.65] text-[#555] dark:text-zinc-400">
-            Built the prototype using AI-assisted design and development tools, translating
-            governance logic into working product flows.
-          </p>
-        </div>
-      </Fade>
+      {/* Design Engineering — floating build-stack icons */}
+      <BentoCard title="Design Engineering" illustration={<DesignEngineeringIcons />}>
+        Built the prototype using AI-assisted design and development tools, translating
+        governance logic into working product flows.
+      </BentoCard>
 
-      {/* Product Marketing & Systems Thinking */}
+      {/* Product Marketing & Systems Thinking — text only */}
       <Fade>
-        <div className="h-full rounded-3xl border border-[#E5E5E0] dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-5 shadow-sm flex flex-col">
-          <div className="rounded-2xl overflow-hidden h-32 border border-[#E5E5E0]/60 dark:border-zinc-800/60
-                          bg-gradient-to-br from-[#F4DACB]/80 via-[#FAEEE5] to-[#F7EFE6]/60
-                          dark:from-[#B25533]/25 dark:via-zinc-900 dark:to-zinc-900">
-            <SignalIllustration />
-          </div>
-          <h3 className="mt-5 text-base font-bold text-[#1A1A1A] dark:text-white">
+        <div className="flex h-full flex-col justify-center overflow-hidden rounded-3xl border border-[#E5E5E0] bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/50">
+          <h3 className="text-base font-bold text-[#1A1A1A] dark:text-white">
             Product Marketing &amp; Systems Thinking
           </h3>
           <p className="mt-2 text-sm leading-[1.65] text-[#555] dark:text-zinc-400">
@@ -917,80 +889,87 @@ function WhatWasBuiltBento() {
   )
 }
 
-/* ─── Educational social-media carousel (center bento card) ──────────────── */
-// To add a slide, drop the export in public/images and append a line here.
+/* Shared bento card — full-bleed illustration band edge-to-edge, text below. */
+function BentoCard({
+  title,
+  illustration,
+  children,
+}: {
+  title: string
+  illustration: React.ReactNode
+  children: React.ReactNode
+}) {
+  return (
+    <Fade>
+      <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-[#E5E5E0] bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/50">
+        <div className="h-32 w-full">{illustration}</div>
+        <div className="flex flex-1 flex-col p-5">
+          <h3 className="text-base font-bold text-[#1A1A1A] dark:text-white">{title}</h3>
+          <p className="mt-2 text-sm leading-[1.65] text-[#555] dark:text-zinc-400">{children}</p>
+        </div>
+      </div>
+    </Fade>
+  )
+}
+
+/* ─── Educational social carousel (center bento card) ────────────────────── */
+// Portrait (9:16) slides fill the tall center card. To swap, drop new exports
+// in public/images and update the paths here.
 const briefSlides = [
-  { src: '/images/tarie carousel 01.png', alt: 'Tarié systems brief — Nigeria’s governance infrastructure wasn’t designed for Nigerians' },
-  { src: '/images/tarie carousel 02.png', alt: 'Tarié systems brief — slide 2' },
-  { src: '/images/tarie carousel 03.png', alt: 'Tarié systems brief — slide 3' },
-  { src: '/images/tarie carousel 04.png', alt: 'Tarié systems brief — slide 4' },
-  { src: '/images/tarie carousel 05.png', alt: 'Tarié systems brief — slide 5' },
+  { src: '/images/tarie-carousel-tall-1.jpg', alt: 'Tarié social brief — Nigeria has had 8 presidents since independence; the system hasn’t changed once' },
+  { src: '/images/tarie-carousel-tall-2.jpg', alt: 'Tarié social brief — the problem isn’t just the people in power, it’s the architecture they inherited' },
+  { src: '/images/tarie-carousel-tall-3.jpg', alt: 'Tarié social brief — slide 3' },
+  { src: '/images/tarie-carousel-tall-4.jpg', alt: 'Tarié social brief — we’re building the missing layer, launching 2026' },
 ]
 
 function BriefCarousel() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
-  const [failed, setFailed] = useState<Record<number, boolean>>({})
 
   useEffect(() => {
     if (paused) return
-    const id = setInterval(() => setIndex((i) => (i + 1) % briefSlides.length), 4000)
+    const id = setInterval(() => setIndex((i) => (i + 1) % briefSlides.length), 4500)
     return () => clearInterval(id)
   }, [paused])
 
   return (
     <div
+      className="relative h-full w-full min-h-[440px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="relative w-full aspect-square rounded-2xl overflow-hidden shadow-md bg-[#F4EAD7]">
-        {briefSlides.map((slide, i) => (
-          <div
-            key={slide.src}
-            className="absolute inset-0 transition-opacity duration-700"
-            style={{ opacity: i === index ? 1 : 0 }}
-            aria-hidden={i !== index}
-          >
-            {failed[i] ? (
-              /* Branded stand-in until the slide export is added */
-              <div className="w-full h-full flex flex-col items-center justify-center gap-3 px-8 text-center bg-[#F4EAD7]">
-                <span className="font-serif text-3xl font-bold text-[#B25533] lowercase">tarié</span>
-                <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#A4543F]">
-                  Systems brief · {String(i + 1).padStart(2, '0')}
-                </span>
-                <span className="font-mono text-[10px] text-[#8a7f6d]">
-                  add {slide.src.replace('/images/', '')} to public/images
-                </span>
-              </div>
-            ) : (
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                className="object-cover"
-                sizes="420px"
-                onError={() => setFailed((f) => ({ ...f, [i]: true }))}
-              />
-            )}
-          </div>
-        ))}
-      </div>
-
-      {/* Dots */}
-      <div className="flex justify-center gap-1.5 mt-5">
-        {briefSlides.map((_, i) => (
-          <button
-            key={i}
-            type="button"
-            aria-label={`Go to slide ${i + 1}`}
-            onClick={() => setIndex(i)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              i === index
-                ? 'w-5 bg-[var(--highlight)]'
-                : 'w-1.5 bg-neutral-400/50 dark:bg-zinc-600 hover:bg-neutral-500/70'
-            }`}
+      {briefSlides.map((slide, i) => (
+        <div
+          key={slide.src}
+          className="absolute inset-0 transition-opacity duration-700"
+          style={{ opacity: i === index ? 1 : 0 }}
+          aria-hidden={i !== index}
+        >
+          <Image
+            src={slide.src}
+            alt={slide.alt}
+            fill
+            className="object-cover object-top"
+            sizes="380px"
           />
-        ))}
+        </div>
+      ))}
+
+      {/* Dot navigation — pill keeps dots legible over any slide colour */}
+      <div className="absolute inset-x-0 bottom-3 flex justify-center">
+        <div className="flex items-center gap-1.5 rounded-full bg-black/30 px-2.5 py-1.5 backdrop-blur-sm">
+          {briefSlides.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              aria-label={`Go to slide ${i + 1}`}
+              onClick={() => setIndex(i)}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === index ? 'w-4 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </div>
   )
@@ -1003,6 +982,7 @@ function SystemsMapIllustration() {
     [90, 120], [116.4, 56.4], [180, 30], [243.6, 56.4],
   ] as const
   return (
+    <div className="h-full w-full bg-gradient-to-br from-[#F4DACB]/80 via-[#FAEEE5] to-[#F7EFE6]/60 dark:from-[#B25533]/25 dark:via-zinc-900 dark:to-zinc-900">
     <svg viewBox="0 0 360 240" className="w-full h-full" role="img"
          aria-label="Systems map: citizens, officials, and agencies connected through one governance core">
       {/* Faint orbit rings */}
@@ -1037,6 +1017,7 @@ function SystemsMapIllustration() {
         T
       </text>
     </svg>
+    </div>
   )
 }
 
@@ -1049,7 +1030,7 @@ function RoadmapIllustration() {
     { tag: 'P3', width: '26%', fill: 'bg-neutral-300 dark:bg-zinc-700' },
   ]
   return (
-    <div className="rounded-2xl border border-[#E5E5E0]/60 dark:border-zinc-800/60 p-4 h-32 flex flex-col justify-center gap-2.5
+    <div className="flex h-full flex-col justify-center gap-2.5 p-5
                     bg-gradient-to-br from-[#F4DACB]/80 via-[#FAEEE5] to-[#F7EFE6]/60
                     dark:from-[#B25533]/25 dark:via-zinc-900 dark:to-zinc-900">
       {rows.map((row) => (
@@ -1069,60 +1050,105 @@ function RoadmapIllustration() {
   )
 }
 
-/* Floating tool cloud — the AI-assisted build stack */
-function ToolCloudIllustration() {
-  const chips = [
-    { name: 'Figma', cls: 'w-12 h-12 text-[9px] left-[6%] top-[14%]', duration: '6s', delay: '0s' },
-    { name: 'v0', cls: 'w-9 h-9 text-[9px] left-[42%] top-[8%]', duration: '7s', delay: '0.6s' },
-    { name: 'Next.js', cls: 'w-14 h-14 text-[9px] right-[5%] top-[12%]', duration: '8s', delay: '0.2s' },
-    { name: 'React', cls: 'w-10 h-10 text-[9px] left-[18%] bottom-[12%]', duration: '7.5s', delay: '1s' },
-    { name: 'Tailwind', cls: 'w-12 h-12 text-[9px] left-[48%] bottom-[8%]', duration: '6.5s', delay: '0.4s' },
-    { name: 'Cursor', cls: 'w-9 h-9 text-[9px] right-[12%] bottom-[20%]', duration: '7s', delay: '1.4s' },
-  ]
+/* ─── Design Engineering — floating brand-icon tiles (the build stack) ────── */
+function ClaudeGlyph() {
+  // Anthropic-style coral sunburst
+  const rays = Array.from({ length: 8 }, (_, i) => {
+    const a = (Math.PI / 4) * i
+    const cx = 12
+    const cy = 12
+    const r1 = 3.4
+    const r2 = 9
+    return (
+      <line
+        key={i}
+        x1={cx + Math.cos(a) * r1}
+        y1={cy + Math.sin(a) * r1}
+        x2={cx + Math.cos(a) * r2}
+        y2={cy + Math.sin(a) * r2}
+      />
+    )
+  })
   return (
-    <div className="relative h-32 rounded-2xl overflow-hidden border border-[#E5E5E0]/70 dark:border-zinc-800/70
-                    bg-gradient-to-b from-[#EFC9B4]/70 via-[#F6E2D4]/60 to-[#F7EFE6]/70
-                    dark:from-[#B25533]/30 dark:via-zinc-900 dark:to-zinc-900">
-      {chips.map((chip) => (
-        <span
-          key={chip.name}
-          className={`tarie-float absolute rounded-full bg-white/85 dark:bg-zinc-800/85 backdrop-blur-sm shadow-sm
-                      flex items-center justify-center font-semibold text-neutral-700 dark:text-zinc-200 ${chip.cls}`}
-          style={{ animationDuration: chip.duration, animationDelay: chip.delay }}
-        >
-          {chip.name}
-        </span>
-      ))}
-    </div>
+    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+      <g stroke="#D97757" strokeWidth="2" strokeLinecap="round">
+        {rays}
+      </g>
+    </svg>
   )
 }
 
-/* Broadcast arcs — civic signal reaching citizens */
-function SignalIllustration() {
+function VercelGlyph() {
   return (
-    <svg viewBox="0 0 360 240" className="w-full h-full" role="img"
-         aria-label="Signal arcs radiating from a source toward scattered citizen dots">
-      {/* Radiating arcs */}
-      <path d="M 91.6 75 A 55 55 0 0 1 91.6 165" fill="none"
-            className="stroke-[var(--highlight)]/45" strokeWidth="2" strokeLinecap="round" />
-      <path d="M 117.4 38.1 A 100 100 0 0 1 117.4 201.9" fill="none"
-            className="stroke-[var(--highlight)]/30" strokeWidth="2" strokeLinecap="round" />
-      <path d="M 143.2 1.2 A 145 145 0 0 1 143.2 238.8" fill="none"
-            className="stroke-[var(--highlight)]/15" strokeWidth="2" strokeLinecap="round" />
-
-      {/* Citizen dots being reached */}
-      <circle cx="205" cy="62" r="4" className="fill-[var(--highlight)]/50" />
-      <circle cx="252" cy="112" r="5" className="fill-[var(--highlight)]/70" />
-      <circle cx="218" cy="172" r="4" className="fill-[var(--highlight)]/50" />
-      <circle cx="292" cy="74" r="3.5" className="fill-[var(--highlight)]/35" />
-      <circle cx="304" cy="152" r="4.5" className="fill-[var(--highlight)]/45" />
-      <circle cx="332" cy="114" r="3" className="fill-neutral-400/60 dark:fill-zinc-600" />
-      <circle cx="262" cy="200" r="3" className="fill-neutral-400/60 dark:fill-zinc-600" />
-      <circle cx="276" cy="36" r="3" className="fill-neutral-400/60 dark:fill-zinc-600" />
-
-      {/* Source */}
-      <circle cx="60" cy="120" r="18" className="fill-[var(--highlight)]" />
-      <circle cx="60" cy="120" r="6" className="fill-white" />
+    <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
+      <path d="M12 4 L21 20 L3 20 Z" className="fill-neutral-900 dark:fill-white" />
     </svg>
+  )
+}
+
+function FigmaGlyph() {
+  return (
+    <svg viewBox="0 0 16 24" className="h-5 w-auto" aria-hidden="true">
+      <circle cx="4" cy="4" r="4" fill="#F24E1E" />
+      <circle cx="4" cy="12" r="4" fill="#A259FF" />
+      <circle cx="4" cy="20" r="4" fill="#0ACF83" />
+      <circle cx="12" cy="4" r="4" fill="#FF7262" />
+      <circle cx="12" cy="12" r="4" fill="#1ABCFE" />
+    </svg>
+  )
+}
+
+function CursorGlyph() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
+      <path
+        d="M12 3 L20 7.5 V16.5 L12 21 L4 16.5 V7.5 Z"
+        className="fill-none stroke-neutral-900 dark:stroke-white"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M12 12 V21 M4 7.5 L12 12 L20 7.5"
+        className="fill-none stroke-neutral-900/50 dark:stroke-white/50"
+        strokeWidth="1.2"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
+}
+
+function DesignEngineeringIcons() {
+  const tiles = [
+    { key: 'claude', glyph: <ClaudeGlyph />, cls: 'left-[6%] top-[16%] size-11', duration: '6s', delay: '0s' },
+    {
+      key: 'v0',
+      glyph: <span className="font-heading text-sm font-extrabold text-neutral-900 dark:text-white">v0</span>,
+      cls: 'left-[36%] top-[7%] size-10',
+      duration: '7s',
+      delay: '0.5s',
+    },
+    { key: 'vercel', glyph: <VercelGlyph />, cls: 'right-[7%] top-[14%] size-11', duration: '6.5s', delay: '0.2s' },
+    { key: 'figma', glyph: <FigmaGlyph />, cls: 'left-[16%] bottom-[12%] size-10', duration: '7.5s', delay: '1s' },
+    {
+      key: 'notion',
+      glyph: <span className="font-heading text-base font-extrabold text-neutral-900 dark:text-white">N</span>,
+      cls: 'left-[46%] bottom-[8%] size-11',
+      duration: '6.2s',
+      delay: '0.7s',
+    },
+    { key: 'cursor', glyph: <CursorGlyph />, cls: 'right-[13%] bottom-[18%] size-10', duration: '7.2s', delay: '1.3s' },
+  ]
+  return (
+    <div className="relative h-full w-full overflow-hidden bg-gradient-to-b from-[#EFC9B4]/70 via-[#F6E2D4]/60 to-[#F7EFE6]/70 dark:from-[#B25533]/30 dark:via-zinc-900 dark:to-zinc-900">
+      {tiles.map((t) => (
+        <span
+          key={t.key}
+          className={`tarie-float absolute flex items-center justify-center rounded-xl bg-white shadow-md ring-1 ring-black/5 dark:bg-zinc-800 dark:ring-white/10 ${t.cls}`}
+          style={{ animationDuration: t.duration, animationDelay: t.delay }}
+        >
+          {t.glyph}
+        </span>
+      ))}
+    </div>
   )
 }
