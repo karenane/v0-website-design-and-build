@@ -6,6 +6,7 @@ import Image from 'next/image'
 import { Play, Pause, ChevronLeft, ChevronRight } from 'lucide-react'
 import { TariePipelineFlow } from '@/components/tarie-pipeline'
 import { DashboardStack } from '@/components/dashboard-stack'
+import { Highlight } from '@/components/highlight'
 
 /* ─── Fade-in animation hook ─────────────────────────────────────────────── */
 function useFadeIn() {
@@ -130,7 +131,7 @@ function SectionLabel({
 }) {
   return (
     <div className={`flex items-center gap-3 ${className}`}>
-      <span className="font-mono text-xs font-bold text-[var(--highlight)]">{index}</span>
+      <span className="font-mono text-xs font-bold text-[var(--highlight)]">BRIEF {index}</span>
       <span className="h-px w-6 bg-[var(--highlight)]/40" aria-hidden />
       <span className="text-xs font-bold uppercase tracking-[0.18em] text-neutral-500 dark:text-zinc-400">
         {children}
@@ -155,7 +156,7 @@ export function TariePageContent() {
             <div className="rounded-2xl bg-[var(--highlight)] p-10 text-center dark:bg-[#b25533] md:p-16">
               <div className="mx-auto max-w-[620px]">
                 <div className="mb-7 flex items-center justify-center gap-3">
-                  <span className="font-mono text-xs font-bold text-white">01</span>
+                  <span className="font-mono text-xs font-bold text-white">BRIEF 01</span>
                   <span className="h-px w-6 bg-white/40" aria-hidden />
                   <span className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-white/85">
                     Overview
@@ -181,14 +182,14 @@ export function TariePageContent() {
       <section id="problem" className="py-24 md:py-32">
         <Container>
           <Fade>
-            <SectionLabel index="02">The Problem</SectionLabel>
+            <SectionLabel index="02">The Gap</SectionLabel>
           </Fade>
           <Fade className="mt-8">
             <blockquote className="border-l-4 border-[var(--highlight)] pl-6
                                    text-2xl italic text-neutral-900 dark:text-white md:text-3xl
                                    leading-snug max-w-3xl">
-              &ldquo;How can Africans move past the aftermath of colonialism and design governance
-              systems that work for everyone inside them?&rdquo;
+              &ldquo;What would governance infrastructure, civic tech and govtech, look like if it got
+              the same effort, urgency, and capital that fintech got over the last decade?&rdquo;
             </blockquote>
           </Fade>
 
@@ -206,11 +207,12 @@ export function TariePageContent() {
           <Fade className="mt-12">
             <div className="space-y-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100 max-w-3xl">
               <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1.5 first-letter:font-heading first-letter:text-5xl first-letter:font-bold first-letter:leading-[0.72] first-letter:text-[var(--highlight)]">
-                Nigeria&apos;s democratic institutions are failing, not because of bad leaders alone,
-                but because the infrastructure connecting citizens to governance was never built.
-                Inherited from a colonial era designed for extraction, not participation, this gap
-                has persisted across administrations, parties, and decades. The problem is
-                structural and systemic. So is our solution.
+                We complain about our governments every single day, yet the builders who reinvented
+                how Africa moves money never turned that same energy toward the state itself. Over the
+                last decade fintech got the talent, the urgency, and the capital. Governance got
+                hashtags. The tools that would let citizens reach their government, and let officials
+                actually serve, were never built. That gap, not bad leaders alone, is the problem
+                Tarié exists to close.
               </p>
               <p>
                 Growing up in Niger Delta, the oil capital of Nigeria, yet one of its most
@@ -296,7 +298,9 @@ export function TariePageContent() {
                 <p className="mt-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
                   Government officials operate within inherited frameworks they were born into,
                   never trained to interrogate or improve them. This isn&apos;t an indictment of
-                  individuals. It&apos;s an indictment of systems we haven&apos;t invested in. Reimagining
+                  individuals.{' '}
+                  <Highlight>It&apos;s an indictment of systems we haven&apos;t invested in</Highlight>.
+                  Reimagining
                   the system with the goal of building modern tools enables government officials
                   to run operational services faster, efficiently, and meet modern expectations
                   of what a proactive government looks like.
@@ -428,7 +432,7 @@ export function TariePageContent() {
           <Fade>
             <div className="bg-[var(--highlight)] dark:bg-[#b25533] rounded-2xl p-10 md:p-16">
               <div className="mb-4 flex items-center gap-3">
-                <span className="font-mono text-xs font-bold text-white">05</span>
+                <span className="font-mono text-xs font-bold text-white">BRIEF 05</span>
                 <span className="h-px w-6 bg-white/40" aria-hidden />
                 <span className="text-xs font-bold uppercase tracking-[0.18em] text-white/85">
                   The Bet

@@ -35,6 +35,8 @@ import {
   Clock,
   Send,
   CheckCircle2,
+  Mail,
+  ShieldCheck,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -87,6 +89,28 @@ async function requestExtension(note: string): Promise<boolean> {
   }
 }
 
+/** First-time visitor with no code asks the owner for access. There's no session
+ *  to key to, so name + email are collected and emailed to the owner, who replies
+ *  with a code. `company` is a honeypot — always empty for real people. */
+async function requestAccess(input: {
+  name: string
+  email: string
+  note: string
+  company: string
+}): Promise<boolean> {
+  try {
+    const res = await fetch('/api/access/request-access', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(input),
+    })
+    const data = (await res.json()) as { ok?: boolean }
+    return !!data?.ok
+  } catch {
+    return false
+  }
+}
+
 function formatRemaining(ms: number): string {
   const totalMin = Math.floor(ms / 60000)
   const h = Math.floor(totalMin / 60)
@@ -105,6 +129,9 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
   // cookie still identifies a code, so they can ask the owner for more time even
   // from the full lockdown card (e.g. after reloading the next day).
   const [recoverable, setRecoverable] = useState(false)
+  // Plays the "Clearance granted" stamp once, on an interactive unlock (entering
+  // a code or resuming) — never on the silent auto-unlock from a live cookie.
+  const [showStamp, setShowStamp] = useState(false)
   const statusRef = useRef<Status>('checking')
   statusRef.current = status
 
@@ -161,12 +188,13 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
   const handleUnlock = useCallback((expiry: number) => {
     setExpiresAt(expiry)
     setStatus('unlocked')
+    setShowStamp(true)
   }, [])
 
   if (status === 'checking') {
     return (
       <GateShell>
-        <Loader2 className="size-6 animate-spin text-muted-foreground" aria-label="Checking access" />
+        <Loader2 className="size-6 animate-spin text-muted-foreground" aria-label="Verifying clearance" />
       </GateShell>
     )
   }
@@ -174,7 +202,11 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
   if (status === 'locked') {
     return (
       <GateShell>
-        <GateCard mode="locked" canRequest={recoverable} onUnlock={handleUnlock} />
+        <GateCard
+          mode="locked"
+          requestMode={recoverable ? 'extension' : 'access'}
+          onUnlock={handleUnlock}
+        />
       </GateShell>
     )
   }
@@ -194,19 +226,57 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
         {status === 'unlocked' && expiresAt && (
           <div className="sticky top-0 z-40 border-b border-border/50 bg-background/70 backdrop-blur-md">
             <div className="mx-auto flex max-w-6xl items-center justify-end px-6 py-2 lg:px-10">
-              <AccessTimeNote expiresAt={expiresAt} />
+              <RoleChip expiresAt={expiresAt} />
             </div>
           </div>
         )}
         {children}
       </div>
 
+      {/* End-of-session debrief — slides in when clearance is running low. */}
+      {status === 'unlocked' && expiresAt && (
+        <ClearanceEndingCard expiresAt={expiresAt} onExtended={setExpiresAt} />
+      )}
+
+      {/* Clearance-granted stamp — brief, plays on interactive unlock only. */}
+      {showStamp && <ClearanceStamp onDone={() => setShowStamp(false)} />}
+
       {expired && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-background/70 p-4 backdrop-blur-sm">
-          <GateCard mode="expired" canRequest onUnlock={handleUnlock} />
+          <GateCard mode="expired" requestMode="extension" onUnlock={handleUnlock} />
         </div>
       )}
     </>
+  )
+}
+
+/* ── "Clearance granted" stamp — a quick official-stamp slam, then it fades and
+ *    reveals the case study. Mounted only briefly (see globals.css animations). */
+function ClearanceStamp({ onDone }: { onDone: () => void }) {
+  // Safety net in case onAnimationEnd never fires (e.g. tab backgrounded).
+  useEffect(() => {
+    const t = setTimeout(onDone, 2400)
+    return () => clearTimeout(t)
+  }, [onDone])
+
+  return (
+    <div
+      className="clearance-overlay fixed inset-0 z-[80] flex items-center justify-center bg-background/85 backdrop-blur-sm"
+      onAnimationEnd={(e) => {
+        if (e.animationName === 'clearance-overlay') onDone()
+      }}
+      aria-hidden
+    >
+      <div className="clearance-stamp flex flex-col items-center gap-3 rounded-xl border-4 border-[var(--highlight)] px-8 py-7 text-[var(--highlight)] shadow-2xl">
+        <ShieldCheck className="size-9" />
+        <span className="font-mono text-2xl font-extrabold uppercase tracking-[0.18em]">
+          Clearance granted
+        </span>
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.3em] text-[var(--highlight)]/70">
+          Acting Official · Delta State
+        </span>
+      </div>
+    </div>
   )
 }
 
@@ -219,8 +289,12 @@ function GateShell({ children }: { children: React.ReactNode }) {
   )
 }
 
-/* ── Subtle remaining-time text (calm — refreshes every 30s, not every tick) ── */
-function AccessTimeNote({ expiresAt }: { expiresAt: number }) {
+/** Below this much remaining time, the end-of-session debrief appears. */
+const DEBRIEF_THRESHOLD_MS = 5 * 60_000
+
+/* ── Role chip in the sticky bar — frames the session as a temporary posting.
+ *    Calm by design (refreshes every 30s, not every tick). */
+function RoleChip({ expiresAt }: { expiresAt: number }) {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
     const id = setInterval(() => setNow(Date.now()), 30_000)
@@ -230,23 +304,145 @@ function AccessTimeNote({ expiresAt }: { expiresAt: number }) {
   const remaining = expiresAt - now
   if (remaining <= 0) return null
   return (
-    <span className="text-xs text-muted-foreground/80">
-      Access valid for {formatRemaining(remaining)}
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-3 py-1 text-xs">
+      <ShieldCheck className="size-3.5 text-[var(--highlight)]" />
+      <span className="font-medium text-foreground">Acting Official</span>
+      <span className="text-muted-foreground/60">· Delta State ·</span>
+      <span className="text-muted-foreground/80">{formatRemaining(remaining)} left</span>
     </span>
   )
 }
 
-type RequestPhase = 'idle' | 'form' | 'sending' | 'sent' | 'error'
+/* ── End-of-session debrief — slides in when clearance drops below the
+ *    threshold. Offers the same "request more time" flow; an owner-granted
+ *    extension auto-resumes the session (the parent re-polls expiry). */
+function ClearanceEndingCard({
+  expiresAt,
+  onExtended,
+}: {
+  expiresAt: number
+  onExtended: (expiry: number) => void
+}) {
+  const [now, setNow] = useState(() => Date.now())
+  const [dismissed, setDismissed] = useState(false)
+  const [phase, setPhase] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 15_000)
+    return () => clearInterval(id)
+  }, [])
+
+  // After a request is sent, watch for the owner's extension so the card clears
+  // itself and the session continues, no reload.
+  useEffect(() => {
+    if (phase !== 'sent') return
+    let cancelled = false
+    const check = async () => {
+      const s = await fetchSession()
+      if (!cancelled && s.ok && s.expiresAt && s.expiresAt > expiresAt) onExtended(s.expiresAt)
+    }
+    const interval = setInterval(check, 30_000)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') check()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      cancelled = true
+      clearInterval(interval)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [phase, expiresAt, onExtended])
+
+  const remaining = expiresAt - now
+  // Hide with plenty of time left, once fully expired (the overlay takes over),
+  // or after the visitor dismisses it.
+  if (remaining > DEBRIEF_THRESHOLD_MS || remaining <= 0 || dismissed) return null
+
+  async function ask() {
+    if (phase === 'sending') return
+    setPhase('sending')
+    const ok = await requestExtension('Asked for more time from the in-room debrief.')
+    setPhase(ok ? 'sent' : 'error')
+  }
+
+  return (
+    <div className="hero-rise fixed bottom-24 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 rounded-2xl border border-neutral-200/80 bg-white/90 p-5 shadow-xl backdrop-blur-xl dark:border-zinc-800/80 dark:bg-[#1F1813]/90">
+      <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--highlight)]">
+        Clearance ending
+      </p>
+      {phase === 'sent' ? (
+        <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
+          <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[var(--highlight)]" />
+          <span>
+            <span className="font-medium text-foreground">Request sent.</span> If I extend it, your
+            clearance resumes right here, no reload needed.
+          </span>
+        </p>
+      ) : (
+        <>
+          <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+            Your time in the control room ends in{' '}
+            <span className="font-medium text-foreground">{formatRemaining(remaining)}</span>. Request
+            more time to stay in the briefing, or wrap up here.
+          </p>
+          {phase === 'error' && (
+            <p className="mt-2 flex items-start gap-2 text-sm text-destructive">
+              <AlertCircle className="mt-0.5 size-4 shrink-0" />
+              <span>Couldn’t send that request. Please try again.</span>
+            </p>
+          )}
+          <div className="mt-3 flex gap-2">
+            <button
+              type="button"
+              onClick={ask}
+              disabled={phase === 'sending'}
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--highlight)] px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+            >
+              {phase === 'sending' ? (
+                <>
+                  <Loader2 className="size-4 animate-spin" />
+                  Sending…
+                </>
+              ) : (
+                <>
+                  <Clock className="size-4" />
+                  Request more time
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => setDismissed(true)}
+              className="rounded-full border border-border px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+            >
+              Keep reading
+            </button>
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+
+type RequestPhase = 'idle' | 'form' | 'sending' | 'sent' | 'error' | 'invalid'
+
+/**
+ * What the bottom "request" section does:
+ *   • 'extension' — visitor has a code (expired/revoked session). Keyed to the
+ *     cookie server-side; granting Extend resumes them automatically.
+ *   • 'access'    — first-time visitor with no code. Collects name + email and
+ *     emails the owner, who replies with a code.
+ */
+type RequestMode = 'extension' | 'access'
 
 /* ── The lockdown / expired card with the code form ────────────────────────── */
 function GateCard({
   mode,
-  canRequest = false,
+  requestMode,
   onUnlock,
 }: {
   mode: 'locked' | 'expired'
-  /** Show the "request more time" affordance (visitor has a recoverable session). */
-  canRequest?: boolean
+  requestMode: RequestMode
   onUnlock: (expiry: number) => void
 }) {
   const [code, setCode] = useState('')
@@ -256,16 +452,21 @@ function GateCard({
 
   const [reqPhase, setReqPhase] = useState<RequestPhase>('idle')
   const [note, setNote] = useState('')
+  // Access-request fields (first-time visitors only).
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [company, setCompany] = useState('') // honeypot — stays empty for humans
 
   useEffect(() => {
     inputRef.current?.focus()
   }, [])
 
-  // Once a request is sent, watch for the owner's approval so the page resumes on
-  // its own — covers the locked card (which the parent doesn't poll) and is a
-  // harmless extra check under the expired overlay.
+  // Once an EXTENSION request is sent, watch for the owner's approval so the page
+  // resumes on its own — covers the locked card (which the parent doesn't poll)
+  // and is a harmless extra check under the expired overlay. Access requests have
+  // no session to resume (the owner replies with a code out of band), so skip.
   useEffect(() => {
-    if (reqPhase !== 'sent') return
+    if (reqPhase !== 'sent' || requestMode !== 'extension') return
     let cancelled = false
     const check = async () => {
       const s = await fetchSession()
@@ -281,12 +482,21 @@ function GateCard({
       clearInterval(interval)
       document.removeEventListener('visibilitychange', onVisible)
     }
-  }, [reqPhase, onUnlock])
+  }, [reqPhase, requestMode, onUnlock])
 
   async function sendRequest() {
     if (reqPhase === 'sending') return
+    if (requestMode === 'access') {
+      if (!name.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) {
+        setReqPhase('invalid')
+        return
+      }
+    }
     setReqPhase('sending')
-    const ok = await requestExtension(note)
+    const ok =
+      requestMode === 'access'
+        ? await requestAccess({ name: name.trim(), email: email.trim(), note, company })
+        : await requestExtension(note)
     setReqPhase(ok ? 'sent' : 'error')
   }
 
@@ -315,15 +525,15 @@ function GateCard({
       </div>
 
       <p className="mt-6 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--highlight)]">
-        {expired ? 'Session expired' : 'Protected case study'}
+        {expired ? 'Clearance expired' : 'Restricted · Governance intelligence'}
       </p>
       <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-foreground">
-        {expired ? 'Your access has expired' : 'This case study is private'}
+        {expired ? 'Your clearance has expired' : 'Step into the control room'}
       </h2>
       <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
         {expired
-          ? 'Enter a valid access code to continue. An extended code grants a longer session.'
-          : 'The full Tarié case study is shared by invitation. Enter your access code to unlock it.'}
+          ? 'Your time in the control room is up. Enter a valid access code to head back in. An extended code grants a longer session.'
+          : 'For the next few minutes, you’re a government official. Past this point is the live intelligence they work with every day: citizen reports, alerts, accountability dashboards. Enter your access code to take your seat.'}
       </p>
 
       <form onSubmit={onSubmit} className="mt-6">
@@ -360,7 +570,7 @@ function GateCard({
           ) : (
             <>
               <KeyRound className="size-4" />
-              {expired ? 'Resume access' : 'Unlock case study'}
+              {expired ? 'Resume clearance' : 'Enter the control room'}
             </>
           )}
         </button>
@@ -373,7 +583,7 @@ function GateCard({
             <span>
               {error === 'revoked'
                 ? 'This access code has been revoked. If you still need access, please get in touch.'
-                : 'That code isn’t valid or has expired. Double-check it and try again, or explore my ventures instead.'}
+                : 'That code didn’t clear. Double-check it and try again, or explore my ventures instead.'}
             </span>
           </p>
           <div className="mt-4 flex flex-col gap-2 sm:flex-row">
@@ -408,95 +618,162 @@ function GateCard({
         </p>
       )}
 
-      {canRequest && (
-        <div className="mt-6 border-t border-border/60 pt-5">
-          {reqPhase === 'sent' ? (
-            <div className="flex items-start gap-2 text-sm">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[var(--highlight)]" />
-              <span className="text-muted-foreground">
-                <span className="font-medium text-foreground">Request sent.</span> I’ll review it
-                shortly. Keep this tab open and your access resumes automatically once it’s approved.
-              </span>
-            </div>
-          ) : reqPhase === 'idle' ? (
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm text-muted-foreground">
-                {error === 'revoked' ? 'Need access back?' : 'Don’t have a code to hand?'}
+      <div className="mt-6 border-t border-border/60 pt-5">
+        {reqPhase === 'sent' ? (
+          <div className="flex items-start gap-2 text-sm">
+            <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[var(--highlight)]" />
+            <span className="text-muted-foreground">
+              <span className="font-medium text-foreground">Request sent.</span>{' '}
+              {requestMode === 'access'
+                ? 'Request received. If you check out, I’ll issue a clearance code to your inbox. You can close this tab.'
+                : 'I’ll review it shortly. Keep this tab open and your access resumes automatically once it’s approved.'}
+            </span>
+          </div>
+        ) : reqPhase === 'idle' ? (
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm text-muted-foreground">
+              {requestMode === 'access'
+                ? 'No clearance yet?'
+                : error === 'revoked'
+                  ? 'Need access back?'
+                  : 'Don’t have a code to hand?'}
+            </p>
+            <button
+              type="button"
+              onClick={() => setReqPhase('form')}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--highlight)]/40 px-5 py-2.5 text-sm font-medium text-[var(--highlight)] transition-colors hover:bg-[var(--highlight)]/10"
+            >
+              {requestMode === 'access' ? (
+                <>
+                  <Mail className="size-4" />
+                  Request clearance
+                </>
+              ) : (
+                <>
+                  <Clock className="size-4" />
+                  Request more time
+                </>
+              )}
+            </button>
+          </div>
+        ) : (
+          <div>
+            <p className="text-sm font-medium text-foreground">
+              {requestMode === 'access' ? 'Request clearance' : 'Request more time'}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {requestMode === 'access'
+                ? 'Tell me who you are and I’ll issue you a temporary pass.'
+                : 'Add a note so I know who’s asking (optional).'}
+            </p>
+
+            {requestMode === 'access' && (
+              <div className="mt-3 flex flex-col gap-2">
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value)
+                    if (reqPhase === 'invalid') setReqPhase('form')
+                  }}
+                  autoFocus
+                  maxLength={120}
+                  placeholder="Your name"
+                  aria-label="Your name"
+                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus-visible:border-[var(--highlight)] focus-visible:ring-2 focus-visible:ring-[var(--highlight)]/30"
+                />
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (reqPhase === 'invalid') setReqPhase('form')
+                  }}
+                  maxLength={200}
+                  placeholder="you@email.com"
+                  aria-label="Your email"
+                  className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus-visible:border-[var(--highlight)] focus-visible:ring-2 focus-visible:ring-[var(--highlight)]/30"
+                />
+                <p className="text-xs leading-relaxed text-muted-foreground/80">
+                  I only use this to send your clearance code, nothing else.
+                </p>
+                {/* Honeypot — hidden from people, bots fill it in */}
+                <input
+                  type="text"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+              </div>
+            )}
+
+            <textarea
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              rows={2}
+              maxLength={requestMode === 'access' ? 600 : 200}
+              autoFocus={requestMode !== 'access'}
+              placeholder={
+                requestMode === 'access'
+                  ? 'Anything I should know? (optional)'
+                  : 'e.g. It’s Ada — could I get a little longer with this?'
+              }
+              className="mt-2 w-full resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus-visible:border-[var(--highlight)] focus-visible:ring-2 focus-visible:ring-[var(--highlight)]/30"
+            />
+
+            {reqPhase === 'invalid' && (
+              <p className="mt-2 flex items-start gap-2 text-sm text-destructive">
+                <AlertCircle className="mt-0.5 size-4 shrink-0" />
+                <span>Please add your name and a valid email.</span>
               </p>
+            )}
+            {reqPhase === 'error' && (
+              <p className="mt-2 flex items-start gap-2 text-sm text-destructive">
+                <AlertCircle className="mt-0.5 size-4 shrink-0" />
+                <span>Couldn’t send that request. Please try again.</span>
+              </p>
+            )}
+
+            <div className="mt-2 flex gap-2">
               <button
                 type="button"
-                onClick={() => setReqPhase('form')}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--highlight)]/40 px-5 py-2.5 text-sm font-medium text-[var(--highlight)] transition-colors hover:bg-[var(--highlight)]/10"
+                onClick={sendRequest}
+                disabled={reqPhase === 'sending'}
+                className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--highlight)] px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                <Clock className="size-4" />
-                Request more time
+                {reqPhase === 'sending' ? (
+                  <>
+                    <Loader2 className="size-4 animate-spin" />
+                    Sending…
+                  </>
+                ) : (
+                  <>
+                    <Send className="size-4" />
+                    Send request
+                  </>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setReqPhase('idle')
+                  setNote('')
+                  setName('')
+                  setEmail('')
+                  setCompany('')
+                }}
+                disabled={reqPhase === 'sending'}
+                className="rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary disabled:opacity-60"
+              >
+                Cancel
               </button>
             </div>
-          ) : (
-            <div>
-              <label htmlFor="tarie-ext-note" className="text-sm font-medium text-foreground">
-                Request more time
-              </label>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Add a note so I know who’s asking (optional).
-              </p>
-              <textarea
-                id="tarie-ext-note"
-                value={note}
-                onChange={(e) => setNote(e.target.value)}
-                rows={2}
-                maxLength={200}
-                autoFocus
-                placeholder="e.g. It’s Ada — could I get a little longer with this?"
-                className="mt-2 w-full resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus-visible:border-[var(--highlight)] focus-visible:ring-2 focus-visible:ring-[var(--highlight)]/30"
-              />
-              {reqPhase === 'error' && (
-                <p className="mt-2 flex items-start gap-2 text-sm text-destructive">
-                  <AlertCircle className="mt-0.5 size-4 shrink-0" />
-                  <span>Couldn’t send that request. Please try again.</span>
-                </p>
-              )}
-              <div className="mt-2 flex gap-2">
-                <button
-                  type="button"
-                  onClick={sendRequest}
-                  disabled={reqPhase === 'sending'}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--highlight)] px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-                >
-                  {reqPhase === 'sending' ? (
-                    <>
-                      <Loader2 className="size-4 animate-spin" />
-                      Sending…
-                    </>
-                  ) : (
-                    <>
-                      <Send className="size-4" />
-                      Send request
-                    </>
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setReqPhase('idle')
-                    setNote('')
-                  }}
-                  disabled={reqPhase === 'sending'}
-                  className="rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary disabled:opacity-60"
-                >
-                  Cancel
-                </button>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
-
-      {!expired && !error && !canRequest && (
-        <p className="mt-5 text-xs text-muted-foreground">
-          Codes are time-limited and unlock the case study for a set window.
-        </p>
-      )}
+          </div>
+        )}
+      </div>
     </div>
   )
 }

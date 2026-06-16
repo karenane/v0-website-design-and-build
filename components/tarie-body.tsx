@@ -7,7 +7,7 @@ import { Moon, Sun } from 'lucide-react'
 // Must mirror the <section id>s rendered by TariePageContent
 const sections = [
   { id: 'overview', label: 'Overview' },
-  { id: 'problem', label: 'Problem Statement' },
+  { id: 'problem', label: 'The Gap' },
   { id: 'systems-problem', label: 'The Systems Problem' },
   { id: 'innovation', label: 'The Innovation' },
   { id: 'the-bet', label: 'The Bet' },
