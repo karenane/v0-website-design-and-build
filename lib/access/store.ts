@@ -83,10 +83,24 @@ export interface CodeMeta {
   /** Current window expiry (mutated by Extend), or null if never opened. */
   expiresAt: number | null
   revoked: boolean
+  /** When the visitor last asked the owner for more time, or null if no pending
+   *  request. Cleared automatically once the owner extends, or the visitor gets
+   *  back in on their own. Surfaced in the admin dashboard. */
+  extensionRequestedAt: number | null
+  /** Optional note the visitor attached to the request (who they are / why). */
+  extensionNote: string | null
 }
 
 function emptyMeta(): CodeMeta {
-  return { firstUsedAt: null, lastUsedAt: null, useCount: 0, expiresAt: null, revoked: false }
+  return {
+    firstUsedAt: null,
+    lastUsedAt: null,
+    useCount: 0,
+    expiresAt: null,
+    revoked: false,
+    extensionRequestedAt: null,
+    extensionNote: null,
+  }
 }
 
 function num(v: unknown): number | null {
@@ -97,12 +111,15 @@ function num(v: unknown): number | null {
 
 function parseMeta(raw: Record<string, unknown> | null): CodeMeta {
   if (!raw || Object.keys(raw).length === 0) return emptyMeta()
+  const note = typeof raw.extensionNote === 'string' ? raw.extensionNote : ''
   return {
     firstUsedAt: num(raw.firstUsedAt),
     lastUsedAt: num(raw.lastUsedAt),
     useCount: num(raw.useCount) ?? 0,
     expiresAt: num(raw.expiresAt),
     revoked: String(raw.revoked) === '1' || raw.revoked === true,
+    extensionRequestedAt: num(raw.extensionRequestedAt),
+    extensionNote: note === '' ? null : note,
   }
 }
 
@@ -113,6 +130,8 @@ function serializeMeta(meta: CodeMeta): Record<string, string | number> {
     useCount: meta.useCount,
     expiresAt: meta.expiresAt ?? '',
     revoked: meta.revoked ? '1' : '0',
+    extensionRequestedAt: meta.extensionRequestedAt ?? '',
+    extensionNote: meta.extensionNote ?? '',
   }
 }
 
@@ -173,6 +192,9 @@ export async function recordUse(
   }
   meta.lastUsedAt = now
   meta.useCount += 1
+  // They got back in on their own — any pending "more time" request is moot.
+  meta.extensionRequestedAt = null
+  meta.extensionNote = null
   await writeRaw(hash, meta)
   return { expiresAt: meta.expiresAt!, revoked: false }
 }
@@ -189,14 +211,43 @@ export async function restore(hash: string): Promise<void> {
   await writeRaw(hash, meta)
 }
 
-/** Add time to the current window (extends from now if expired/unused). */
+/** Add time to the current window (extends from now if expired/unused). Granting
+ *  more time also clears any pending extension request — it's been answered. */
 export async function extend(hash: string, ms: number): Promise<{ expiresAt: number }> {
   const meta = await readRaw(hash)
   const now = Date.now()
   const base = Math.max(now, meta.expiresAt ?? 0)
   meta.expiresAt = base + ms
+  meta.extensionRequestedAt = null
+  meta.extensionNote = null
   await writeRaw(hash, meta)
   return { expiresAt: meta.expiresAt }
+}
+
+/**
+ * Record a visitor's request for more viewing time, keyed to the code hash from
+ * their (now-expired but still-valid) session cookie. Surfaces in the admin
+ * dashboard, where the owner answers it with Extend. Never opens a window itself
+ * and never touches a revoked flag — it's purely a flag + optional note.
+ */
+export async function requestExtension(
+  hash: string,
+  note: string | null,
+): Promise<{ requestedAt: number }> {
+  const meta = await readRaw(hash)
+  const now = Date.now()
+  meta.extensionRequestedAt = now
+  meta.extensionNote = note && note.trim() ? note.trim().slice(0, 200) : null
+  await writeRaw(hash, meta)
+  return { requestedAt: now }
+}
+
+/** Dismiss a pending extension request without granting time (declined / handled). */
+export async function clearExtensionRequest(hash: string): Promise<void> {
+  const meta = await readRaw(hash)
+  meta.extensionRequestedAt = null
+  meta.extensionNote = null
+  await writeRaw(hash, meta)
 }
 
 /* ── Local-only masked-code labels ───────────────────────────────────────────

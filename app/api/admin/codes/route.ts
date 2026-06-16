@@ -11,6 +11,7 @@ import {
 import {
   REDIS_ENV_KEYS,
   STORE_BACKEND,
+  clearExtensionRequest,
   extend,
   listMeta,
   loadCodeLabels,
@@ -62,6 +63,8 @@ export async function GET() {
       lastUsedAt: meta.lastUsedAt,
       useCount: meta.useCount,
       expiresAt: meta.expiresAt,
+      extensionRequestedAt: meta.extensionRequestedAt,
+      extensionNote: meta.extensionNote,
     }
   })
 
@@ -71,6 +74,7 @@ export async function GET() {
     active: codes.filter((c) => c.status === 'active').length,
     unused: codes.filter((c) => c.status === 'unused').length,
     revoked: codes.filter((c) => c.status === 'revoked').length,
+    requests: codes.filter((c) => c.extensionRequestedAt !== null).length,
   }
 
   return NextResponse.json({
@@ -117,6 +121,9 @@ export async function POST(request: Request) {
       await extend(hash, hours * HOUR_MS)
       break
     }
+    case 'dismiss-request':
+      await clearExtensionRequest(hash)
+      break
     default:
       return NextResponse.json({ ok: false, reason: 'bad-action' }, { status: 400 })
   }

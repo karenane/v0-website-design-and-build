@@ -21,6 +21,8 @@ import {
   AlertCircle,
   TriangleAlert,
   Database,
+  BellRing,
+  X,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -37,13 +39,22 @@ interface CodeRow {
   lastUsedAt: number | null
   useCount: number
   expiresAt: number | null
+  extensionRequestedAt: number | null
+  extensionNote: string | null
 }
 
 interface CodesResponse {
   ok: boolean
   backend: 'redis' | 'memory'
   labelsResolved: boolean
-  stats: { total: number; used: number; active: number; unused: number; revoked: number }
+  stats: {
+    total: number
+    used: number
+    active: number
+    unused: number
+    revoked: number
+    requests: number
+  }
   codes: CodeRow[]
 }
 
@@ -102,7 +113,11 @@ export function AdminDashboard() {
   }, [loadCodes])
 
   const act = useCallback(
-    async (hash: string, action: 'revoke' | 'restore' | 'extend', hours?: 5 | 12) => {
+    async (
+      hash: string,
+      action: 'revoke' | 'restore' | 'extend' | 'dismiss-request',
+      hours?: 5 | 12,
+    ) => {
       setPending(hash + action + (hours ?? ''))
       try {
         await fetch('/api/admin/codes', {
@@ -146,6 +161,17 @@ export function AdminDashboard() {
 
   if (!data) return null
 
+  // Float rows with a pending request to the top (newest first); the rest keep
+  // their natural standard-then-extended order (Array.sort is stable).
+  const rows = [...data.codes].sort((a, b) => {
+    const ar = a.extensionRequestedAt ?? 0
+    const br = b.extensionRequestedAt ?? 0
+    if (ar && br) return br - ar
+    if (ar) return -1
+    if (br) return 1
+    return 0
+  })
+
   return (
     <div className="mx-auto max-w-6xl px-6 py-10 lg:px-10">
       {/* Header */}
@@ -178,6 +204,19 @@ export function AdminDashboard() {
         </div>
       </div>
 
+      {/* Pending extension requests */}
+      {data.stats.requests > 0 && (
+        <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-800 dark:text-amber-300">
+          <BellRing className="mt-0.5 size-4 shrink-0" />
+          <span>
+            <strong>{data.stats.requests}</strong>{' '}
+            {data.stats.requests === 1 ? 'visitor is' : 'visitors are'} waiting for more time
+            (highlighted below). <strong>Extend</strong> grants access and resumes their view
+            automatically; <strong>Dismiss</strong> clears the request without granting.
+          </span>
+        </div>
+      )}
+
       {/* In-memory warning */}
       {data.backend === 'memory' && (
         <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-700 dark:text-amber-400">
@@ -194,12 +233,13 @@ export function AdminDashboard() {
       )}
 
       {/* Stats */}
-      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         <Stat label="Total" value={data.stats.total} />
         <Stat label="Active" value={data.stats.active} tone="active" />
         <Stat label="Used" value={data.stats.used} />
         <Stat label="Unused" value={data.stats.unused} tone="unused" />
         <Stat label="Revoked" value={data.stats.revoked} tone="revoked" />
+        <Stat label="Requests" value={data.stats.requests} tone="request" />
       </div>
 
       {!data.labelsResolved && (
@@ -224,23 +264,42 @@ export function AdminDashboard() {
             </tr>
           </thead>
           <tbody>
-            {data.codes.map((c) => (
-              <tr key={c.hash} className="border-b border-border/60 last:border-0">
+            {rows.map((c) => (
+              <tr
+                key={c.hash}
+                className={cn(
+                  'border-b border-border/60 last:border-0',
+                  c.extensionRequestedAt && 'bg-amber-500/5',
+                )}
+              >
                 <td className="whitespace-nowrap px-4 py-3 font-mono text-[0.8rem]">{c.label}</td>
                 <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
                   {c.validityHours}-hour
                 </td>
-                <td className="px-4 py-3">
+                <td className="px-4 py-3 align-top">
                   <StatusBadge status={c.status} />
+                  {c.extensionRequestedAt && (
+                    <div className="mt-1.5 max-w-[18rem] space-y-0.5">
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400">
+                        <BellRing className="size-3 shrink-0" />
+                        Asked for more time · {fmtAgo(c.extensionRequestedAt, now)}
+                      </span>
+                      {c.extensionNote && (
+                        <p className="whitespace-normal text-xs italic text-muted-foreground">
+                          “{c.extensionNote}”
+                        </p>
+                      )}
+                    </div>
+                  )}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
+                <td className="whitespace-nowrap px-4 py-3 align-top text-muted-foreground">
                   {fmtDate(c.lastUsedAt)}
                 </td>
-                <td className="whitespace-nowrap px-4 py-3 tabular-nums text-muted-foreground">
+                <td className="whitespace-nowrap px-4 py-3 align-top tabular-nums text-muted-foreground">
                   {fmtTimeLeft(c, now)}
                 </td>
-                <td className="px-4 py-3">
-                  <div className="flex justify-end gap-1.5">
+                <td className="px-4 py-3 align-top">
+                  <div className="flex flex-wrap justify-end gap-1.5">
                     {c.status === 'revoked' ? (
                       <RowButton
                         onClick={() => act(c.hash, 'restore')}
@@ -269,6 +328,14 @@ export function AdminDashboard() {
                       icon={<Plus className="size-3.5" />}
                       label="12h"
                     />
+                    {c.extensionRequestedAt && (
+                      <RowButton
+                        onClick={() => act(c.hash, 'dismiss-request')}
+                        busy={pending === c.hash + 'dismiss-request'}
+                        icon={<X className="size-3.5" />}
+                        label="Dismiss"
+                      />
+                    )}
                   </div>
                 </td>
               </tr>
@@ -385,7 +452,7 @@ function Stat({
 }: {
   label: string
   value: number
-  tone?: 'active' | 'unused' | 'revoked'
+  tone?: 'active' | 'unused' | 'revoked' | 'request'
 }) {
   const toneClass =
     tone === 'active'
@@ -394,7 +461,9 @@ function Stat({
         ? 'text-destructive'
         : tone === 'unused'
           ? 'text-sky-600 dark:text-sky-400'
-          : 'text-foreground'
+          : tone === 'request' && value > 0
+            ? 'text-amber-600 dark:text-amber-400'
+            : 'text-foreground'
   return (
     <div className="rounded-xl border border-border bg-background p-4">
       <p className="text-xs uppercase tracking-wide text-muted-foreground">{label}</p>
@@ -467,6 +536,16 @@ function RowButton({
 }
 
 /* ── Formatters ────────────────────────────────────────────────────────── */
+function fmtAgo(ts: number, now: number): string {
+  const ms = Math.max(0, now - ts)
+  const min = Math.floor(ms / 60000)
+  if (min < 1) return 'just now'
+  if (min < 60) return `${min}m ago`
+  const h = Math.floor(min / 60)
+  if (h < 24) return `${h}h ago`
+  return `${Math.floor(h / 24)}d ago`
+}
+
 function fmtDate(ts: number | null): string {
   if (!ts) return 'never'
   return new Date(ts).toLocaleString(undefined, {

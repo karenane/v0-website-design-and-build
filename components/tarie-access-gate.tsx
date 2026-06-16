@@ -26,7 +26,16 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { LockKeyhole, KeyRound, ArrowRight, AlertCircle, Loader2 } from 'lucide-react'
+import {
+  LockKeyhole,
+  KeyRound,
+  ArrowRight,
+  AlertCircle,
+  Loader2,
+  Clock,
+  Send,
+  CheckCircle2,
+} from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 type SessionResult = { ok: boolean; tier?: string; expiresAt?: number; reason?: string }
@@ -62,6 +71,22 @@ async function submitCode(
   }
 }
 
+/** Ask the owner for more viewing time. Keyed server-side to the session cookie,
+ *  so no identifying info is needed — the optional note just helps the owner. */
+async function requestExtension(note: string): Promise<boolean> {
+  try {
+    const res = await fetch('/api/access/request-extension', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ note }),
+    })
+    const data = (await res.json()) as { ok?: boolean }
+    return !!data?.ok
+  } catch {
+    return false
+  }
+}
+
 function formatRemaining(ms: number): string {
   const totalMin = Math.floor(ms / 60000)
   const h = Math.floor(totalMin / 60)
@@ -76,6 +101,10 @@ type Status = 'checking' | 'locked' | 'unlocked' | 'expired'
 export function TarieAccessGate({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<Status>('checking')
   const [expiresAt, setExpiresAt] = useState<number | null>(null)
+  // True when the visitor has a prior (expired/revoked) session — i.e. their
+  // cookie still identifies a code, so they can ask the owner for more time even
+  // from the full lockdown card (e.g. after reloading the next day).
+  const [recoverable, setRecoverable] = useState(false)
   const statusRef = useRef<Status>('checking')
   statusRef.current = status
 
@@ -88,6 +117,7 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
         setExpiresAt(s.expiresAt)
         setStatus('unlocked')
       } else {
+        setRecoverable(s.reason === 'expired' || s.reason === 'revoked')
         setStatus('locked')
       }
     })
@@ -96,10 +126,12 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
-  // While unlocked, keep the window honest: re-check on a calm interval, on tab
-  // focus, and precisely at expiry. This is how Revoke / Extend reach the visitor.
+  // While unlocked (or showing the expired overlay), keep the window honest:
+  // re-check on a calm interval, on tab focus, and precisely at expiry. This is
+  // how Revoke / Extend reach the visitor — including an owner-granted extension
+  // after an expired visitor asks for more time, which flips them back to unlocked.
   useEffect(() => {
-    if (status !== 'unlocked' || !expiresAt) return
+    if ((status !== 'unlocked' && status !== 'expired') || !expiresAt) return
 
     const refresh = async () => {
       const s = await fetchSession()
@@ -142,7 +174,7 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
   if (status === 'locked') {
     return (
       <GateShell>
-        <GateCard mode="locked" onUnlock={handleUnlock} />
+        <GateCard mode="locked" canRequest={recoverable} onUnlock={handleUnlock} />
       </GateShell>
     )
   }
@@ -171,7 +203,7 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
 
       {expired && (
         <div className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto bg-background/70 p-4 backdrop-blur-sm">
-          <GateCard mode="expired" onUnlock={handleUnlock} />
+          <GateCard mode="expired" canRequest onUnlock={handleUnlock} />
         </div>
       )}
     </>
@@ -204,12 +236,17 @@ function AccessTimeNote({ expiresAt }: { expiresAt: number }) {
   )
 }
 
+type RequestPhase = 'idle' | 'form' | 'sending' | 'sent' | 'error'
+
 /* ── The lockdown / expired card with the code form ────────────────────────── */
 function GateCard({
   mode,
+  canRequest = false,
   onUnlock,
 }: {
   mode: 'locked' | 'expired'
+  /** Show the "request more time" affordance (visitor has a recoverable session). */
+  canRequest?: boolean
   onUnlock: (expiry: number) => void
 }) {
   const [code, setCode] = useState('')
@@ -217,9 +254,41 @@ function GateCard({
   const [busy, setBusy] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
+  const [reqPhase, setReqPhase] = useState<RequestPhase>('idle')
+  const [note, setNote] = useState('')
+
   useEffect(() => {
     inputRef.current?.focus()
   }, [])
+
+  // Once a request is sent, watch for the owner's approval so the page resumes on
+  // its own — covers the locked card (which the parent doesn't poll) and is a
+  // harmless extra check under the expired overlay.
+  useEffect(() => {
+    if (reqPhase !== 'sent') return
+    let cancelled = false
+    const check = async () => {
+      const s = await fetchSession()
+      if (!cancelled && s.ok && s.expiresAt) onUnlock(s.expiresAt)
+    }
+    const interval = setInterval(check, 60_000)
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') check()
+    }
+    document.addEventListener('visibilitychange', onVisible)
+    return () => {
+      cancelled = true
+      clearInterval(interval)
+      document.removeEventListener('visibilitychange', onVisible)
+    }
+  }, [reqPhase, onUnlock])
+
+  async function sendRequest() {
+    if (reqPhase === 'sending') return
+    setReqPhase('sending')
+    const ok = await requestExtension(note)
+    setReqPhase(ok ? 'sent' : 'error')
+  }
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -339,7 +408,91 @@ function GateCard({
         </p>
       )}
 
-      {!expired && !error && (
+      {canRequest && (
+        <div className="mt-6 border-t border-border/60 pt-5">
+          {reqPhase === 'sent' ? (
+            <div className="flex items-start gap-2 text-sm">
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[var(--highlight)]" />
+              <span className="text-muted-foreground">
+                <span className="font-medium text-foreground">Request sent.</span> I’ll review it
+                shortly. Keep this tab open and your access resumes automatically once it’s approved.
+              </span>
+            </div>
+          ) : reqPhase === 'idle' ? (
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-muted-foreground">
+                {error === 'revoked' ? 'Need access back?' : 'Don’t have a code to hand?'}
+              </p>
+              <button
+                type="button"
+                onClick={() => setReqPhase('form')}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--highlight)]/40 px-5 py-2.5 text-sm font-medium text-[var(--highlight)] transition-colors hover:bg-[var(--highlight)]/10"
+              >
+                <Clock className="size-4" />
+                Request more time
+              </button>
+            </div>
+          ) : (
+            <div>
+              <label htmlFor="tarie-ext-note" className="text-sm font-medium text-foreground">
+                Request more time
+              </label>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Add a note so I know who’s asking (optional).
+              </p>
+              <textarea
+                id="tarie-ext-note"
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                rows={2}
+                maxLength={200}
+                autoFocus
+                placeholder="e.g. It’s Ada — could I get a little longer with this?"
+                className="mt-2 w-full resize-none rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus-visible:border-[var(--highlight)] focus-visible:ring-2 focus-visible:ring-[var(--highlight)]/30"
+              />
+              {reqPhase === 'error' && (
+                <p className="mt-2 flex items-start gap-2 text-sm text-destructive">
+                  <AlertCircle className="mt-0.5 size-4 shrink-0" />
+                  <span>Couldn’t send that request. Please try again.</span>
+                </p>
+              )}
+              <div className="mt-2 flex gap-2">
+                <button
+                  type="button"
+                  onClick={sendRequest}
+                  disabled={reqPhase === 'sending'}
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[var(--highlight)] px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+                >
+                  {reqPhase === 'sending' ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" />
+                      Sending…
+                    </>
+                  ) : (
+                    <>
+                      <Send className="size-4" />
+                      Send request
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReqPhase('idle')
+                    setNote('')
+                  }}
+                  disabled={reqPhase === 'sending'}
+                  className="rounded-full border border-border px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary disabled:opacity-60"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {!expired && !error && !canRequest && (
         <p className="mt-5 text-xs text-muted-foreground">
           Codes are time-limited and unlock the case study for a set window.
         </p>
