@@ -26,11 +26,13 @@ export const SITE_ORIGIN = (process.env.SITE_ORIGIN ?? 'https://www.karenane.xyz
 )
 
 // Where access-gate alerts go. Override per environment with ACCESS_NOTIFY_INBOX.
-const NOTIFY_INBOX = process.env.ACCESS_NOTIFY_INBOX ?? 'naanaywrites@gmail.com'
+// Trimmed: a stray space/newline pasted into the env var would make FormSubmit treat
+// it as a different (unactivated) inbox and silently fail.
+const NOTIFY_INBOX = (process.env.ACCESS_NOTIFY_INBOX ?? 'naanaywrites@gmail.com').trim()
 
 // Fallback inbox, tried only if the primary relay fails (a failed relay sends nothing,
 // so there's never a duplicate). Both inboxes need their one-time activation clicked.
-const FALLBACK_INBOX = process.env.CONTACT_INBOX ?? 'karenane.ebi@gmail.com'
+const FALLBACK_INBOX = (process.env.CONTACT_INBOX ?? 'karenane.ebi@gmail.com').trim()
 
 /** POST one notification to a single FormSubmit inbox. Returns whether it was accepted. */
 async function relayTo(
