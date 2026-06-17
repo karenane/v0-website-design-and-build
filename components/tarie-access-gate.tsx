@@ -516,6 +516,13 @@ function GateCard({
   }
 
   const expired = mode === 'expired'
+  // A returning visitor whose window lapsed — their cookie still names a code, so
+  // the locked card greets them back and offers "more time" rather than a fresh
+  // request. (`expired` is the in-session overlay; this is the on-reload card.)
+  const returning = mode === 'locked' && requestMode === 'extension'
+  // Once the request panel is open, collapse the code-entry half so the visitor
+  // can focus on the one task in front of them.
+  const inRequestFlow = reqPhase !== 'idle'
   const showCtas = error === 'invalid' || error === 'revoked'
 
   return (
@@ -525,18 +532,26 @@ function GateCard({
       </div>
 
       <p className="mt-6 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--highlight)]">
-        {expired ? 'Clearance expired' : 'Restricted · Governance intelligence'}
+        {expired || returning ? 'Clearance expired' : 'Restricted · Governance intelligence'}
       </p>
       <h2 className="mt-2 font-heading text-2xl font-bold tracking-tight text-foreground">
-        {expired ? 'Your clearance has expired' : 'Step into the control room'}
-      </h2>
-      <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
         {expired
-          ? 'Your time in the control room is up. Enter a valid access code to head back in. An extended code grants a longer session.'
-          : 'For the next few minutes, you’re a government official. Past this point is the live intelligence they work with every day: citizen reports, alerts, accountability dashboards. Enter your access code to take your seat.'}
-      </p>
+          ? 'Your clearance has expired'
+          : returning
+            ? 'Step into the control room again'
+            : 'Step into the control room'}
+      </h2>
+      {!inRequestFlow && (
+        <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
+          {expired
+            ? 'Your time in the control room is up. Enter a valid access code to head back in. An extended code grants a longer session.'
+            : returning
+              ? 'Welcome back. Your last session in the control room has ended. Enter a fresh access code to take your seat again, or ask me for a little more time.'
+              : 'For the next few minutes, you’re a government official. Past this point is the live intelligence they work with every day: citizen reports, alerts, accountability dashboards. Enter your access code to take your seat.'}
+        </p>
+      )}
 
-      <form onSubmit={onSubmit} className="mt-6">
+      <form onSubmit={onSubmit} className={cn('mt-6', inRequestFlow && 'hidden')}>
         <label htmlFor="tarie-access-code" className="sr-only">
           Access code
         </label>
@@ -570,13 +585,17 @@ function GateCard({
           ) : (
             <>
               <KeyRound className="size-4" />
-              {expired ? 'Resume clearance' : 'Enter the control room'}
+              {expired
+                ? 'Resume clearance'
+                : returning
+                  ? 'Re-enter the control room'
+                  : 'Enter the control room'}
             </>
           )}
         </button>
       </form>
 
-      {showCtas && (
+      {!inRequestFlow && showCtas && (
         <div className="mt-5">
           <p className="flex items-start gap-2 text-sm text-destructive">
             <AlertCircle className="mt-0.5 size-4 shrink-0" />
@@ -607,7 +626,7 @@ function GateCard({
         </div>
       )}
 
-      {(error === 'unavailable' || error === 'error') && (
+      {!inRequestFlow && (error === 'unavailable' || error === 'error') && (
         <p className="mt-5 flex items-start gap-2 text-sm text-destructive">
           <AlertCircle className="mt-0.5 size-4 shrink-0" />
           <span>
@@ -618,7 +637,7 @@ function GateCard({
         </p>
       )}
 
-      <div className="mt-6 border-t border-border/60 pt-5">
+      <div className={cn('mt-6', !inRequestFlow && 'border-t border-border/60 pt-5')}>
         {reqPhase === 'sent' ? (
           <div className="flex items-start gap-2 text-sm">
             <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-[var(--highlight)]" />
@@ -636,7 +655,7 @@ function GateCard({
                 ? 'No clearance yet?'
                 : error === 'revoked'
                   ? 'Need access back?'
-                  : 'Don’t have a code to hand?'}
+                  : 'Your code expired?'}
             </p>
             <button
               type="button"
