@@ -3,13 +3,16 @@ import {
   ACCESS_COOKIE,
   ACCESS_COOKIE_TTL_MS,
   ADMIN_ACCESS_HASH,
+  UNLIMITED_ACCESS_HASH,
   adminPasswordConfigured,
   checkAdminPassword,
+  checkUnlimitedCode,
   cookieOptions,
   hashSubmittedCode,
   saltStatus,
   signToken,
   tierForHash,
+  unlimitedCodeConfigured,
   validityHoursFor,
   validityMsFor,
 } from '@/lib/access/server'
@@ -46,6 +49,30 @@ export async function POST(request: Request) {
       exp: Date.now() + ACCESS_COOKIE_TTL_MS,
     })
     const res = NextResponse.json({ ok: true, tier: 'extended', expiresAt })
+    res.cookies.set(ACCESS_COOKIE, token, cookieOptions(ACCESS_COOKIE_TTL_MS))
+    return res
+  }
+
+  // Owner shortcut #2: the single unlimited code (UNLIMITED_ACCESS_CODE env var).
+  // Like the admin password it's checked before the salt, but it's TRACKED in the
+  // store (use count / last used) and REVOCABLE from /admin/codes — so we route it
+  // through recordUse and honour a revoke. The window is effectively permanent
+  // (~100 years via validityHoursFor('unlimited')).
+  if (unlimitedCodeConfigured() && checkUnlimitedCode(raw)) {
+    const { expiresAt, revoked } = await recordUse(
+      UNLIMITED_ACCESS_HASH,
+      validityHoursFor('unlimited'),
+    )
+    if (revoked) {
+      return NextResponse.json({ ok: false, reason: 'revoked' })
+    }
+    const token = signToken({
+      h: UNLIMITED_ACCESS_HASH,
+      t: 'unlimited',
+      wexp: expiresAt,
+      exp: Date.now() + ACCESS_COOKIE_TTL_MS,
+    })
+    const res = NextResponse.json({ ok: true, tier: 'unlimited', expiresAt })
     res.cookies.set(ACCESS_COOKIE, token, cookieOptions(ACCESS_COOKIE_TTL_MS))
     return res
   }

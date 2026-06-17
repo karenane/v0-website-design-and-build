@@ -32,7 +32,7 @@ interface CodeRow {
   id: string
   hash: string
   label: string
-  tier: 'standard' | 'extended'
+  tier: 'standard' | 'extended' | 'unlimited'
   validityHours: number
   status: CodeStatus
   firstUsedAt: number | null
@@ -274,7 +274,7 @@ export function AdminDashboard() {
               >
                 <td className="whitespace-nowrap px-4 py-3 font-mono text-[0.8rem]">{c.label}</td>
                 <td className="whitespace-nowrap px-4 py-3 text-muted-foreground">
-                  {c.validityHours}-hour
+                  {c.tier === 'unlimited' ? 'Unlimited' : `${c.validityHours}-hour`}
                 </td>
                 <td className="px-4 py-3 align-top">
                   <StatusBadge status={c.status} />
@@ -316,18 +316,23 @@ export function AdminDashboard() {
                         danger
                       />
                     )}
-                    <RowButton
-                      onClick={() => act(c.hash, 'extend', 5)}
-                      busy={pending === c.hash + 'extend5'}
-                      icon={<Plus className="size-3.5" />}
-                      label="5h"
-                    />
-                    <RowButton
-                      onClick={() => act(c.hash, 'extend', 12)}
-                      busy={pending === c.hash + 'extend12'}
-                      icon={<Plus className="size-3.5" />}
-                      label="12h"
-                    />
+                    {/* Extending is meaningless for the never-expiring unlimited code. */}
+                    {c.tier !== 'unlimited' && (
+                      <>
+                        <RowButton
+                          onClick={() => act(c.hash, 'extend', 5)}
+                          busy={pending === c.hash + 'extend5'}
+                          icon={<Plus className="size-3.5" />}
+                          label="5h"
+                        />
+                        <RowButton
+                          onClick={() => act(c.hash, 'extend', 12)}
+                          busy={pending === c.hash + 'extend12'}
+                          icon={<Plus className="size-3.5" />}
+                          label="12h"
+                        />
+                      </>
+                    )}
                     {c.extensionRequestedAt && (
                       <RowButton
                         onClick={() => act(c.hash, 'dismiss-request')}
@@ -558,6 +563,7 @@ function fmtDate(ts: number | null): string {
 
 function fmtTimeLeft(c: CodeRow, now: number): string {
   if (c.status === 'revoked') return '—'
+  if (c.tier === 'unlimited') return c.expiresAt ? 'Unlimited' : '—'
   if (!c.expiresAt) return '—'
   const ms = c.expiresAt - now
   if (ms <= 0) return 'expired'

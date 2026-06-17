@@ -14,6 +14,8 @@
  * (from /admin/codes) flows through to the visitor automatically.
  *
  * • Standard codes → 5-hour window · Extended codes → 12-hour window.
+ * • The single unlimited code (UNLIMITED_ACCESS_CODE env var) → never expires;
+ *   its chip reads "Full clearance" with no countdown or debrief.
  * • Remaining time is shown as small, calm text — not a ticking countdown.
  * • When the window runs out the content fades and a re-entry card appears.
  *
@@ -54,15 +56,21 @@ async function fetchSession(): Promise<SessionResult> {
 
 async function submitCode(
   code: string,
-): Promise<{ ok: true; expiresAt: number } | { ok: false; reason: ValidateReason }> {
+): Promise<{ ok: true; expiresAt: number; tier?: string } | { ok: false; reason: ValidateReason }> {
   try {
     const res = await fetch('/api/access/validate', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ code }),
     })
-    const data = (await res.json()) as { ok: boolean; expiresAt?: number; reason?: string }
-    if (data.ok && typeof data.expiresAt === 'number') return { ok: true, expiresAt: data.expiresAt }
+    const data = (await res.json()) as {
+      ok: boolean
+      expiresAt?: number
+      tier?: string
+      reason?: string
+    }
+    if (data.ok && typeof data.expiresAt === 'number')
+      return { ok: true, expiresAt: data.expiresAt, tier: data.tier }
     const reason = data.reason
     if (reason === 'revoked' || reason === 'unavailable' || reason === 'invalid') {
       return { ok: false, reason }
@@ -125,6 +133,9 @@ type Status = 'checking' | 'locked' | 'unlocked' | 'expired'
 export function TarieAccessGate({ children }: { children: React.ReactNode }) {
   const [status, setStatus] = useState<Status>('checking')
   const [expiresAt, setExpiresAt] = useState<number | null>(null)
+  // The unlimited code never expires, so we suppress the countdown / debrief and
+  // the (would-be-overflowing) expiry timer when it's in play.
+  const [unlimited, setUnlimited] = useState(false)
   // True when the visitor has a prior (expired/revoked) session — i.e. their
   // cookie still identifies a code, so they can ask the owner for more time even
   // from the full lockdown card (e.g. after reloading the next day).
@@ -142,6 +153,7 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
       if (cancelled) return
       if (s.ok && s.expiresAt) {
         setExpiresAt(s.expiresAt)
+        setUnlimited(s.tier === 'unlimited')
         setStatus('unlocked')
       } else {
         setRecoverable(s.reason === 'expired' || s.reason === 'revoked')
@@ -165,6 +177,7 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
       if (statusRef.current !== 'unlocked' && statusRef.current !== 'expired') return
       if (s.ok && s.expiresAt) {
         setExpiresAt(s.expiresAt)
+        setUnlimited(s.tier === 'unlimited')
         setStatus('unlocked')
       } else {
         setStatus('expired')
@@ -176,17 +189,22 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
       if (document.visibilityState === 'visible') refresh()
     }
     document.addEventListener('visibilitychange', onVisible)
-    const expiryTimer = setTimeout(refresh, Math.max(0, expiresAt - Date.now()) + 500)
+    // Skip the precise expiry timer for unlimited sessions — a ~100-year delay
+    // overflows setTimeout's 32-bit window and would fire immediately.
+    const expiryTimer = unlimited
+      ? undefined
+      : setTimeout(refresh, Math.max(0, expiresAt - Date.now()) + 500)
 
     return () => {
       clearInterval(interval)
       document.removeEventListener('visibilitychange', onVisible)
-      clearTimeout(expiryTimer)
+      if (expiryTimer) clearTimeout(expiryTimer)
     }
-  }, [status, expiresAt])
+  }, [status, expiresAt, unlimited])
 
-  const handleUnlock = useCallback((expiry: number) => {
+  const handleUnlock = useCallback((expiry: number, tier?: string) => {
     setExpiresAt(expiry)
+    setUnlimited(tier === 'unlimited')
     setStatus('unlocked')
     setShowStamp(true)
   }, [])
@@ -226,15 +244,16 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
         {status === 'unlocked' && expiresAt && (
           <div className="sticky top-0 z-40 border-b border-border/50 bg-background/70 backdrop-blur-md">
             <div className="mx-auto flex max-w-6xl items-center justify-end px-6 py-2 lg:px-10">
-              <RoleChip expiresAt={expiresAt} />
+              <RoleChip expiresAt={expiresAt} unlimited={unlimited} />
             </div>
           </div>
         )}
         {children}
       </div>
 
-      {/* End-of-session debrief — slides in when clearance is running low. */}
-      {status === 'unlocked' && expiresAt && (
+      {/* End-of-session debrief — slides in when clearance is running low. Never
+          for the unlimited code, which has no end to brief. */}
+      {status === 'unlocked' && expiresAt && !unlimited && (
         <ClearanceEndingCard expiresAt={expiresAt} onExtended={setExpiresAt} />
       )}
 
@@ -294,21 +313,24 @@ const DEBRIEF_THRESHOLD_MS = 5 * 60_000
 
 /* ── Role chip in the sticky bar — frames the session as a temporary posting.
  *    Calm by design (refreshes every 30s, not every tick). */
-function RoleChip({ expiresAt }: { expiresAt: number }) {
+function RoleChip({ expiresAt, unlimited }: { expiresAt: number; unlimited?: boolean }) {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
+    if (unlimited) return // no countdown to keep — nothing to tick
     const id = setInterval(() => setNow(Date.now()), 30_000)
     return () => clearInterval(id)
-  }, [])
+  }, [unlimited])
 
   const remaining = expiresAt - now
-  if (remaining <= 0) return null
+  if (!unlimited && remaining <= 0) return null
   return (
     <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-3 py-1 text-xs">
       <ShieldCheck className="size-3.5 text-[var(--highlight)]" />
       <span className="font-medium text-foreground">Acting Official</span>
       <span className="text-muted-foreground/60">· Delta State ·</span>
-      <span className="text-muted-foreground/80">{formatRemaining(remaining)} left</span>
+      <span className="text-muted-foreground/80">
+        {unlimited ? 'Full clearance' : `${formatRemaining(remaining)} left`}
+      </span>
     </span>
   )
 }
@@ -443,7 +465,7 @@ function GateCard({
 }: {
   mode: 'locked' | 'expired'
   requestMode: RequestMode
-  onUnlock: (expiry: number) => void
+  onUnlock: (expiry: number, tier?: string) => void
 }) {
   const [code, setCode] = useState('')
   const [error, setError] = useState<'' | ValidateReason>('')
@@ -470,7 +492,7 @@ function GateCard({
     let cancelled = false
     const check = async () => {
       const s = await fetchSession()
-      if (!cancelled && s.ok && s.expiresAt) onUnlock(s.expiresAt)
+      if (!cancelled && s.ok && s.expiresAt) onUnlock(s.expiresAt, s.tier)
     }
     const interval = setInterval(check, 60_000)
     const onVisible = () => {
@@ -507,7 +529,7 @@ function GateCard({
     setError('')
     const result = await submitCode(code)
     if (result.ok) {
-      onUnlock(result.expiresAt) // unmounts this card
+      onUnlock(result.expiresAt, result.tier) // unmounts this card
       return
     }
     setError(result.reason)

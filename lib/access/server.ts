@@ -16,7 +16,7 @@ import {
   EXTENDED_VALIDITY_HOURS,
 } from './access-hashes'
 
-export type Tier = 'standard' | 'extended'
+export type Tier = 'standard' | 'extended' | 'unlimited'
 
 export const ACCESS_COOKIE = 'tarie_access'
 export const ADMIN_COOKIE = 'tarie_admin'
@@ -30,8 +30,24 @@ export const ADMIN_COOKIE = 'tarie_admin'
  */
 export const ADMIN_ACCESS_HASH = 'admin'
 
+/**
+ * Sentinel "hash" for the single owner-set UNLIMITED access code (the
+ * UNLIMITED_ACCESS_CODE env var). Like ADMIN_ACCESS_HASH it's not a 64-char code
+ * hash, so the store treats it as unknown (never revoked) and the session falls
+ * back to the window baked into the cookie — an effectively-permanent grant.
+ * Change or remove the env var to retire the code.
+ */
+export const UNLIMITED_ACCESS_HASH = 'unlimited'
+
 /** How long the access cookie persists (the *window* is governed by the store). */
 export const ACCESS_COOKIE_TTL_MS = 14 * 24 * 60 * 60 * 1000 // 14 days
+
+/**
+ * Effectively-permanent window for the unlimited code (~100 years). The cookie
+ * itself still lapses after ACCESS_COOKIE_TTL_MS, at which point the holder simply
+ * re-enters the code — that 14-day boundary is also how an env-var change retires it.
+ */
+export const UNLIMITED_WINDOW_MS = 100 * 365 * 24 * 60 * 60 * 1000
 /** How long an admin stays signed in. */
 export const ADMIN_TTL_MS = 8 * 60 * 60 * 1000 // 8 hours
 
@@ -62,12 +78,14 @@ export function saltStatus(): SaltStatus {
 /* ── Tiers ─────────────────────────────────────────────────────────────── */
 
 export function tierForHash(hash: string): Tier | null {
+  if (hash === UNLIMITED_ACCESS_HASH) return 'unlimited'
   if (STANDARD.has(hash)) return 'standard'
   if (EXTENDED.has(hash)) return 'extended'
   return null
 }
 
 export function validityHoursFor(tier: Tier): number {
+  if (tier === 'unlimited') return UNLIMITED_WINDOW_MS / HOUR_MS
   return tier === 'extended' ? EXTENDED_VALIDITY_HOURS : STANDARD_VALIDITY_HOURS
 }
 
@@ -75,7 +93,15 @@ export function validityMsFor(tier: Tier): number {
   return validityHoursFor(tier) * HOUR_MS
 }
 
-export const ALL_HASHES: readonly string[] = [...STANDARD_HASHES, ...EXTENDED_HASHES]
+// The unlimited sentinel is a first-class, trackable/revocable entry in the admin
+// dashboard — but only when an unlimited code is actually configured. Unlike the
+// admin-password sentinel ('admin'), it IS in this list, so /admin/codes lists it
+// and can Revoke/Restore it. (unlimitedCodeConfigured is a hoisted declaration.)
+export const ALL_HASHES: readonly string[] = [
+  ...STANDARD_HASHES,
+  ...EXTENDED_HASHES,
+  ...(unlimitedCodeConfigured() ? [UNLIMITED_ACCESS_HASH] : []),
+]
 
 /** Hash a code the user submitted. Returns null if the salt isn't usable. */
 export async function hashSubmittedCode(raw: string): Promise<string | null> {
@@ -166,6 +192,29 @@ export function checkAdminPassword(input: unknown): boolean {
 export function verifyAdmin(token: string | undefined | null): boolean {
   const payload = verifyToken<AdminPayload>(token)
   return payload?.r === 'admin'
+}
+
+/* ── Unlimited code (single owner-set skeleton key) ──────────────────────────
+ * One permanent code, set in the UNLIMITED_ACCESS_CODE env var (like ADMIN_PASSWORD).
+ * It lives only in the environment — never in the committed hash batch — so it
+ * survives `gen:codes` rotations and isn't tied to ACCESS_CODE_SALT. */
+
+export function unlimitedCodeConfigured(): boolean {
+  const code = process.env.UNLIMITED_ACCESS_CODE
+  return !!code && canonicalizeCode(code).length > 0
+}
+
+/** Constant-time check of an unlimited-code attempt. Canonicalized like real codes,
+ *  so dashes / case / spacing don't matter ("r6yk av73 8yqb" === "R6YK-AV73-8YQB"). */
+export function checkUnlimitedCode(input: unknown): boolean {
+  const expected = process.env.UNLIMITED_ACCESS_CODE
+  if (!expected) return false
+  const expectedCanon = canonicalizeCode(expected)
+  if (!expectedCanon) return false
+  // Hash both sides to equal-length buffers before comparing (no length leak).
+  const a = createHash('sha256').update(canonicalizeCode(String(input))).digest()
+  const b = createHash('sha256').update(expectedCanon).digest()
+  return timingSafeEqual(a, b)
 }
 
 /** Cookie options shared by both cookies. */

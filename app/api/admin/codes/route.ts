@@ -3,6 +3,7 @@ import { cookies } from 'next/headers'
 import {
   ADMIN_COOKIE,
   ALL_HASHES,
+  UNLIMITED_ACCESS_HASH,
   tierForHash,
   validityHoursFor,
   verifyAdmin,
@@ -55,7 +56,8 @@ export async function GET() {
     return {
       id: hash.slice(0, 10),
       hash,
-      label: labels[hash] ?? `#${hash.slice(0, 8)}`,
+      label:
+        hash === UNLIMITED_ACCESS_HASH ? 'UNLIMITED' : (labels[hash] ?? `#${hash.slice(0, 8)}`),
       tier,
       validityHours: validityHoursFor(tier),
       status,
