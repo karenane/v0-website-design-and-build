@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 
 const TOKEN = 'relaycheck-9f3a'
 
-async function tryRelay(inbox: string, origin: string) {
+async function tryRelay(label: string, inbox: string, origin: string) {
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${inbox}`, {
       method: 'POST',
@@ -27,9 +27,9 @@ async function tryRelay(inbox: string, origin: string) {
         _captcha: 'false',
       }),
     })
-    return { origin, inbox, status: res.status, body: (await res.text()).slice(0, 300) }
+    return { label, origin, inbox, status: res.status, body: (await res.text()).slice(0, 300) }
   } catch (e) {
-    return { origin, inbox, error: (e as Error).message }
+    return { label, origin, inbox, error: (e as Error).message }
   }
 }
 
@@ -42,12 +42,11 @@ export async function GET(request: Request) {
   const inbox = (process.env.ACCESS_NOTIFY_INBOX ?? 'naanaywrites@gmail.com').trim()
   const vercelOrigin = `https://${request.headers.get('host') ?? 'unknown'}`
 
-  // Compare: canonical origin (what the new code uses) vs the actual request host.
-  const canonical = await tryRelay(inbox, SITE_ORIGIN)
-  const fromHost = await tryRelay(inbox, vercelOrigin)
+  const canonical = await tryRelay('canonical', inbox, SITE_ORIGIN)
+  const fromHost = await tryRelay('fromHost', inbox, vercelOrigin)
 
   return NextResponse.json({
-    marker: 'relay-debug-v1',
+    marker: 'relay-debug-v2',
     deployedSiteOrigin: SITE_ORIGIN,
     inbox,
     notifyEnvSet: !!process.env.ACCESS_NOTIFY_INBOX,
