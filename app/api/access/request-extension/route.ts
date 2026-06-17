@@ -8,7 +8,7 @@ import {
   type AccessPayload,
 } from '@/lib/access/server'
 import { getMeta, requestExtension } from '@/lib/access/store'
-import { originFrom, sendAccessNotification } from '@/lib/access/notify'
+import { SITE_ORIGIN, sendAccessNotification } from '@/lib/access/notify'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -69,13 +69,13 @@ export async function POST(request: Request) {
   // Email the owner so they can extend without watching the dashboard. The
   // request is already recorded above, so this is a best-effort side-channel —
   // a relay failure must not fail the request.
-  await sendAccessNotification(request, {
+  await sendAccessNotification({
     subject: 'Tarié access — more time requested',
     fields: {
       Code: `${payload.h.slice(0, 12)}… (${payload.t})`,
       Note: note || '(none)',
       Requested: new Date(requestedAt).toISOString(),
-      Manage: `${originFrom(request)}/admin/codes`,
+      Manage: `${SITE_ORIGIN}/admin/codes`,
     },
   })
 

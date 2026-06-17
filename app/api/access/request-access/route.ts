@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { originFrom, sendAccessNotification } from '@/lib/access/notify'
+import { SITE_ORIGIN, sendAccessNotification } from '@/lib/access/notify'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -33,7 +33,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, reason: 'invalid' }, { status: 400 })
   }
 
-  const sent = await sendAccessNotification(request, {
+  const sent = await sendAccessNotification({
     subject: `Tarié access request from ${name}`,
     replyTo: email,
     fields: {
@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       Email: email,
       Message: note || '(none)',
       Requested: new Date().toISOString(),
-      Page: `${originFrom(request)}/work/tarie`,
+      Page: `${SITE_ORIGIN}/work/tarie`,
     },
   })
 
