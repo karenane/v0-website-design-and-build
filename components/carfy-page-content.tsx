@@ -3,15 +3,9 @@
 import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { useTheme } from 'next-themes'
 import { Highlight } from '@/components/highlight'
-import {
-  CarfySparkle,
-  CarfyStrategyDiagram,
-  CarfyErrorContext,
-  CarfyErrorScope,
-  CarfyOutputPhone,
-  CarfyControlLegend,
-} from '@/components/carfy-mocks'
+import { CarfySparkle, CarfyStrategyDiagram, CarfyControlLegend } from '@/components/carfy-mocks'
 
 /* ─── Section list — must mirror the <section id>s rendered below ─────────────
    Exported so the page can hand it to the shared CaseStudyBody shell.        */
@@ -146,7 +140,7 @@ export function CarfyPageContent() {
         <Container className="my-10 md:my-14">
           <Fade>
             <figure>
-              <div className="overflow-hidden rounded-2xl border border-[#E5E5E0] bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900">
+              <div className="overflow-hidden rounded-2xl border border-[#E5E5E0] bg-white dark:border-zinc-800 dark:bg-zinc-900">
                 <Image
                   src="/images/carfy-hero.jpg"
                   alt="CarFY AI — find a car that meets your needs and budget"
@@ -404,6 +398,7 @@ export function CarfyPageContent() {
           <ImageFigure
             className="mt-10"
             src="/images/carfy-flow.png"
+            dark={{ src: '/images/carfy-flow-dark.png', width: 4434, height: 2762 }}
             alt="How CarFY AI works — ask CarFY AI, enter a prompt, then the AI recommends a matching car"
             width={2400}
             height={1495}
@@ -515,51 +510,36 @@ export function CarfyPageContent() {
             </p>
           </Fade>
 
-          {/* Trust overview — full-width graphic; theme-matched light / dark variants */}
-          <Fade className="mt-10">
-            <figure>
-              <div className="overflow-hidden rounded-2xl border border-[#E5E5E0] shadow-xl dark:border-zinc-800">
-                <Image
-                  src="/images/carfy-trust-overview-light.png"
-                  alt="Building trust in CarFY AI — understanding the system and staying in control of its output"
-                  width={3902}
-                  height={4562}
-                  sizes="(max-width: 1152px) 100vw, 1152px"
-                  className="h-auto w-full dark:hidden"
-                />
-                <Image
-                  src="/images/carfy-trust-overview-dark.png"
-                  alt="Building trust in CarFY AI — understanding the system and staying in control of its output"
-                  width={4032}
-                  height={4562}
-                  sizes="(max-width: 1152px) 100vw, 1152px"
-                  className="hidden h-auto w-full dark:block"
-                />
-              </div>
-            </figure>
-          </Fade>
+          {/* Trust overview — full-width graphic; light / dark variants */}
+          <ImageFigure
+            className="mt-10"
+            src="/images/carfy-trust-overview-light.png"
+            dark={{ src: '/images/carfy-trust-overview-dark.png', width: 4032, height: 4562 }}
+            alt="Building trust in CarFY AI — understanding the system and staying in control of its output"
+            width={3902}
+            height={4562}
+          />
 
-          {/* Mental Models — real prompt UI */}
-          <div className="mt-16 grid items-center gap-10 lg:grid-cols-2">
-            <Fade>
-              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
-                Mental Models
-              </p>
-              <p className="mt-5 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-                I&rsquo;m leaning on the generative-AI interfaces customers already know, the
-                chatbot pattern from tools like Claude and ChatGPT, to enhance the car-discovery
-                flow. The interface is simple and direct, so I can explain what the AI will do
-                and set the right expectations as users move through it.
-              </p>
-            </Fade>
-            <ImageFigure
-              src="/images/carfy-prompts.jpg"
-              alt="CarFY AI prompt interface — a familiar chatbot pattern with sample prompts"
-              width={2400}
-              height={984}
-              caption="A familiar chatbot pattern, with sample prompts to lower the barrier"
-            />
-          </div>
+          {/* Mental Models — full-width prompt UI under the text */}
+          <Fade className="mt-16">
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
+              Mental Models
+            </p>
+            <p className="mt-5 max-w-3xl text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
+              I&rsquo;m leaning on the generative-AI interfaces customers already know, the
+              chatbot pattern from tools like Claude and ChatGPT, to enhance the car-discovery
+              flow. The interface is simple and direct, so I can explain what the AI will do
+              and set the right expectations as users move through it.
+            </p>
+          </Fade>
+          <ImageFigure
+            className="mt-10"
+            src="/images/carfy-prompts.jpg"
+            alt="CarFY AI prompt interface — a familiar chatbot pattern with sample prompts"
+            width={2400}
+            height={984}
+            caption="A familiar chatbot pattern, with sample prompts to lower the barrier"
+          />
 
           {/* Handling Errors — two real error states */}
           <Fade className="mt-20">
@@ -576,46 +556,22 @@ export function CarfyPageContent() {
             </p>
           </Fade>
 
-          <div className="mt-12 grid gap-12 md:grid-cols-2">
-            {/* Under-specified prompt */}
-            <div className="flex flex-col gap-7">
-              <Fade>
-                <CarfyErrorContext />
-              </Fade>
-              <Fade>
-                <p className="text-base font-bold text-[#1A1A1A] dark:text-white">
-                  Not enough context
-                </p>
-                <p className="mt-2 text-base leading-[1.7] text-[#555] dark:text-zinc-400">
-                  The prompt is on-topic but too thin to answer. Rather than failing, the AI names
-                  exactly what it needs, car type, budget, and reason, so the user recovers in a
-                  single message and learns what a strong prompt looks like.
-                </p>
-              </Fade>
-            </div>
-            {/* Off-topic prompt */}
-            <div className="flex flex-col gap-7">
-              <Fade>
-                <CarfyErrorScope />
-              </Fade>
-              <Fade>
-                <p className="text-base font-bold text-[#1A1A1A] dark:text-white">Out of scope</p>
-                <p className="mt-2 text-base leading-[1.7] text-[#555] dark:text-zinc-400">
-                  The prompt is off-topic. The AI declines gracefully and restates what it is
-                  trained to do, resetting expectations about its capabilities without making the
-                  user feel shut down.
-                </p>
-              </Fade>
-            </div>
-          </div>
+          <ImageFigure
+            className="mt-12"
+            src="/images/carfy-handling-errors-light.png"
+            dark={{ src: '/images/carfy-handling-errors-dark.png', width: 3860, height: 3566 }}
+            alt="Two CarFY AI error states — not enough context, and incorrect input — each explaining what happened and how the response teaches the user a stronger prompt"
+            width={3860}
+            height={3566}
+          />
 
-          {/* The output, and user control over it */}
-          <div className="mt-24 grid items-center gap-12 lg:grid-cols-2">
+          {/* The output, and user control over it — full-width annotated screen, with the kept legend */}
+          <div className="mt-24">
             <Fade>
               <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
                 The output, and staying in control
               </p>
-              <p className="mt-5 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
+              <p className="mt-5 max-w-3xl text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
                 The recommendation reads like a reply, not a search result. It explains why this car
                 fits the prompt, tags it for quick scanning, and always leaves a door open. Control
                 is what turns a recommendation into a conversation, so every suggestion gives the
@@ -625,9 +581,14 @@ export function CarfyPageContent() {
                 <CarfyControlLegend />
               </div>
             </Fade>
-            <Fade>
-              <CarfyOutputPhone />
-            </Fade>
+            <ImageFigure
+              className="mt-12"
+              src="/images/carfy-output-control-light.png"
+              dark={{ src: '/images/carfy-output-control-dark.png', width: 2948, height: 2340 }}
+              alt="The CarFY AI recommendation screen, annotated — accept the recommendation, ignore it and ask for another, or dismiss the assistant"
+              width={2948}
+              height={2340}
+            />
           </div>
         </Container>
       </section>
@@ -661,9 +622,44 @@ function CountUp({ value }: { value: number }) {
   return <span ref={ref}>0</span>
 }
 
-/* ─── Framed image + caption ─────────────────────────────────────────────── */
+/* ─── Theme-aware <Image> — swaps the source on the resolved color scheme ───
+   Conditional render via next-themes, so each theme fetches only its own file.
+   Falls back to the light source until mounted, matching the server output to
+   avoid a hydration mismatch; these images sit below the fold, so they mount
+   well before they scroll into view and never flash the wrong variant. */
+function ThemeImage({
+  light,
+  dark,
+  alt,
+  className = '',
+}: {
+  light: { src: string; width: number; height: number }
+  dark: { src: string; width: number; height: number }
+  alt: string
+  className?: string
+}) {
+  const { resolvedTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const variant = mounted && resolvedTheme === 'dark' ? dark : light
+  return (
+    <Image
+      src={variant.src}
+      alt={alt}
+      width={variant.width}
+      height={variant.height}
+      sizes="(max-width: 1152px) 100vw, 1152px"
+      className={className}
+    />
+  )
+}
+
+/* ─── Framed image + caption ───────────────────────────────────────────────
+   Pass `dark` for a theme-matched variant; omit it for a single source.
+   The frame is flat (no drop shadow) so the artwork blends into the page. */
 function ImageFigure({
   src,
+  dark,
   alt,
   caption,
   width,
@@ -671,6 +667,7 @@ function ImageFigure({
   className = '',
 }: {
   src: string
+  dark?: { src: string; width: number; height: number }
   alt: string
   caption?: string
   width: number
@@ -680,15 +677,24 @@ function ImageFigure({
   return (
     <Fade className={className}>
       <figure>
-        <div className="overflow-hidden rounded-2xl border border-[#E5E5E0] shadow-xl dark:border-zinc-800">
-          <Image
-            src={src}
-            alt={alt}
-            width={width}
-            height={height}
-            sizes="(max-width: 1152px) 100vw, 1152px"
-            className="h-auto w-full"
-          />
+        <div className="overflow-hidden rounded-2xl border border-[#E5E5E0] dark:border-zinc-800">
+          {dark ? (
+            <ThemeImage
+              light={{ src, width, height }}
+              dark={dark}
+              alt={alt}
+              className="h-auto w-full"
+            />
+          ) : (
+            <Image
+              src={src}
+              alt={alt}
+              width={width}
+              height={height}
+              sizes="(max-width: 1152px) 100vw, 1152px"
+              className="h-auto w-full"
+            />
+          )}
         </div>
         {caption && (
           <figcaption className="mt-3 text-center text-sm text-neutral-500 dark:text-zinc-400">
