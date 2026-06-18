@@ -515,6 +515,30 @@ export function CarfyPageContent() {
             </p>
           </Fade>
 
+          {/* Trust overview — full-width graphic; theme-matched light / dark variants */}
+          <Fade className="mt-10">
+            <figure>
+              <div className="overflow-hidden rounded-2xl border border-[#E5E5E0] shadow-xl dark:border-zinc-800">
+                <Image
+                  src="/images/carfy-trust-overview-light.png"
+                  alt="Building trust in CarFY AI — understanding the system and staying in control of its output"
+                  width={3902}
+                  height={4562}
+                  sizes="(max-width: 1152px) 100vw, 1152px"
+                  className="h-auto w-full dark:hidden"
+                />
+                <Image
+                  src="/images/carfy-trust-overview-dark.png"
+                  alt="Building trust in CarFY AI — understanding the system and staying in control of its output"
+                  width={4032}
+                  height={4562}
+                  sizes="(max-width: 1152px) 100vw, 1152px"
+                  className="hidden h-auto w-full dark:block"
+                />
+              </div>
+            </figure>
+          </Fade>
+
           {/* Mental Models — real prompt UI */}
           <div className="mt-16 grid items-center gap-10 lg:grid-cols-2">
             <Fade>
