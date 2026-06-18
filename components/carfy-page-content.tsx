@@ -3,8 +3,15 @@
 import React, { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
-import { RefreshCw, ArrowRight, ThumbsUp, ThumbsDown, EyeOff } from 'lucide-react'
 import { Highlight } from '@/components/highlight'
+import {
+  CarfySparkle,
+  CarfyStrategyDiagram,
+  CarfyErrorContext,
+  CarfyErrorScope,
+  CarfyOutputPhone,
+  CarfyControlLegend,
+} from '@/components/carfy-mocks'
 
 /* ─── Section list — must mirror the <section id>s rendered below ─────────────
    Exported so the page can hand it to the shared CaseStudyBody shell.        */
@@ -128,21 +135,6 @@ function SectionLabel({
   )
 }
 
-/* ─── CarFY sparkle — the magenta four-point brand mark, used as an accent ── */
-function CarfySparkle({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <path
-        d="M12 1.5c.6 5.4 3.6 8.4 9 9-5.4.6-8.4 3.6-9 9-.6-5.4-3.6-8.4-9-9 5.4-.6 8.4-3.6 9-9z"
-        fill="currentColor"
-      />
-    </svg>
-  )
-}
-
-/* CarFY product blue — only ever used inside product mockups, never page chrome */
-const CARFY_BLUE = '#0A66FF'
-
 /* ─── Main export ────────────────────────────────────────────────────────── */
 export function CarfyPageContent() {
   return (
@@ -166,7 +158,7 @@ export function CarfyPageContent() {
                 />
               </div>
               <figcaption className="mt-3 flex items-center justify-center gap-2 text-sm text-neutral-500 dark:text-zinc-400">
-                <CarfySparkle className="size-3.5 text-[#E83FD6]" />
+                <CarfySparkle className="size-3.5 text-[#EE60F1]" />
                 Enter CarFY AI — the product concept preview
               </figcaption>
             </figure>
@@ -439,6 +431,22 @@ export function CarfyPageContent() {
             </p>
           </Fade>
 
+          {/* How the strategy works — the recommendation pipeline */}
+          <Fade className="mt-14">
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
+              How the strategy works
+            </p>
+            <p className="mt-4 max-w-2xl text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
+              A prompt never hits the catalog directly. It is interpreted into tags, weighed
+              against the user&rsquo;s context, then resolved by a recommendation system that can
+              search, filter, and combine methods before a single car comes back.
+            </p>
+          </Fade>
+
+          <Fade className="mt-10">
+            <CarfyStrategyDiagram />
+          </Fade>
+
           {/* Role of AI + Machine Learning — two columns */}
           <div className="mt-16 grid gap-12 md:grid-cols-2">
             <Fade>
@@ -529,42 +537,72 @@ export function CarfyPageContent() {
             />
           </div>
 
-          {/* Handling Errors — concept mock */}
-          <div className="mt-20 grid items-center gap-10 lg:grid-cols-2">
-            <Fade className="lg:order-2">
-              <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
-                Handling Errors
-              </p>
-              <p className="mt-5 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-                AI systems are probabilistic and never 100% correct. When something goes wrong,
-                the feedback has to be clear and explanatory so users can recalibrate their
-                expectations, steer the output, or ignore it.{' '}
-                <Highlight>Errors can be opportunities to build trust</Highlight>. Because the
-                stakes here are low, I focus on user errors and user-perceived errors, in service
-                of optimising the customer experience.
-              </p>
-            </Fade>
-            <Fade className="lg:order-1">
-              {/* Concept illustration — swap for the real error-state screen when ready */}
-              <ErrorMock />
-            </Fade>
+          {/* Handling Errors — two real error states */}
+          <Fade className="mt-20">
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
+              Handling Errors
+            </p>
+            <p className="mt-5 max-w-3xl text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
+              AI systems are probabilistic and never 100% correct. When something goes wrong, the
+              feedback has to be clear and explanatory so users can recalibrate their expectations,
+              steer the output, or ignore it.{' '}
+              <Highlight>Errors can be opportunities to build trust</Highlight>. Because the stakes
+              here are low, I focus on user errors and user-perceived errors. Two cases cover most
+              of them, and each response is written to teach.
+            </p>
+          </Fade>
+
+          <div className="mt-12 grid gap-12 md:grid-cols-2">
+            {/* Under-specified prompt */}
+            <div className="flex flex-col gap-7">
+              <Fade>
+                <CarfyErrorContext />
+              </Fade>
+              <Fade>
+                <p className="text-base font-bold text-[#1A1A1A] dark:text-white">
+                  Not enough context
+                </p>
+                <p className="mt-2 text-base leading-[1.7] text-[#555] dark:text-zinc-400">
+                  The prompt is on-topic but too thin to answer. Rather than failing, the AI names
+                  exactly what it needs, car type, budget, and reason, so the user recovers in a
+                  single message and learns what a strong prompt looks like.
+                </p>
+              </Fade>
+            </div>
+            {/* Off-topic prompt */}
+            <div className="flex flex-col gap-7">
+              <Fade>
+                <CarfyErrorScope />
+              </Fade>
+              <Fade>
+                <p className="text-base font-bold text-[#1A1A1A] dark:text-white">Out of scope</p>
+                <p className="mt-2 text-base leading-[1.7] text-[#555] dark:text-zinc-400">
+                  The prompt is off-topic. The AI declines gracefully and restates what it is
+                  trained to do, resetting expectations about its capabilities without making the
+                  user feel shut down.
+                </p>
+              </Fade>
+            </div>
           </div>
 
-          {/* User Control Design — concept mock */}
-          <div className="mt-20 grid items-center gap-10 lg:grid-cols-2">
+          {/* The output, and user control over it */}
+          <div className="mt-24 grid items-center gap-12 lg:grid-cols-2">
             <Fade>
               <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
-                User Control Design
+                The output, and staying in control
               </p>
               <p className="mt-5 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-                Control is what turns a recommendation into a conversation. Every AI suggestion
-                gives the user a clear way to accept it, decline it, or ignore it and ask for
-                something else, so they always stay in the driver&rsquo;s seat.
+                The recommendation reads like a reply, not a search result. It explains why this car
+                fits the prompt, tags it for quick scanning, and always leaves a door open. Control
+                is what turns a recommendation into a conversation, so every suggestion gives the
+                user a clear way to act on it.
               </p>
+              <div className="mt-8">
+                <CarfyControlLegend />
+              </div>
             </Fade>
             <Fade>
-              {/* Concept illustration — swap for the real control UI when ready */}
-              <ControlMock />
+              <CarfyOutputPhone />
             </Fade>
           </div>
         </Container>
@@ -635,108 +673,6 @@ function ImageFigure({
         )}
       </figure>
     </Fade>
-  )
-}
-
-/* ─── Handling Errors — concept mock of a clear, recoverable error state ──── */
-function ErrorMock() {
-  return (
-    <div
-      className="rounded-2xl border border-[#E5E5E0] bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/50"
-      role="img"
-      aria-label="Concept: CarFY AI explains it could not find an exact match and offers ways to recover"
-    >
-      <div className="mb-4 flex items-center gap-2">
-        <span
-          className="flex size-7 items-center justify-center rounded-lg"
-          style={{ backgroundColor: `${CARFY_BLUE}1A` }}
-        >
-          <CarfySparkle className="size-4 text-[#E83FD6]" />
-        </span>
-        <span className="text-xs font-semibold text-neutral-500 dark:text-zinc-400">CarFY AI</span>
-      </div>
-      <div className="rounded-2xl rounded-tl-sm bg-neutral-100 p-4 text-sm leading-relaxed text-[#1A1A1A] dark:bg-zinc-800 dark:text-gray-100">
-        I couldn&rsquo;t find an exact match for an SUV under{' '}
-        <span className="font-semibold">$200/month</span>{' '}
-        in your area. Here are the three closest options, or raise your budget a little and
-        I&rsquo;ll try again.
-      </div>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <span
-          className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold text-white"
-          style={{ backgroundColor: CARFY_BLUE }}
-        >
-          <RefreshCw className="size-3.5" /> Adjust budget
-        </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5E0] px-4 py-2 text-xs font-semibold text-[#1A1A1A] dark:border-zinc-700 dark:text-gray-100">
-          See closest matches
-        </span>
-      </div>
-      <p className="mt-3 text-[11px] text-neutral-400 dark:text-zinc-500">
-        Clear, explanatory feedback turns an error into a chance to recalibrate.
-      </p>
-    </div>
-  )
-}
-
-/* ─── User Control Design — concept mock of accept / decline / ignore ─────── */
-function ControlMock() {
-  const controls = [
-    { icon: <ThumbsUp className="size-3.5" />, label: 'Accept', primary: true },
-    { icon: <ThumbsDown className="size-3.5" />, label: 'Not for me', primary: false },
-    { icon: <EyeOff className="size-3.5" />, label: 'Ignore', primary: false },
-  ]
-  return (
-    <div
-      className="rounded-2xl border border-[#E5E5E0] bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/50"
-      role="img"
-      aria-label="Concept: a CarFY AI recommendation card with accept, decline, and ignore controls"
-    >
-      {/* Recommendation card */}
-      <div className="rounded-xl border border-[#E5E5E0] p-4 dark:border-zinc-800">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-sm font-bold text-[#1A1A1A] dark:text-white">Toyota MG SUV</p>
-            <p className="text-xs text-neutral-500 dark:text-zinc-400">2019 Model · AED 2,000</p>
-          </div>
-          <div className="flex gap-1.5">
-            <span
-              className="rounded-md px-2 py-0.5 text-[10px] font-semibold"
-              style={{ backgroundColor: `${CARFY_BLUE}1A`, color: CARFY_BLUE }}
-            >
-              Cheapest
-            </span>
-            <span className="rounded-md bg-[#E83FD6]/10 px-2 py-0.5 text-[10px] font-semibold text-[#E83FD6]">
-              New in
-            </span>
-          </div>
-        </div>
-        <p className="mt-3 text-xs leading-relaxed text-[#555] dark:text-zinc-400">
-          The most affordable SUV that matches your prompt. Want to keep it, or see something
-          different?
-        </p>
-      </div>
-
-      {/* Controls */}
-      <div className="mt-4 flex flex-wrap gap-2">
-        {controls.map((control) => (
-          <span
-            key={control.label}
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold ${
-              control.primary
-                ? 'text-white'
-                : 'border border-[#E5E5E0] text-[#1A1A1A] dark:border-zinc-700 dark:text-gray-100'
-            }`}
-            style={control.primary ? { backgroundColor: CARFY_BLUE } : undefined}
-          >
-            {control.icon} {control.label}
-          </span>
-        ))}
-      </div>
-      <p className="mt-4 inline-flex items-center gap-1 text-xs font-semibold" style={{ color: CARFY_BLUE }}>
-        See another option <ArrowRight className="size-3.5" />
-      </p>
-    </div>
   )
 }
 
