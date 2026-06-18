@@ -22,18 +22,10 @@ export function CarfyHero() {
           <ThemeToggle />
         </div>
 
-        {/* Eyebrow + project status share one line */}
-        <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-3">
-          <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
-            CarFY AI · October – November 2024
-          </p>
-          <span className="inline-flex items-center gap-2 rounded-full border border-[var(--highlight)]/30 bg-[var(--highlight)]/10 px-3 py-1">
-            <span className="size-1.5 rounded-full bg-[var(--highlight)]" />
-            <span className="text-xs font-medium text-[var(--highlight)]">
-              Self-initiated AI experiment
-            </span>
-          </span>
-        </div>
+        {/* Eyebrow */}
+        <p className="mt-10 font-mono text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground">
+          CarFY AI · October – November 2024
+        </p>
 
         <h1 className="mt-6 max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
           Finding your ideal car in a <Squiggle>single prompt</Squiggle>
