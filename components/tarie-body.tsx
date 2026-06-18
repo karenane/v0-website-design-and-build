@@ -4,8 +4,11 @@ import React, { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
 import { Moon, Sun } from 'lucide-react'
 
-// Must mirror the <section id>s rendered by TariePageContent
-const sections = [
+type Section = { id: string; label: string }
+
+// Default mirrors the <section id>s rendered by TariePageContent. Other case
+// studies (e.g. CarFY) pass their own `sections` so they can reuse this shell.
+const tarieSections: Section[] = [
   { id: 'overview', label: 'Overview' },
   { id: 'problem', label: 'The Gap' },
   { id: 'systems-problem', label: 'The Systems Problem' },
@@ -17,8 +20,14 @@ const sections = [
   { id: 'ongoing-learning', label: 'Ongoing Learning' },
 ]
 
-export function CaseStudyBody({ children }: { children: React.ReactNode }) {
-  const [activeSection, setActiveSection] = useState('overview')
+export function CaseStudyBody({
+  children,
+  sections = tarieSections,
+}: {
+  children: React.ReactNode
+  sections?: Section[]
+}) {
+  const [activeSection, setActiveSection] = useState(sections[0]?.id ?? '')
 
   // The site header (with its theme toggle) is hidden on case-study pages, so
   // the toggle lives here in the floating nav instead.
@@ -32,7 +41,7 @@ export function CaseStudyBody({ children }: { children: React.ReactNode }) {
       // Probe point a third of the way down the viewport; the last section
       // whose top has crossed it is the active one.
       const probe = window.scrollY + window.innerHeight * 0.35
-      let current = sections[0].id
+      let current = sections[0]?.id ?? ''
       for (const section of sections) {
         const el = document.getElementById(section.id)
         if (!el) continue
@@ -44,7 +53,7 @@ export function CaseStudyBody({ children }: { children: React.ReactNode }) {
     handleScroll()
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [sections])
 
   const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
     e.preventDefault()

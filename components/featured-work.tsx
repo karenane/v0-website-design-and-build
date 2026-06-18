@@ -28,6 +28,15 @@ const comms: FeaturedProject = {
   href: '/work/comms',
 }
 
+const carfy: FeaturedProject = {
+  company: 'CarFY AI',
+  title: 'Finding your ideal car in a single prompt',
+  description:
+    'A self-initiated AI experiment: an agent that turns car discovery on Car-as-a-Service platforms into a single prompt, designed end-to-end from product strategy to UX research.',
+  tags: ['AI Experiment', 'Product Strategy', 'UX Research', 'AI Strategy'],
+  href: '/work/carfyAI',
+}
+
 function ReadMore() {
   return (
     <span className="mt-auto inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors group-hover:border-foreground/40">
@@ -130,6 +139,40 @@ export function FeaturedWork() {
               </p>
               <div className="mt-5">
                 <Tags tags={comms.tags} />
+              </div>
+              <div className="pt-6">
+                <ReadMore />
+              </div>
+            </div>
+          </Link>
+
+          {/* CarFY AI */}
+          <Link
+            href={carfy.href}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+          >
+            {/* CarFY brand keyframe — app concept on the CarFY-blue field (reads in both themes) */}
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <Image
+                src="/images/carfy-hero.jpg"
+                alt="CarFY AI — app concept preview with the brand sparkle logo"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="object-cover object-left transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div className="flex flex-1 flex-col p-5 lg:p-6">
+              <span className="text-sm font-semibold text-foreground">
+                {carfy.company}
+              </span>
+              <h3 className="mt-3 text-balance font-heading text-xl font-semibold leading-snug text-foreground">
+                {carfy.title}
+              </h3>
+              <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
+                {carfy.description}
+              </p>
+              <div className="mt-5">
+                <Tags tags={carfy.tags} />
               </div>
               <div className="pt-6">
                 <ReadMore />
