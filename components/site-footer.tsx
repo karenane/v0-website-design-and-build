@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { FooterScene } from '@/components/footer-scene'
 import { SocialIcon } from '@/components/social-icon'
 import { socialLinks } from '@/lib/site-data'
 
@@ -45,6 +46,9 @@ export function SiteFooter() {
           <p className="text-xs text-muted-foreground">Made with love · 2026</p>
         </div>
       </div>
+
+      {/* Animated closing vista with the giant wordmark */}
+      <FooterScene />
     </footer>
   )
 }

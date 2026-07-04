@@ -86,6 +86,34 @@
   --sidebar-accent-foreground: oklch(0.255 0.022 50);
   --sidebar-border: oklch(0.88 0.016 75);
   --sidebar-ring: oklch(0.6 0.04 65);
+
+  /* Footer scene — sunrise palette. The closing vista (components/footer-scene.tsx)
+     is drawn entirely from these, so dark mode re-lights the whole scene to dusk
+     by swapping the variables below. */
+  --footer-sky-top: #dde0d8;
+  --footer-sky-mid: #ecdfcc;
+  --footer-sky-horizon: #f6dcc1;
+  --footer-sun: #ffcf9e;
+  --footer-mist: rgba(255, 250, 242, 0.55);
+  --footer-mtn-far: #b6c2b3;
+  --footer-mtn-mid: #8ba18b;
+  --footer-mtn-near: #5c7a60;
+  --footer-river: #f3e4cd;
+  --footer-grass: #74975f;
+  --footer-grass-light: #8cab72;
+  --footer-grass-blade: #55794a;
+  --footer-flower: #fdfbf4;
+  --footer-desk: #a9825d;
+  --footer-desk-edge: #8f6b4a;
+  --footer-desk-leg: #3c3733;
+  --footer-chair: #33302c;
+  --footer-chair-2: #45403a;
+  --footer-cabinet: #d6bd97;
+  --footer-cabinet-handle: #8f7a58;
+  --footer-laptop: #c9c9cc;
+  --footer-screen: #26282e;
+  --footer-bird: #4a443c;
+  --footer-wordmark: #faf6ec;
 }
 
 .dark {
@@ -122,6 +150,32 @@
   --sidebar-accent-foreground: oklch(0.945 0.012 85);
   --sidebar-border: oklch(1 0 0 / 12%);
   --sidebar-ring: oklch(0.6 0.04 65);
+
+  /* Footer scene — dusk palette (same scene, re-lit for dark mode). */
+  --footer-sky-top: #262019;
+  --footer-sky-mid: #372a1f;
+  --footer-sky-horizon: #5b412c;
+  --footer-sun: #e8a06b;
+  --footer-mist: rgba(226, 200, 170, 0.22);
+  --footer-mtn-far: #494f44;
+  --footer-mtn-mid: #3a423a;
+  --footer-mtn-near: #273129;
+  --footer-river: #6e5c49;
+  --footer-grass: #35492f;
+  --footer-grass-light: #415938;
+  --footer-grass-blade: #2b3f28;
+  --footer-flower: #d8d2c2;
+  --footer-desk: #7d6146;
+  --footer-desk-edge: #644d38;
+  --footer-desk-leg: #201e1b;
+  --footer-chair: #23211e;
+  --footer-chair-2: #383430;
+  --footer-cabinet: #9a8767;
+  --footer-cabinet-handle: #6b5c42;
+  --footer-laptop: #909196;
+  --footer-screen: #191b20;
+  --footer-bird: #d9cdba;
+  --footer-wordmark: #efe7d8;
 }
 
 @layer base {
@@ -391,3 +445,180 @@
 }
 
 /* hero entrance animation defined above */
+
+/* ── Footer scene (components/footer-scene.tsx) ───────────────────────────
+   A drawn workstation-on-a-hilltop vista that closes every page: the whole
+   scene breathes with a slow Ken Burns zoom while mist drifts and a monarch
+   butterfly + bird cross the sky. Creatures animate OUTSIDE .footer-scene so
+   their flight paths don't compound with the zoom transform. */
+@keyframes footer-kenburns {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.075);
+  }
+}
+
+.footer-scene {
+  transform-origin: 50% 100%;
+  animation: footer-kenburns 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes footer-mist-drift {
+  from {
+    transform: translateX(-4%);
+  }
+  to {
+    transform: translateX(4%);
+  }
+}
+
+.footer-mist {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--footer-mist);
+  filter: blur(28px);
+  animation: footer-mist-drift 16s ease-in-out infinite alternate;
+}
+
+/* Flight paths use vw so the traverse always spans the full footer width;
+   the resting left offsets keep both creatures offscreen between passes. */
+@keyframes footer-fly-butterfly {
+  0% {
+    transform: translate(-8vw, 0) rotate(6deg);
+  }
+  20% {
+    transform: translate(18vw, -26px) rotate(-4deg);
+  }
+  45% {
+    transform: translate(48vw, 14px) rotate(7deg);
+  }
+  70% {
+    transform: translate(76vw, -30px) rotate(-5deg);
+  }
+  100% {
+    transform: translate(108vw, -6px) rotate(4deg);
+  }
+}
+
+.footer-butterfly {
+  animation: footer-fly-butterfly 24s linear infinite;
+}
+
+@keyframes footer-bob {
+  from {
+    transform: translateY(-8px);
+  }
+  to {
+    transform: translateY(8px);
+  }
+}
+
+.footer-butterfly-bob {
+  animation: footer-bob 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes footer-fly-bird {
+  0% {
+    transform: translate(112vw, 0);
+  }
+  100% {
+    transform: translate(-14vw, -34px);
+  }
+}
+
+.footer-bird {
+  animation: footer-fly-bird 19s linear infinite;
+}
+
+/* Monarch wings fold toward the body (scaleX about the thorax edge) — a 2D
+   squash that reads as a flap and stays reliable on SVG groups cross-browser. */
+@keyframes footer-flap {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.28);
+  }
+}
+
+.footer-wing-l,
+.footer-wing-r {
+  transform-box: fill-box;
+  animation: footer-flap 0.5s ease-in-out infinite alternate;
+}
+
+.footer-wing-l {
+  transform-origin: 100% 50%;
+}
+
+.footer-wing-r {
+  transform-origin: 0% 50%;
+}
+
+@keyframes footer-bird-flap-l {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(30deg);
+  }
+}
+
+@keyframes footer-bird-flap-r {
+  from {
+    transform: rotate(24deg);
+  }
+  to {
+    transform: rotate(-30deg);
+  }
+}
+
+.footer-bird-wing-l,
+.footer-bird-wing-r {
+  transform-box: fill-box;
+}
+
+.footer-bird-wing-l {
+  transform-origin: 100% 100%;
+  animation: footer-bird-flap-l 0.62s ease-in-out infinite alternate;
+}
+
+.footer-bird-wing-r {
+  transform-origin: 0% 100%;
+  animation: footer-bird-flap-r 0.62s ease-in-out infinite alternate;
+}
+
+.footer-wordmark {
+  font-size: clamp(4rem, 17vw, 14rem);
+  line-height: 0.78;
+  letter-spacing: -0.035em;
+  color: var(--footer-wordmark);
+  transform: translateY(24%);
+  text-shadow: 0 6px 44px rgb(28 20 12 / 0.18);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-scene,
+  .footer-mist,
+  .footer-butterfly,
+  .footer-butterfly-bob,
+  .footer-bird,
+  .footer-wing-l,
+  .footer-wing-r,
+  .footer-bird-wing-l,
+  .footer-bird-wing-r {
+    animation: none;
+  }
+  /* Freeze the creatures at a visible mid-scene spot so the still scene
+     stays fully composed. */
+  .footer-butterfly {
+    transform: translate(22vw, -10px) rotate(-4deg);
+  }
+  .footer-bird {
+    transform: translate(70vw, -16px);
+  }
+}
