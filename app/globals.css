@@ -89,28 +89,12 @@
 
   /* Footer scene — golden-hour beach photo (public/footer-vista.jpg) closes
      every page (components/footer-scene.tsx). The photo itself is re-graded
-     for dark mode via --footer-photo-filter/-tint/-scrim; the drawn overlays
-     (workstation, petals, gulls, wordmark) theme through the rest. Screen
-     CONTENT colors (cat, eyes, box) are hardcoded in the component: a
-     display is emissive, so it doesn't re-light. */
+     for dark mode via --footer-photo-filter/-tint/-scrim; the overlays
+     (petals, gulls, wordmark) theme through the rest. */
   --footer-photo-filter: saturate(1.04) brightness(1.02);
   --footer-photo-tint: rgba(255, 209, 166, 0.08);
   --footer-scrim: linear-gradient(to top, rgb(38 22 34 / 0.44), transparent 62%);
   --footer-petal: #f2b3a0;
-  --footer-desk: #f6f1e8;
-  --footer-desk-edge: #d7cfc0;
-  --footer-desk-leg: #ded7ca;
-  --footer-cabinet: #f3ede3;
-  --footer-cabinet-handle: #b3aa99;
-  --footer-chair: #f4f0ea;
-  --footer-chair-2: #cfc8bb;
-  --footer-monitor: #2d2d33;
-  --footer-screen: #fdf6e8;
-  --footer-screen-glow: rgba(255, 233, 178, 0.55);
-  --footer-keyboard: #e9e3d6;
-  --footer-mug: #d97d55;
-  --footer-plant: #55954c;
-  --footer-pot: #e6ded0;
   --footer-bird: #3f3831;
   --footer-wordmark: #fdf9f1;
 }
@@ -155,20 +139,6 @@
   --footer-photo-tint: rgba(26, 26, 62, 0.42);
   --footer-scrim: linear-gradient(to top, rgb(8 8 22 / 0.62), transparent 62%);
   --footer-petal: #cf8d9b;
-  --footer-desk: #b5a996;
-  --footer-desk-edge: #90856f;
-  --footer-desk-leg: #8a8171;
-  --footer-cabinet: #a89d89;
-  --footer-cabinet-handle: #6e6656;
-  --footer-chair: #b0a795;
-  --footer-chair-2: #7f776a;
-  --footer-monitor: #17171d;
-  --footer-screen: #ffedc9;
-  --footer-screen-glow: rgba(255, 205, 120, 0.5);
-  --footer-keyboard: #948c7a;
-  --footer-mug: #a85a3a;
-  --footer-plant: #3f6839;
-  --footer-pot: #8f8674;
   --footer-bird: #2e2a25;
   --footer-wordmark: #f0e5da;
 }
@@ -444,9 +414,8 @@
 /* ── Footer scene (components/footer-scene.tsx) ───────────────────────────
    A golden-hour beach photograph closes every page, breathing with a slow
    Ken Burns zoom aimed at the surf (so the water stream swells in and out)
-   while petals fall, two gulls + a monarch cross the sky, and the cat on
-   the monitor blinks. Petals + creatures animate OUTSIDE the zoom layer so
-   their paths don't compound with the transform. */
+   while petals fall and two gulls cross the sky. Petals + gulls animate
+   OUTSIDE the zoom layer so their paths don't compound with the transform. */
 @keyframes footer-kenburns {
   0%,
   100% {
@@ -523,62 +492,9 @@
   animation: footer-petal-fall-b 16s linear infinite;
 }
 
-/* The screen cat holds its stare, then snaps a quick blink. */
-@keyframes footer-cat-blink {
-  0%,
-  90%,
-  100% {
-    transform: scaleY(1);
-  }
-  93%,
-  96% {
-    transform: scaleY(0.08);
-  }
-}
-
-.footer-cat-eyes {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
-  animation: footer-cat-blink 5.6s linear infinite;
-}
 
 /* Flight paths use vw so the traverse always spans the full footer width;
-   the resting left offsets keep both creatures offscreen between passes. */
-@keyframes footer-fly-butterfly {
-  0% {
-    transform: translate(-8vw, 0) rotate(6deg);
-  }
-  20% {
-    transform: translate(18vw, -26px) rotate(-4deg);
-  }
-  45% {
-    transform: translate(48vw, 14px) rotate(7deg);
-  }
-  70% {
-    transform: translate(76vw, -30px) rotate(-5deg);
-  }
-  100% {
-    transform: translate(108vw, -6px) rotate(4deg);
-  }
-}
-
-.footer-butterfly {
-  animation: footer-fly-butterfly 24s linear infinite;
-}
-
-@keyframes footer-bob {
-  from {
-    transform: translateY(-8px);
-  }
-  to {
-    transform: translateY(8px);
-  }
-}
-
-.footer-butterfly-bob {
-  animation: footer-bob 3.2s ease-in-out infinite alternate;
-}
-
+   the resting left offsets keep the gulls offscreen between passes. */
 @keyframes footer-fly-bird {
   0% {
     transform: translate(112vw, 0);
@@ -590,31 +506,6 @@
 
 .footer-bird {
   animation: footer-fly-bird 19s linear infinite;
-}
-
-/* Monarch wings fold toward the body (scaleX about the thorax edge) — a 2D
-   squash that reads as a flap and stays reliable on SVG groups cross-browser. */
-@keyframes footer-flap {
-  from {
-    transform: scaleX(1);
-  }
-  to {
-    transform: scaleX(0.28);
-  }
-}
-
-.footer-wing-l,
-.footer-wing-r {
-  transform-box: fill-box;
-  animation: footer-flap 0.5s ease-in-out infinite alternate;
-}
-
-.footer-wing-l {
-  transform-origin: 100% 50%;
-}
-
-.footer-wing-r {
-  transform-origin: 0% 50%;
 }
 
 /* Gulls mostly glide: a slow, shallow beat about the shoulder. */
@@ -652,7 +543,8 @@
 }
 
 .footer-wordmark {
-  font-size: clamp(4rem, 17vw, 14rem);
+  /* Sized so "Karenane Iyakoregha" spans nearly the full band width */
+  font-size: clamp(2.4rem, 9.4vw, 9.5rem);
   line-height: 0.78;
   letter-spacing: -0.035em;
   color: var(--footer-wordmark);
@@ -664,21 +556,13 @@
   .footer-scene,
   .footer-petal-a,
   .footer-petal-b,
-  .footer-cat-eyes,
-  .footer-butterfly,
-  .footer-butterfly-bob,
   .footer-bird,
-  .footer-wing-l,
-  .footer-wing-r,
   .footer-bird-wing-l,
   .footer-bird-wing-r {
     animation: none;
   }
-  /* Freeze the creatures at a visible mid-scene spot so the still scene
-     stays fully composed. */
-  .footer-butterfly {
-    transform: translate(22vw, -10px) rotate(-4deg);
-  }
+  /* Freeze the gulls at a visible mid-sky spot so the still scene stays
+     fully composed. */
   .footer-bird {
     transform: translate(70vw, -16px);
   }
