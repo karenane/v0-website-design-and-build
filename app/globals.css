@@ -87,14 +87,14 @@
   --sidebar-border: oklch(0.88 0.016 75);
   --sidebar-ring: oklch(0.6 0.04 65);
 
-  /* Footer scene — golden-hour beach photo (public/footer-vista.jpg) closes
-     every page (components/footer-scene.tsx). The photo itself is re-graded
-     for dark mode via --footer-photo-filter/-tint/-scrim; the overlays
-     (petals, gulls, wordmark) theme through the rest. */
-  --footer-photo-filter: saturate(1.04) brightness(1.02);
-  --footer-photo-tint: rgba(255, 209, 166, 0.08);
-  --footer-scrim: linear-gradient(to top, rgb(38 22 34 / 0.44), transparent 62%);
-  --footer-petal: #f2b3a0;
+  /* Footer scene — blossom-tree meadow photo (public/footer-vista.avif)
+     closes every page (components/footer-scene.tsx). The photo itself is
+     re-graded for dark mode via --footer-photo-filter/-tint/-scrim; the
+     overlays (petals, birds, wordmark) theme through the rest. */
+  --footer-photo-filter: saturate(1.02) brightness(1.01);
+  --footer-photo-tint: rgba(255, 214, 228, 0.05);
+  --footer-scrim: linear-gradient(to top, rgb(34 24 36 / 0.5), transparent 62%);
+  --footer-petal: #f5b0c9;
   --footer-bird: #3f3831;
   --footer-wordmark: #fdf9f1;
 }
@@ -134,12 +134,12 @@
   --sidebar-border: oklch(1 0 0 / 12%);
   --sidebar-ring: oklch(0.6 0.04 65);
 
-  /* Footer scene — dusk palette (same scene, re-lit for dark mode). */
-  --footer-photo-filter: brightness(0.6) saturate(0.82);
-  --footer-photo-tint: rgba(26, 26, 62, 0.42);
-  --footer-scrim: linear-gradient(to top, rgb(8 8 22 / 0.62), transparent 62%);
-  --footer-petal: #cf8d9b;
-  --footer-bird: #2e2a25;
+  /* Footer scene — moonlit palette (same meadow, re-lit for dark mode). */
+  --footer-photo-filter: brightness(0.58) saturate(0.72);
+  --footer-photo-tint: rgba(24, 26, 64, 0.46);
+  --footer-scrim: linear-gradient(to top, rgb(8 10 24 / 0.64), transparent 62%);
+  --footer-petal: #c98aa6;
+  --footer-bird: #26242e;
   --footer-wordmark: #f0e5da;
 }
 
@@ -412,10 +412,10 @@
 /* hero entrance animation defined above */
 
 /* ── Footer scene (components/footer-scene.tsx) ───────────────────────────
-   A golden-hour beach photograph closes every page, breathing with a slow
-   Ken Burns zoom aimed at the surf (so the water stream swells in and out)
-   while petals fall and two gulls cross the sky. Petals + gulls animate
-   OUTSIDE the zoom layer so their paths don't compound with the transform. */
+   A blossom-tree meadow photograph closes every page, breathing with a slow
+   Ken Burns zoom aimed at the lone pink tree while petals fall and two birds
+   cross the sky. Petals + birds animate OUTSIDE the zoom layer so their
+   paths don't compound with the transform. */
 @keyframes footer-kenburns {
   0%,
   100% {
@@ -427,8 +427,8 @@
 }
 
 .footer-scene {
-  /* Origin sits on the wave pool so the zoom reads as pushing into the water */
-  transform-origin: 52% 74%;
+  /* Origin sits on the blossom tree so the zoom reads as drifting toward it */
+  transform-origin: 62% 34%;
   animation: footer-kenburns 26s ease-in-out infinite;
   will-change: transform;
 }

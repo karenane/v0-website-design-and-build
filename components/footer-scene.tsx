@@ -1,10 +1,10 @@
-/* The site's closing shot: a real golden-hour beach photograph
-   (public/footer-vista.jpg) that slowly zooms in and out toward the surf —
-   Ken Burns style, like the reference footer — with two gulls crossing the
-   sky, petals drifting down, and the giant "Karenane Iyakoregha" wordmark
-   bleeding off the bottom edge. The wordmark's leading "K" is the discreet,
-   unmarked entry to the admin dashboard (/admin/codes) — it moved here from
-   the old content row's "E"; still password-gated server-side.
+/* The site's closing shot: a blossom-tree meadow photograph
+   (public/footer-vista.avif) that slowly zooms in and out toward the lone
+   pink tree — Ken Burns style, like the reference footer — with two birds
+   crossing the sky, petals drifting down, and the giant "Karenane Iyakoregha"
+   wordmark bleeding off the bottom edge. The wordmark's leading "K" is the
+   discreet, unmarked entry to the admin dashboard (/admin/codes) — it moved
+   here from the old content row's "E"; still password-gated server-side.
 
    The photo can't re-light itself in dark mode, so .dark re-grades it with
    --footer-photo-filter + --footer-photo-tint (twilight dim + indigo wash);
@@ -53,8 +53,8 @@ function GrainSvg() {
   )
 }
 
-/* Gull silhouette: long tapered wings bent at the wrist, slender body with a
-   thin beak and short tail — reads as a real seabird at footer distance. */
+/* Bird silhouette: long tapered wings bent at the wrist, slender body with a
+   thin beak and short tail — reads as a real bird at footer distance. */
 function GullSvg({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 96 40" className={className}>
@@ -79,14 +79,14 @@ export function FooterScene() {
       {/* Everything decorative lives in one aria-hidden layer; the wordmark
           below stays exposed because it carries the admin link */}
       <div aria-hidden="true" className="absolute inset-0">
-        {/* The photograph breathing in and out toward the surf
-            (transform-origin sits on the water line) */}
+        {/* The photograph breathing in and out toward the blossom tree
+            (transform-origin sits on its canopy) */}
         <div className="footer-scene absolute inset-0">
           <img
-            src="/footer-vista.jpg"
+            src="/footer-vista.avif"
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: '50% 62%', filter: 'var(--footer-photo-filter)' }}
+            style={{ objectPosition: '58% 58%', filter: 'var(--footer-photo-filter)' }}
           />
           {/* Grade layer: warm lift by day, indigo twilight wash after dark */}
           <div className="absolute inset-0" style={{ background: 'var(--footer-photo-tint)' }} />
