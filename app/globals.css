@@ -88,9 +88,8 @@
   --sidebar-ring: oklch(0.6 0.04 65);
 
   /* Footer scene — blossom-tree meadow photo (public/footer-vista.avif)
-     closes every page (components/footer-scene.tsx). The photo itself is
-     re-graded for dark mode via --footer-photo-filter/-tint/-scrim; the
-     overlays (petals, birds, wordmark) theme through the rest. */
+     closes every page (components/footer-scene.tsx). The daylight grade is
+     deliberately kept in BOTH themes — no dark-mode re-grade. */
   --footer-photo-filter: saturate(1.02) brightness(1.01);
   --footer-photo-tint: rgba(255, 214, 228, 0.05);
   --footer-scrim: linear-gradient(to top, rgb(34 24 36 / 0.5), transparent 62%);
@@ -133,14 +132,6 @@
   --sidebar-accent-foreground: oklch(0.945 0.012 85);
   --sidebar-border: oklch(1 0 0 / 12%);
   --sidebar-ring: oklch(0.6 0.04 65);
-
-  /* Footer scene — moonlit palette (same meadow, re-lit for dark mode). */
-  --footer-photo-filter: brightness(0.58) saturate(0.72);
-  --footer-photo-tint: rgba(24, 26, 64, 0.46);
-  --footer-scrim: linear-gradient(to top, rgb(8 10 24 / 0.64), transparent 62%);
-  --footer-petal: #c98aa6;
-  --footer-bird: #26242e;
-  --footer-wordmark: #f0e5da;
 }
 
 @layer base {

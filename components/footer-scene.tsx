@@ -6,10 +6,10 @@
    discreet, unmarked entry to the admin dashboard (/admin/codes) — it moved
    here from the old content row's "E"; still password-gated server-side.
 
-   The photo can't re-light itself in dark mode, so .dark re-grades it with
-   --footer-photo-filter + --footer-photo-tint (twilight dim + indigo wash);
-   the drawn overlays theme through the remaining --footer-* variables. All
-   keyframes (zoom, petal fall, flight paths, wing flaps) live in globals.css,
+   The photo keeps its daylight grade in BOTH themes — the --footer-* variables
+   live only in :root, with no .dark overrides — so dark mode shows the meadow
+   exactly as light mode does. All keyframes
+   (zoom, petal fall, flight paths, wing flaps) live in globals.css,
    disabled under prefers-reduced-motion. Petals and gulls animate OUTSIDE the
    zoom layer so their paths don't compound with the transform. */
 
