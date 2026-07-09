@@ -87,33 +87,32 @@
   --sidebar-border: oklch(0.88 0.016 75);
   --sidebar-ring: oklch(0.6 0.04 65);
 
-  /* Footer scene — sunrise palette. The closing vista (components/footer-scene.tsx)
-     is drawn entirely from these, so dark mode re-lights the whole scene to dusk
-     by swapping the variables below. */
-  --footer-sky-top: #dde0d8;
-  --footer-sky-mid: #ecdfcc;
-  --footer-sky-horizon: #f6dcc1;
-  --footer-sun: #ffcf9e;
-  --footer-mist: rgba(255, 250, 242, 0.55);
-  --footer-mtn-far: #b6c2b3;
-  --footer-mtn-mid: #8ba18b;
-  --footer-mtn-near: #5c7a60;
-  --footer-river: #f3e4cd;
-  --footer-grass: #74975f;
-  --footer-grass-light: #8cab72;
-  --footer-grass-blade: #55794a;
-  --footer-flower: #fdfbf4;
-  --footer-desk: #a9825d;
-  --footer-desk-edge: #8f6b4a;
-  --footer-desk-leg: #3c3733;
-  --footer-chair: #33302c;
-  --footer-chair-2: #45403a;
-  --footer-cabinet: #d6bd97;
-  --footer-cabinet-handle: #8f7a58;
-  --footer-laptop: #c9c9cc;
-  --footer-screen: #26282e;
-  --footer-bird: #4a443c;
-  --footer-wordmark: #faf6ec;
+  /* Footer scene — golden-hour beach photo (public/footer-vista.jpg) closes
+     every page (components/footer-scene.tsx). The photo itself is re-graded
+     for dark mode via --footer-photo-filter/-tint/-scrim; the drawn overlays
+     (workstation, petals, gulls, wordmark) theme through the rest. Screen
+     CONTENT colors (cat, eyes, box) are hardcoded in the component: a
+     display is emissive, so it doesn't re-light. */
+  --footer-photo-filter: saturate(1.04) brightness(1.02);
+  --footer-photo-tint: rgba(255, 209, 166, 0.08);
+  --footer-scrim: linear-gradient(to top, rgb(38 22 34 / 0.44), transparent 62%);
+  --footer-petal: #f2b3a0;
+  --footer-desk: #f6f1e8;
+  --footer-desk-edge: #d7cfc0;
+  --footer-desk-leg: #ded7ca;
+  --footer-cabinet: #f3ede3;
+  --footer-cabinet-handle: #b3aa99;
+  --footer-chair: #f4f0ea;
+  --footer-chair-2: #cfc8bb;
+  --footer-monitor: #2d2d33;
+  --footer-screen: #fdf6e8;
+  --footer-screen-glow: rgba(255, 233, 178, 0.55);
+  --footer-keyboard: #e9e3d6;
+  --footer-mug: #d97d55;
+  --footer-plant: #55954c;
+  --footer-pot: #e6ded0;
+  --footer-bird: #3f3831;
+  --footer-wordmark: #fdf9f1;
 }
 
 .dark {
@@ -152,30 +151,26 @@
   --sidebar-ring: oklch(0.6 0.04 65);
 
   /* Footer scene — dusk palette (same scene, re-lit for dark mode). */
-  --footer-sky-top: #262019;
-  --footer-sky-mid: #372a1f;
-  --footer-sky-horizon: #5b412c;
-  --footer-sun: #e8a06b;
-  --footer-mist: rgba(226, 200, 170, 0.22);
-  --footer-mtn-far: #494f44;
-  --footer-mtn-mid: #3a423a;
-  --footer-mtn-near: #273129;
-  --footer-river: #6e5c49;
-  --footer-grass: #35492f;
-  --footer-grass-light: #415938;
-  --footer-grass-blade: #2b3f28;
-  --footer-flower: #d8d2c2;
-  --footer-desk: #7d6146;
-  --footer-desk-edge: #644d38;
-  --footer-desk-leg: #201e1b;
-  --footer-chair: #23211e;
-  --footer-chair-2: #383430;
-  --footer-cabinet: #9a8767;
-  --footer-cabinet-handle: #6b5c42;
-  --footer-laptop: #909196;
-  --footer-screen: #191b20;
-  --footer-bird: #d9cdba;
-  --footer-wordmark: #efe7d8;
+  --footer-photo-filter: brightness(0.6) saturate(0.82);
+  --footer-photo-tint: rgba(26, 26, 62, 0.42);
+  --footer-scrim: linear-gradient(to top, rgb(8 8 22 / 0.62), transparent 62%);
+  --footer-petal: #cf8d9b;
+  --footer-desk: #b5a996;
+  --footer-desk-edge: #90856f;
+  --footer-desk-leg: #8a8171;
+  --footer-cabinet: #a89d89;
+  --footer-cabinet-handle: #6e6656;
+  --footer-chair: #b0a795;
+  --footer-chair-2: #7f776a;
+  --footer-monitor: #17171d;
+  --footer-screen: #ffedc9;
+  --footer-screen-glow: rgba(255, 205, 120, 0.5);
+  --footer-keyboard: #948c7a;
+  --footer-mug: #a85a3a;
+  --footer-plant: #3f6839;
+  --footer-pot: #8f8674;
+  --footer-bird: #2e2a25;
+  --footer-wordmark: #f0e5da;
 }
 
 @layer base {
@@ -447,41 +442,104 @@
 /* hero entrance animation defined above */
 
 /* ── Footer scene (components/footer-scene.tsx) ───────────────────────────
-   A drawn workstation-on-a-hilltop vista that closes every page: the whole
-   scene breathes with a slow Ken Burns zoom while mist drifts and a monarch
-   butterfly + bird cross the sky. Creatures animate OUTSIDE .footer-scene so
-   their flight paths don't compound with the zoom transform. */
+   A golden-hour beach photograph closes every page, breathing with a slow
+   Ken Burns zoom aimed at the surf (so the water stream swells in and out)
+   while petals fall, two gulls + a monarch cross the sky, and the cat on
+   the monitor blinks. Petals + creatures animate OUTSIDE the zoom layer so
+   their paths don't compound with the transform. */
 @keyframes footer-kenburns {
   0%,
   100% {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.075);
+    transform: scale(1.09);
   }
 }
 
 .footer-scene {
-  transform-origin: 50% 100%;
+  /* Origin sits on the wave pool so the zoom reads as pushing into the water */
+  transform-origin: 52% 74%;
   animation: footer-kenburns 26s ease-in-out infinite;
   will-change: transform;
 }
 
-@keyframes footer-mist-drift {
-  from {
-    transform: translateX(-4%);
+/* Petals tumble the full footer height (700px covers the 600px band) with a
+   side-to-side sway; -a and -b sway in counter-phase. Duration/delay vary
+   per petal via inline style. */
+@keyframes footer-petal-fall-a {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
   }
-  to {
-    transform: translateX(4%);
+  6% {
+    opacity: 0.95;
+  }
+  30% {
+    transform: translate(-30px, 210px) rotate(95deg);
+  }
+  55% {
+    transform: translate(26px, 385px) rotate(190deg);
+  }
+  80% {
+    transform: translate(-20px, 545px) rotate(285deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(16px, 700px) rotate(365deg);
+    opacity: 0;
   }
 }
 
-.footer-mist {
-  position: absolute;
-  border-radius: 9999px;
-  background: var(--footer-mist);
-  filter: blur(28px);
-  animation: footer-mist-drift 16s ease-in-out infinite alternate;
+@keyframes footer-petal-fall-b {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.95;
+  }
+  30% {
+    transform: translate(30px, 210px) rotate(-95deg);
+  }
+  55% {
+    transform: translate(-26px, 385px) rotate(-190deg);
+  }
+  80% {
+    transform: translate(20px, 545px) rotate(-285deg);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate(-16px, 700px) rotate(-365deg);
+    opacity: 0;
+  }
+}
+
+.footer-petal-a {
+  animation: footer-petal-fall-a 14s linear infinite;
+}
+
+.footer-petal-b {
+  animation: footer-petal-fall-b 16s linear infinite;
+}
+
+/* The screen cat holds its stare, then snaps a quick blink. */
+@keyframes footer-cat-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  93%,
+  96% {
+    transform: scaleY(0.08);
+  }
+}
+
+.footer-cat-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: footer-cat-blink 5.6s linear infinite;
 }
 
 /* Flight paths use vw so the traverse always spans the full footer width;
@@ -559,21 +617,22 @@
   transform-origin: 0% 50%;
 }
 
+/* Gulls mostly glide: a slow, shallow beat about the shoulder. */
 @keyframes footer-bird-flap-l {
   from {
-    transform: rotate(-24deg);
+    transform: rotate(-12deg);
   }
   to {
-    transform: rotate(30deg);
+    transform: rotate(16deg);
   }
 }
 
 @keyframes footer-bird-flap-r {
   from {
-    transform: rotate(24deg);
+    transform: rotate(12deg);
   }
   to {
-    transform: rotate(-30deg);
+    transform: rotate(-16deg);
   }
 }
 
@@ -584,12 +643,12 @@
 
 .footer-bird-wing-l {
   transform-origin: 100% 100%;
-  animation: footer-bird-flap-l 0.62s ease-in-out infinite alternate;
+  animation: footer-bird-flap-l 0.85s ease-in-out infinite alternate;
 }
 
 .footer-bird-wing-r {
   transform-origin: 0% 100%;
-  animation: footer-bird-flap-r 0.62s ease-in-out infinite alternate;
+  animation: footer-bird-flap-r 0.85s ease-in-out infinite alternate;
 }
 
 .footer-wordmark {
@@ -603,7 +662,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .footer-scene,
-  .footer-mist,
+  .footer-petal-a,
+  .footer-petal-b,
+  .footer-cat-eyes,
   .footer-butterfly,
   .footer-butterfly-bob,
   .footer-bird,
