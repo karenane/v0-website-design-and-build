@@ -19,15 +19,6 @@ const tarie: FeaturedProject = {
   href: '/work/tarie',
 }
 
-const comms: FeaturedProject = {
-  company: 'COMMS',
-  title: 'Building African entertainment infrastructure',
-  description:
-    'A 0→1 venture building the infrastructure layer for African entertainment, from product vision to brand and go-to-market.',
-  tags: ['Entertainment', 'Infrastructure', '0→1'],
-  href: '/work/comms',
-}
-
 const carfy: FeaturedProject = {
   company: 'CarFY AI',
   title: 'Finding your ideal car in a single prompt',
@@ -109,36 +100,6 @@ export function FeaturedWork() {
               </p>
               <div className="mt-5">
                 <Tags tags={tarie.tags} />
-              </div>
-              <div className="pt-6">
-                <ReadMore />
-              </div>
-            </div>
-          </Link>
-
-          {/* COMMS */}
-          <Link
-            href={comms.href}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
-          >
-            {/* Full-bleed COMMS wordmark — cream/navy in light, inverted in dark */}
-            <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden bg-[#F4EEE2] text-[#16202B] dark:bg-[#16202B] dark:text-[#F4EEE2]">
-              <span className="font-heading text-5xl font-extrabold tracking-tight transition-transform duration-500 group-hover:scale-[1.03] sm:text-6xl md:text-7xl">
-                COMMS
-              </span>
-            </div>
-            <div className="flex flex-1 flex-col p-5 lg:p-6">
-              <span className="text-sm font-semibold text-foreground">
-                {comms.company}
-              </span>
-              <h3 className="mt-3 text-balance font-heading text-xl font-semibold leading-snug text-foreground">
-                {comms.title}
-              </h3>
-              <p className="mt-3 text-pretty text-sm leading-relaxed text-muted-foreground">
-                {comms.description}
-              </p>
-              <div className="mt-5">
-                <Tags tags={comms.tags} />
               </div>
               <div className="pt-6">
                 <ReadMore />
