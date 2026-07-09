@@ -543,13 +543,13 @@
 }
 
 .footer-wordmark {
-  /* Sized so "Karenane Iyakoregha" spans nearly the full band width */
+  /* Sized so "Karenane Iyakoregha" spans nearly the full band width;
+     sits fully inside the band (no bleed) so the whole name reads */
   font-size: clamp(2.4rem, 9.4vw, 9.5rem);
-  line-height: 0.78;
-  letter-spacing: -0.035em;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
   color: var(--footer-wordmark);
-  transform: translateY(24%);
-  text-shadow: 0 6px 44px rgb(28 20 12 / 0.18);
+  text-shadow: 0 4px 36px rgb(28 20 12 / 0.28);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -2,7 +2,7 @@
    (public/footer-vista.avif) that slowly zooms in and out toward the lone
    pink tree — Ken Burns style, like the reference footer — with two birds
    crossing the sky, petals drifting down, and the giant "Karenane Iyakoregha"
-   wordmark bleeding off the bottom edge. The wordmark's leading "K" is the
+   wordmark floating just above the bottom edge. The wordmark's leading "K" is the
    discreet, unmarked entry to the admin dashboard (/admin/codes) — it moved
    here from the old content row's "E"; still password-gated server-side.
 
@@ -138,10 +138,11 @@ export function FooterScene() {
         </div>
       </div>
 
-      {/* Giant wordmark, anchored to the bottom and cut off. The "K" quietly
-          opens the admin dashboard — looks like the rest of the name. */}
-      <div className="absolute inset-x-0 bottom-0 z-10 flex justify-center">
-        <span className="footer-wordmark whitespace-nowrap font-heading font-extrabold">
+      {/* Giant wordmark, floating just above the bottom edge so the full name
+          reads. The "K" quietly opens the admin dashboard — looks like the
+          rest of the name. */}
+      <div className="absolute inset-x-0 bottom-[6%] z-10 flex justify-center">
+        <span className="footer-wordmark whitespace-nowrap font-heading font-medium">
           <Link
             href="/admin/codes"
             aria-label="Admin"
