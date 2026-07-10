@@ -5,7 +5,12 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useTheme } from 'next-themes'
 import { Highlight } from '@/components/highlight'
-import { CarfySparkle, CarfyStrategyDiagram, CarfyControlLegend } from '@/components/carfy-mocks'
+import {
+  CarfySparkle,
+  CarfyStrategyDiagram,
+  CarfyControlLegend,
+  CarfyMultiTurnPhone,
+} from '@/components/carfy-mocks'
 
 /* ─── Section list — must mirror the <section id>s rendered below ─────────────
    Exported so the page can hand it to the shared CaseStudyBody shell.        */
@@ -15,8 +20,8 @@ export const carfySections = [
   { id: 'goals', label: 'Goals' },
   { id: 'problem', label: 'The Problem' },
   { id: 'research', label: 'Research' },
-  { id: 'vision', label: 'AI Vision' },
-  { id: 'ai-strategy', label: 'AI Strategy' },
+  { id: 'vision', label: 'Design Principle' },
+  { id: 'ai-strategy', label: 'Prompt to Intent' },
   { id: 'trust', label: 'Building Trust' },
 ]
 
@@ -244,9 +249,9 @@ export function CarfyPageContent() {
       <section id="goals" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <SectionLabel index="03">Goals for AI Integration</SectionLabel>
+            <SectionLabel index="03">Conversation Design Goals</SectionLabel>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl max-w-3xl">
-              Four goals shaped every product decision.
+              Four goals shaped every turn of the conversation.
             </h2>
           </Fade>
 
@@ -368,7 +373,7 @@ export function CarfyPageContent() {
         </Container>
       </section>
 
-      {/* ── SECTION 6: AI VISION ────────────────────────────────────── */}
+      {/* ── SECTION 6: DESIGN PRINCIPLE + THE DIALOGUE ──────────────── */}
       <section id="vision" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           {/* The vision — contained terracotta statement */}
@@ -376,22 +381,23 @@ export function CarfyPageContent() {
             <div className="rounded-2xl bg-[var(--highlight)] p-10 text-center dark:bg-[#b25533] md:p-16">
               <div className="mx-auto max-w-[680px]">
                 <p className="mb-7 font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-white/70">
-                  AI Vision
+                  Conversation Design Principle
                 </p>
                 <h2 className="text-[1.85rem] font-bold leading-[1.15] tracking-tight text-white md:text-4xl lg:text-[2.6rem]">
-                  Intelligently match customers with their ideal car through a sophisticated,
-                  single-prompt recommendation engine.
+                  Filters ask users to already know the answer. A prompt only asks them to
+                  describe the need, and the dialogue resolves the rest.
                 </h2>
               </div>
             </div>
           </Fade>
 
-          {/* How the AI agent works — the 3-step flow */}
+          {/* Designing the dialogue — the 3-step flow */}
           <Fade className="mt-16">
-            <SectionLabel index="06">How the AI Agent Works</SectionLabel>
+            <SectionLabel index="06">Designing the Dialogue</SectionLabel>
             <p className="mt-4 max-w-2xl text-lg leading-[1.7] text-[#555] dark:text-zinc-400">
-              Three steps, one prompt: ask CarFY AI, describe what you want in natural language,
-              and get a recommendation tuned to your needs and budget.
+              Three steps, one prompt: the user describes what they want in natural language,
+              CarFY resolves that utterance into structured intent, and the answer comes back as
+              a recommendation the user can act on.
             </p>
           </Fade>
 
@@ -404,37 +410,78 @@ export function CarfyPageContent() {
             height={1495}
             caption="Ask → Enter a prompt → AI recommends"
           />
+
+          {/* The dialogue in practice — a live multi-turn exchange, shown not described */}
+          <Fade className="mt-20">
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
+              The Dialogue in Practice
+            </p>
+            <p className="mt-5 max-w-3xl text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
+              A single prompt is the happy path, not the only path. When intent arrives
+              underspecified, the system asks rather than guesses. Here is one exchange, turn
+              by turn.
+            </p>
+          </Fade>
+
+          <div className="mt-10 grid items-center gap-10 md:grid-cols-2">
+            <Fade>
+              <ol className="space-y-3">
+                {dialogueTurns.map((t) => (
+                  <li
+                    key={t.turn}
+                    className="rounded-2xl border border-[#E5E5E0] bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900/50"
+                  >
+                    <p className="font-mono text-xs font-bold text-[var(--highlight)]">{t.turn}</p>
+                    <p className="mt-2 text-sm font-bold text-[#1A1A1A] dark:text-white">
+                      {t.title}
+                    </p>
+                    <p className="mt-1 text-[13px] leading-relaxed text-[#555] dark:text-zinc-400">
+                      {t.body}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </Fade>
+            <Fade>
+              <CarfyMultiTurnPhone />
+            </Fade>
+          </div>
         </Container>
       </section>
 
-      {/* ── SECTION 7: AI STRATEGY ──────────────────────────────────── */}
+      {/* ── SECTION 7: FROM PROMPT TO INTENT ────────────────────────── */}
       <section id="ai-strategy" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
-            <SectionLabel index="07">AI Strategy</SectionLabel>
+            <SectionLabel index="07">From Prompt to Intent</SectionLabel>
             <h2 className="mt-4 text-3xl font-bold leading-[1.2] text-[#1A1A1A] dark:text-white md:text-4xl max-w-3xl">
-              A responsible strategy, decided from the get-go.
+              One utterance resolves into intent, entities, and an action.
             </h2>
           </Fade>
 
           <Fade className="mt-8">
             <p className="max-w-3xl text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-              One critical component of building any AI product is having a strategy for how it
-              will be developed, and making the important decisions early. That means meeting
-              responsible-AI frameworks from day one: protecting user privacy through the data
-              collection process, and avoiding the reinforcement of bias during training.
+              Under the hood, CarFY does the three jobs every conversational AI system has to do:
+              recognise what the user intends, extract the entities that constrain it, and decide
+              what the system does next. Those mechanics were decided early, together with the
+              responsible-AI commitments: protecting user privacy through the data collection
+              process, and avoiding the reinforcement of bias during training.
             </p>
           </Fade>
 
-          {/* How the strategy works — the recommendation pipeline */}
+          {/* Inside the pipeline — the recommendation flow, named in NLU terms */}
           <Fade className="mt-14">
             <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
-              How the strategy works
+              Inside the Pipeline
             </p>
             <p className="mt-4 max-w-2xl text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-              A prompt never hits the catalog directly. It is interpreted into tags, weighed
-              against the user&rsquo;s context, then resolved by a recommendation system that can
-              search, filter, and combine methods before a single car comes back.
+              A prompt never hits the catalog directly. The interpret step is intent recognition
+              and entity extraction: the system works out what the user is trying to do, then
+              pulls out the constraints that shape it. The tags it creates, Kids Friendly,
+              Cheapest, SUV, are slot-filling output: structured values the recommendation can be
+              filtered and ranked against. The final step is dialogue management: deciding how a
+              single utterance resolves into a system action, in this case a recommendation the
+              user can accept, refine, or dismiss.
             </p>
           </Fade>
 
@@ -541,18 +588,20 @@ export function CarfyPageContent() {
             caption="A familiar chatbot pattern, with sample prompts to lower the barrier"
           />
 
-          {/* Handling Errors — two real error states */}
+          {/* Conversation repair — two real error states */}
           <Fade className="mt-20">
             <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
-              Handling Errors
+              Conversation Repair
             </p>
             <p className="mt-5 max-w-3xl text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-              AI systems are probabilistic and never 100% correct. When something goes wrong, the
-              feedback has to be clear and explanatory so users can recalibrate their expectations,
-              steer the output, or ignore it.{' '}
-              <Highlight>Errors can be opportunities to build trust</Highlight>. Because the stakes
-              here are low, I focus on user errors and user-perceived errors. Two cases cover most
-              of them, and each response is written to teach.
+              AI systems are probabilistic and never 100% correct. Conversational AI has a
+              standard practice for the moment a turn fails: conversation repair, the design of
+              responses that get a dialogue back on track. The feedback has to be clear and
+              explanatory so users can recalibrate their expectations, steer the output, or
+              ignore it. <Highlight>Errors can be opportunities to build trust</Highlight>.
+              Because the stakes here are low, I focus on user errors and user-perceived errors.
+              Two repair states cover most of them, not enough context and incorrect input, and
+              each response is written to teach a stronger next turn.
             </p>
           </Fade>
 
@@ -560,7 +609,7 @@ export function CarfyPageContent() {
             className="mt-12"
             src="/images/carfy-handling-errors-light.png"
             dark={{ src: '/images/carfy-handling-errors-dark.png', width: 3860, height: 3566 }}
-            alt="Two CarFY AI error states — not enough context, and incorrect input — each explaining what happened and how the response teaches the user a stronger prompt"
+            alt="Two CarFY AI conversation repair states — not enough context, and incorrect input — each explaining what happened and how the response teaches the user a stronger prompt"
             width={3860}
             height={3566}
           />
@@ -569,13 +618,14 @@ export function CarfyPageContent() {
           <div className="mt-24">
             <Fade>
               <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#888] dark:text-zinc-400">
-                The output, and staying in control
+                Turn-taking, and staying in control
               </p>
               <p className="mt-5 max-w-3xl text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100">
-                The recommendation reads like a reply, not a search result. It explains why this car
-                fits the prompt, tags it for quick scanning, and always leaves a door open. Control
-                is what turns a recommendation into a conversation, so every suggestion gives the
-                user a clear way to act on it.
+                The recommendation reads like a reply, not a search result. It explains why this
+                car fits the prompt, tags it for quick scanning, and always ends its turn by
+                handing control back. That handover is turn-taking design: every suggestion
+                closes with three moves the user can make, so one-shot output becomes multi-turn
+                control and no recommendation is a dead end.
               </p>
               <div className="mt-8">
                 <CarfyControlLegend />
@@ -710,23 +760,41 @@ function ImageFigure({
 const goals = [
   {
     index: '01',
-    title: 'Competitive Differentiation',
-    body: 'Leveraging advanced AI/ML to create a distinctive market position that sets the solution apart from traditional automotive sales approaches.',
+    title: 'Fewer Turns to Completion',
+    body: 'Every filter tweak and results scroll is another step between a user and a car. The dialogue is designed to compress that journey: from first utterance to a viable recommendation in the fewest possible turns.',
   },
   {
     index: '02',
-    title: 'Hyper-Personalized Experience',
-    body: 'Using intelligent algorithms to deliver precision-targeted recommendations, transforming customer interactions from transactional to deeply contextual.',
+    title: 'A Spectrum of Intent Clarity',
+    body: 'Some users arrive knowing the exact make and model. Others only know they need a car for a trip. The dialogue has to serve both ends of that spectrum without forcing one to behave like the other.',
   },
   {
     index: '03',
-    title: 'Unique Value Proposition',
-    body: 'Developing a sophisticated recommendation ecosystem that demonstrates an exceptional understanding of customer needs, preferences, and future requirements.',
+    title: 'Recoverable Dialogue',
+    body: 'Search dead-ends when nothing matches. A conversation never should. Every system turn leaves the user a way to refine, redirect, or recover, so no request ends at a wall.',
   },
   {
     index: '04',
-    title: 'Sales Funnel Optimization',
-    body: 'Implementing data-driven AI strategies to streamline the journey, reduce friction, and increase conversion through adaptive engagement.',
+    title: 'Language as the Interface',
+    body: 'Anyone who can describe a trip can use the system. Natural language lowers the barrier to entry: no product knowledge, no filter taxonomy, just a sentence about what you need.',
+  },
+]
+
+const dialogueTurns = [
+  {
+    turn: 'Turn 1',
+    title: 'Underspecified intent',
+    body: '“Something cheap for a family trip” gives a goal and a constraint, but no group size and no budget ceiling. Enough to start the dialogue, not enough to recommend.',
+  },
+  {
+    turn: 'Turn 2',
+    title: 'A clarifying question',
+    body: 'The system asks for the two missing slots, group size and budget, instead of guessing or dumping results. Asking is a repair move: it keeps the dialogue recoverable.',
+  },
+  {
+    turn: 'Turns 3 and 4',
+    title: 'Intent resolved, reasoning shown',
+    body: 'The user refines in plain language, no forms involved. The recommendation returns with its reasoning attached, so the user can judge the match rather than take it on faith.',
   },
 ]
 

@@ -359,6 +359,45 @@ export function CarfyErrorScope() {
 }
 
 /* ════════════════════════════════════════════════════════════════════════════
+   STATE 4 — Multi-turn dialogue: underspecified intent → clarifying question →
+   refined slots → grounded recommendation with reasoning
+   ═══════════════════════════════════════════════════════════════════════════ */
+export function CarfyMultiTurnPhone({ className = '' }: { className?: string }) {
+  return (
+    <PhoneFrame className={className}>
+      <ChatHeader />
+      <PrivacyBanner />
+      <div className="space-y-3 px-4 pb-2 pt-3">
+        <UserBubble>Something cheap for a family trip</UserBubble>
+        <AiBubble>
+          Happy to help. Two quick questions so the recommendation fits:
+          <ul className="mt-2 space-y-1">
+            {['How many people are travelling?', 'What monthly budget works for you?'].map(
+              (item) => (
+                <li key={item} className="flex gap-1.5">
+                  <span className="mt-[3px] size-1 shrink-0 rounded-full bg-neutral-400" />
+                  <span>{item}</span>
+                </li>
+              ),
+            )}
+          </ul>
+        </AiBubble>
+        <UserBubble>5 of us, and under AED 2,500 a month</UserBubble>
+        <AiBubble wide>
+          <RecCard compact />
+          <p className="mt-2.5 text-[11px] leading-relaxed text-[#212226]">
+            Five seats, kids friendly, and AED 2,000 a month keeps you under budget. The Toyota
+            MG SUV is the strongest match for your trip.
+          </p>
+          <p className="mt-2 text-[11px] text-neutral-500">Would you like a different option?</p>
+        </AiBubble>
+      </div>
+      <InputBar />
+    </PhoneFrame>
+  )
+}
+
+/* ════════════════════════════════════════════════════════════════════════════
    User-control legend — accept / ignore / dismiss, annotating the output state
    ═══════════════════════════════════════════════════════════════════════════ */
 export function CarfyControlLegend() {

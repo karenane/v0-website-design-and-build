@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
 import { Squiggle } from '@/components/squiggle'
 
-const tags = ['AI Experiment', 'Product Strategy', 'UX Research', 'Design', 'AI Strategy']
+const tags = ['Conversation Design', 'Conversational AI', 'NLU/Intent Design', 'UX Research', 'Design']
 
 export function CarfyHero() {
   return (
@@ -33,7 +33,7 @@ export function CarfyHero() {
 
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">
           An AI-powered agent for streamlining car discovery in Car-as-a-Service
-          platforms, designed end-to-end from product strategy to UX.
+          platforms, designed end-to-end from the intent model to the interface.
         </p>
 
         {/* Case-study tags */}

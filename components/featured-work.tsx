@@ -23,8 +23,8 @@ const carfy: FeaturedProject = {
   company: 'CarFY AI',
   title: 'Finding your ideal car in a single prompt',
   description:
-    'A self-initiated AI experiment: an agent that turns car discovery on Car-as-a-Service platforms into a single prompt, designed end-to-end from product strategy to UX research.',
-  tags: ['AI Experiment', 'Product Strategy', 'UX Research', 'AI Strategy'],
+    'A self-initiated AI experiment: an agent that turns car discovery on Car-as-a-Service platforms into a dialogue, designed end-to-end from the intent model to the interface.',
+  tags: ['Conversation Design', 'Conversational AI', 'NLU/Intent Design', 'UX Research'],
   href: '/work/carfyAI',
 }
 
