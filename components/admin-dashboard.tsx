@@ -223,9 +223,9 @@ export function AdminDashboard() {
           <TriangleAlert className="mt-0.5 size-4 shrink-0" />
           <span>
             Using an <strong>ephemeral in-memory store</strong>. Changes reset when the server
-            restarts and aren’t shared across serverless instances. Set{' '}
+            restarts and aren't shared across serverless instances. Set{' '}
             <code className="rounded bg-black/10 px-1 py-0.5 font-mono text-xs dark:bg-white/10">
-              REDIS_URL
+              karenane_REDIS_URL
             </code>{' '}
             (a Redis connection string) for durable, live tracking.
           </span>
@@ -244,7 +244,7 @@ export function AdminDashboard() {
 
       {!data.labelsResolved && (
         <p className="mt-4 text-xs text-muted-foreground">
-          Codes are shown by hash prefix. The raw codes aren’t stored on the server. Run the
+          Codes are shown by hash prefix. The raw codes aren't stored on the server. Run the
           dashboard locally (with <code className="font-mono">access-codes.private.json</code> present)
           to see masked codes.
         </p>
@@ -286,7 +286,7 @@ export function AdminDashboard() {
                       </span>
                       {c.extensionNote && (
                         <p className="whitespace-normal text-xs italic text-muted-foreground">
-                          “{c.extensionNote}”
+                          "{c.extensionNote}"
                         </p>
                       )}
                     </div>
@@ -352,7 +352,7 @@ export function AdminDashboard() {
   )
 }
 
-/* ── Login ─────────────────────────────────────────────────────────────── */
+/* ── Login ───────────────────────────────────────────────────────────────── */
 function LoginCard({
   configured,
   onSuccess,
@@ -423,7 +423,7 @@ function LoginCard({
           <button
             type="submit"
             disabled={busy}
-            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--highlight)] px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60"
+            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--highlight)] px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {busy ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}
             Sign in
@@ -540,7 +540,7 @@ function RowButton({
   )
 }
 
-/* ── Formatters ────────────────────────────────────────────────────────── */
+/* ���─ Formatters ─────────────────────────────────────────────────────────── */
 function fmtAgo(ts: number, now: number): string {
   const ms = Math.max(0, now - ts)
   const min = Math.floor(ms / 60000)

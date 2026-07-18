@@ -3,10 +3,10 @@
  *
  * Backend is chosen at runtime:
  *   • Redis (TCP, via ioredis) — when a redis:// / rediss:// connection string is
- *     present (REDIS_URL, KV_URL, or any *_URL holding one). Durable and shared
+ *     present (karenane_REDIS_URL, KV_URL, or any *_URL holding one). Durable and shared
  *     across all serverless instances. This is what makes the admin dashboard's
  *     Last Used / Time Remaining / Revoke / Extend real and live in production.
- *     The Vercel "Redis" Marketplace integration injects REDIS_URL.
+ *     The Vercel "Redis" Marketplace integration injects karenane_REDIS_URL.
  *   • In-memory Map — fallback for local dev with no Redis configured. Resets on
  *     restart and is NOT shared across serverless instances, so on Vercel it
  *     behaves inconsistently. The dashboard surfaces a warning in this mode.
@@ -28,12 +28,12 @@ const KEY = (hash: string) => `tarie:code:${hash}`
 export type StoreBackend = 'redis' | 'memory'
 
 // Resolve a TCP Redis connection string. Different Vercel integrations inject it
-// under different names: the "Redis" Marketplace integration uses REDIS_URL;
+// under different names: the "Redis" Marketplace integration uses karenane_REDIS_URL;
 // legacy Vercel KV uses KV_URL. Try the known names, then auto-detect any *_URL
 // whose value is a redis:// / rediss:// connection string.
 function resolveRedisUrl(): string | undefined {
   const env = process.env
-  for (const key of ['REDIS_URL', 'KV_URL']) {
+  for (const key of ['karenane_REDIS_URL', 'KV_URL']) {
     const v = env[key]
     if (v && /^rediss?:\/\//.test(v)) return v
   }

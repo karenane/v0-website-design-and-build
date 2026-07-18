@@ -58,7 +58,7 @@ Variables** (Production + Preview). See `.env.local.example` for the template.
 | --- | --- | --- |
 | `ACCESS_CODE_SALT` | **Required** | Secret salt the codes were hashed with. Without it the gate fails closed (nobody can unlock). |
 | `ADMIN_PASSWORD` | **Required for admin** | Password for `/admin/codes`. Keep it strong and **different from any access code**. |
-| `REDIS_URL` | Recommended | Redis connection string (`redis://`/`rediss://`) — durable, shared store. Vercel's "Redis" integration injects it. |
+| `karenane_REDIS_URL` | Recommended | Redis connection string (`redis://`/`rediss://`) — durable, shared store. Vercel's "Redis" integration injects it. |
 | `ACCESS_SESSION_SECRET` | Optional | Dedicated cookie-signing secret. Defaults to `ACCESS_CODE_SALT`. |
 
 > The current `ACCESS_CODE_SALT` value lives in your **`.env.local`** (and in
@@ -73,10 +73,10 @@ persist (the dashboard shows an amber warning). To make it durable:
 
 1. Vercel → your project → **Storage → Marketplace → Redis** (any provider that
    gives a Redis connection string works).
-2. Linking via Vercel auto-injects a `REDIS_URL` (a `redis://`/`rediss://` TCP
+2. Linking via Vercel auto-injects a `karenane_REDIS_URL` (a `redis://`/`rediss://` TCP
    connection string). The store uses **ioredis** (a TCP client) and also accepts
    `KV_URL`, or any `*_URL` whose value is a `redis://`/`rediss://` string. For
-   local dev, copy the connection string into `.env.local` as `REDIS_URL`.
+   local dev, copy the connection string into `.env.local` as `karenane_REDIS_URL`.
 3. Redeploy. The dashboard badge flips from **In-memory** to **Redis**.
 
 > The current store client is **ioredis**, not `@upstash/redis`. The Upstash REST
@@ -90,7 +90,7 @@ Because the salt now lives only in the environment, deploying the new code
 
 1. In Vercel, add `ACCESS_CODE_SALT` (the value from your `.env.local`) and
    `ADMIN_PASSWORD` — **before** you push.
-2. (Recommended) Add `REDIS_URL` too (durable store).
+2. (Recommended) Add `karenane_REDIS_URL` too (durable store).
 3. Then commit + push. Commit `lib/access/access-hashes.ts`; **never** commit
    `.env.local` or `access-codes.private.json`.
 
