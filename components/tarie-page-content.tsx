@@ -8,7 +8,7 @@ import { TariePipelineFlow } from '@/components/tarie-pipeline'
 import { DashboardStack } from '@/components/dashboard-stack'
 import { Highlight } from '@/components/highlight'
 
-/* ─── Fade-in animation hook ─────────────────────────────────────────────── */
+/* --- Fade-in animation hook ------------------------------------------------------------ */
 function useFadeIn() {
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -30,7 +30,7 @@ function useFadeIn() {
   return ref
 }
 
-/* ─── Counting stat hook ─────────────────────────────────────────────────── */
+/* --- Counting stat hook --------------------------------------------------------------- */
 function useCountUp(target: number, duration = 1500) {
   const ref = useRef<HTMLSpanElement>(null)
   useEffect(() => {
@@ -60,7 +60,7 @@ function useCountUp(target: number, duration = 1500) {
   return ref
 }
 
-/* ─── Layout + animation wrappers ─────────────────────────────��──────────── */
+/* --- Layout + animation wrappers ------------------------------------------------------ */
 function Container({
   children,
   className = '',
@@ -119,7 +119,7 @@ function AnimatedStat({
   )
 }
 
-/* ─── Editorial section label — magazine-style index + rule + eyebrow ─────── */
+/* --- Editorial section label - magazine-style index + rule + eyebrow -------------- */
 function SectionLabel({
   index,
   children,
@@ -140,17 +140,17 @@ function SectionLabel({
   )
 }
 
-/* ─── Main export ────────────────────────────────────────────────────────── [...]
+/* --- Main export ---------------------------------------------------------------------- */
 export function TariePageContent() {
   return (
     <>
 
-      {/* ── SECTION 1: OVERVIEW ─────────────────────────────────────── */}
+      {/* -- SECTION 1: OVERVIEW ------------------------------------------------- */}
       <section id="overview">
-        {/* Product demo leads the case study — multi-clip carousel in a desktop frame, within the page margin */}
+        {/* Product demo leads the case study - multi-clip carousel in a desktop frame, within the page margin */}
         <HeroCarousel />
 
-        {/* Centered statement — contained terracotta card, within the page margin */}
+        {/* Centered statement - contained terracotta card, within the page margin */}
         <Container className="my-16 md:my-24">
           <Fade>
             <div className="rounded-2xl bg-[var(--highlight)] p-10 text-center dark:bg-[#b25533] md:p-16">
@@ -178,7 +178,7 @@ export function TariePageContent() {
         </Container>
       </section>
 
-      {/* ── SECTION 2: PROBLEM STATEMENT ────────────────────────────── */}
+      {/* -- SECTION 2: PROBLEM STATEMENT ------------------------------------------- */}
       <section id="problem" className="py-24 md:py-32">
         <Container>
           <Fade>
@@ -193,7 +193,7 @@ export function TariePageContent() {
             </blockquote>
           </Fade>
 
-          {/* Nigeria scale stats — lives in the Problem section */}
+          {/* Nigeria scale stats - lives in the Problem section */}
           <Fade className="mt-12">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 bg-white dark:bg-zinc-900/50
                             border border-[#E5E5E0] dark:border-zinc-800/80 rounded-2xl p-8 max-w-4xl">
@@ -206,7 +206,7 @@ export function TariePageContent() {
 
           <Fade className="mt-12">
             <div className="space-y-6 text-lg leading-[1.75] text-[#1A1A1A] dark:text-gray-100 max-w-3xl">
-              <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1.5 first-letter:font-heading first-letter:text-5xl first-letter:font-bold first-letter:leading-[0.72] first-lette[...]
+              <p className="first-letter:float-left first-letter:mr-3 first-letter:mt-1.5 first-letter:font-heading first-letter:text-5xl first-letter:font-bold first-letter:leading-[0.72] first-letter:text-[var(--highlight)]">
                 We complain about our governments every single day, yet the builders who reinvented
                 how Africa moves money never turned that same energy toward the state itself. Over the
                 last decade fintech got the talent, the urgency, and the capital. Governance got
@@ -225,7 +225,7 @@ export function TariePageContent() {
         </Container>
       </section>
 
-      {/* ── SECTION 3: THE SYSTEMS PROBLEM ──────────────────────────── */}
+      {/* -- SECTION 3: THE SYSTEMS PROBLEM ----------------------------------------- */}
       <section id="systems-problem" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
@@ -311,7 +311,7 @@ export function TariePageContent() {
 
         </Container>
 
-        {/* Centered statement — same contained terracotta treatment as Overview */}
+        {/* Centered statement - same contained terracotta treatment as Overview */}
         <Container className="mt-20 md:mt-24">
           <Fade>
             <div className="rounded-2xl bg-[var(--highlight)] p-10 text-center dark:bg-[#b25533] md:p-16">
@@ -321,8 +321,7 @@ export function TariePageContent() {
                 </p>
                 <h3 className="mb-8 text-[1.6rem] font-bold leading-[1.15] tracking-tight text-white md:text-3xl lg:text-[2.25rem]">
                   This structural misalignment ensures that even well-intentioned policies fail
-                  because the connective tissue between the state and its people is severed —
-                  doesn&apos;t exist.
+                  because the connective tissue between the state and its people is severed and doesn&apos;t exist.
                 </h3>
                 <p className="text-[15px] leading-[1.75] text-white/85 md:text-base">
                   Nigeria&apos;s declining voter turnout, widespread civic disengagement among youth,
@@ -339,7 +338,7 @@ export function TariePageContent() {
         </Container>
       </section>
 
-      {/* ── SECTION 4: THE INNOVATION ───────────────────────────────── */}
+      {/* -- SECTION 4: THE INNOVATION ------------------------------------------------ */}
       <section id="innovation" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
@@ -361,7 +360,7 @@ export function TariePageContent() {
             </p>
           </Fade>
 
-          {/* How It Works — horizontal pipeline, merged into this section */}
+          {/* How It Works - horizontal pipeline, merged into this section */}
           <Fade className="mt-14">
             <TariePipelineFlow />
           </Fade>
@@ -426,7 +425,7 @@ export function TariePageContent() {
         </Container>
       </section>
 
-      {/* ── SECTION 5: THE BET ──────────────────────────────────────── */}
+      {/* -- SECTION 5: THE BET ---------------------------------------------------- */}
       <section id="the-bet" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
@@ -443,7 +442,7 @@ export function TariePageContent() {
               </h2>
               <div className="mt-8 space-y-4 text-base md:text-lg text-white/90 leading-[1.75] max-w-3xl">
                 <p>
-                  In 5–10 years, the data Tarié generates compounds into something unprecedented:
+                  In 5-10 years, the data Tarié generates compounds into something unprecedented:
                   an empirical foundation for reimagining governance, designed by Africans, for
                   Africans, backed by evidence rather than ideology.
                 </p>
@@ -459,12 +458,12 @@ export function TariePageContent() {
         </Container>
       </section>
 
-      {/* ── SECTION 6: THE PRODUCT (cascading dashboard stack) ─────── */}
+      {/* -- SECTION 6: THE PRODUCT (cascading dashboard stack) ------------------- */}
       <section id="the-product" className="border-t border-[#E5E5E0] dark:border-zinc-800">
         <DashboardStack />
       </section>
 
-      {/* ── SECTION 7: THE MOBILE APP ───────────────────────────────── */}
+      {/* -- SECTION 7: THE MOBILE APP ------------------------------------------------ */}
       <section id="mobile-app" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800 overflow-hidden">
         <Container>
           <Fade>
@@ -484,7 +483,7 @@ export function TariePageContent() {
         </Fade>
       </section>
 
-      {/* ── SECTION 8: WHAT WAS BUILT ───────────────────────────────── */}
+      {/* -- SECTION 8: WHAT WAS BUILT ------------------------------------------------ */}
       <section id="what-was-built" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
@@ -494,7 +493,7 @@ export function TariePageContent() {
             </h2>
           </Fade>
 
-          {/* Core competencies — moved here from the hero */}
+          {/* Core competencies - moved here from the hero */}
           <Fade className="mt-10">
             <div className="flex flex-wrap items-center gap-2">
               {[
@@ -520,7 +519,7 @@ export function TariePageContent() {
         </Container>
       </section>
 
-      {/* ── SECTION 9: ONGOING LEARNING ─────────────────────────────── */}
+      {/* -- SECTION 9: ONGOING LEARNING ---------------------------------------------- */}
       <section id="ongoing-learning" className="py-24 md:py-32 border-t border-[#E5E5E0] dark:border-zinc-800">
         <Container>
           <Fade>
@@ -550,13 +549,13 @@ export function TariePageContent() {
                 </h3>
                 <div className="space-y-4 text-base leading-[1.75] text-[#555] dark:text-zinc-300">
                   <p>
-                    Digital infrastructure could close the gap between citizens and the state — which is exactly why it gets treated as a threat by the administrators whose authority depends on that gap staying open. Outdated systems produce communication failures; those failures get labeled "underdevelopment"; the proposed fix is the one thing incumbents have the strongest incentive to resist. Not outright rejection—selective adoption, on terms that protect their position rather than close the gap.
+                    Digital infrastructure could close the gap between citizens and the state - which is exactly why it gets treated as a threat by the administrators whose authority depends on that gap staying open. Outdated systems produce communication failures; those failures get labeled "underdevelopment"; the proposed fix is the one thing incumbents have the strongest incentive to resist. Not outright rejection--selective adoption, on terms that protect their position rather than close the gap.
                   </p>
                   <p>
                     In my interactions with Delta State so far, no agency has given me a clear yes or no. What I get instead, the moment I use words like "tech" or "information," is a redirect: officials point me to other departments they believe are already doing what I'm proposing. The state has multiple agencies scattered across ministries, each with a partial claim to this territory, and yet the information gap between citizens and government persists regardless. That contradiction, more agencies than the problem should require, and still no functioning bridge, is itself data. Delta State is one of 36, and I've focused here deliberately: a single deep engagement tells me more about how an institution actually behaves under pressure than a shallow pass across all 36 would.
                   </p>
                   <p>
-                    Building Tarié, two interconnected products—a Governance Intelligence dashboard and a citizen reporting platform—designed for everyone in the system: citizens, government agencies, and their officials, is by definition changemaking. However, I've come to think the resistance to innovation itself, not the adoption of the technology, is the real research object.
+                    Building Tarié, two interconnected products--a Governance Intelligence dashboard and a citizen reporting platform--designed for everyone in the system: citizens, government agencies, and their officials, is by definition changemaking. However, I've come to think the resistance to innovation itself, not the adoption of the technology, is the real research object.
                   </p>
                   <p>
                     The main bone of contention in my research so far, where the group opposes innovation not only for the fear of replacement and accountability to the people it claims to serve, is why these governance institutions persist in inefficient equilibria even when better alternatives are visible to everyone inside them.
@@ -571,16 +570,16 @@ export function TariePageContent() {
                 </h3>
                 <div className="space-y-4 text-base leading-[1.75] text-background/80 dark:text-white">
                   <p>
-                    I originally read the resistance to meaningful software adoption as a pathology to overcome through a method I called "gentle parenting into accepting innovation." I think differently now. In the age of AI, the more useful question is one of balance: some resistance to innovation is a system's last remaining defense of human judgment inside it. This matters especially for the group at the center of my research. Africans have lived through the invasive disruption of colonialism—a foreign system imposed on their way of life, their institutions, and their culture. Given that history, some incumbent self-protection against "innovation," however good it promises to be, is a reasonable response, not just an obstacle.
+                    I originally read the resistance to meaningful software adoption as a pathology to overcome through a method I called "gentle parenting into accepting innovation." I think differently now. In the age of AI, the more useful question is one of balance: some resistance to innovation is a system's last remaining defense of human judgment inside it. This matters especially for the group at the center of my research. Africans have lived through the invasive disruption of colonialism--a foreign system imposed on their way of life, their institutions, and their culture. Given that history, some incumbent self-protection against "innovation," however good it promises to be, is a reasonable response, not just an obstacle.
                   </p>
                   <p>
-                    In the case of my current research group, governance institutions that have seen little to no innovation since the 1990s, the failure mode I want to study isn't "systems refuse to innovate." It's the harder question: to what extent should a governance system innovate? Where does the line sit between changes that restore meaningful human involvement in decision-making, and changes that simply hand that involvement to whichever actor—human or AI—is most efficient at capturing it?
+                    In the case of my current research group, governance institutions that have seen little to no innovation since the 1990s, the failure mode I want to study isn't "systems refuse to innovate." It's the harder question: to what extent should a governance system innovate? Where does the line sit between changes that restore meaningful human involvement in decision-making, and changes that simply hand that involvement to whichever actor--human or AI--is most efficient at capturing it?
                   </p>
                   <p>
-                    The actual decision-makers are people above 50, men and women with little to no technical fluency, in a field where the technology itself is still young, however fast it's moving. In a group defined by outdated bureaucratic process and redundant chains of contact, my working estimate is that the likelihood of decision-makers actually using the software themselves is low, closer to 10% than 50%. They'll rely on subordinates to brief them on what's happening, which means the software largely misses the audience it was designed for. But then again—is it so bad to have younger, technologically fluent people pulled into governance rooms? Could they flag a report, a crisis, or a looming one, in the course of briefing the actual decision-makers, and have it land appropriately, in ways that moves government agencies from reacting to situations that intelligence could have pre-empted?
+                    The actual decision-makers are people above 50, men and women with little to no technical fluency, in a field where the technology itself is still young, however fast it's moving. In a group defined by outdated bureaucratic process and redundant chains of contact, my working estimate is that the likelihood of decision-makers actually using the software themselves is low, closer to 10% than 50%. They'll rely on subordinates to brief them on what's happening, which means the software largely misses the audience it was designed for. But then again--is it so bad to have younger, technologically fluent people pulled into governance rooms? Could they flag a report, a crisis, or a looming one, in the course of briefing the actual decision-makers, and have it land appropriately, in ways that moves government agencies from reacting to situations that intelligence could have pre-empted?
                   </p>
                   <p>
-                    In Tarié's four-part blueprint, one column is Generational Transfer of Knowledge — bringing young people into the room and opening a channel for incumbent officials to work alongside them, so the young learn from the old and the old are, in turn, sharpened by the perspective of their time. As the person designing this model, I've tried to weigh it honestly rather than just advocate for it. Young staff being used as messengers without real influence, or officials treating the relationship as symbolic rather than substantive. Those are real risks. But on balance, I don't think it's a bad thing for young people to be using the tool. Still, part of me doesn't think that's sufficient on its own. Do the core decision-makers themselves need to become more technologically fluent—or does surrounding them with capable, connected people move us out of the inefficient equilibrium everyone inside the system can already see, without requiring the decision-makers to change at all? I don't have that answer yet. I'll find out as this goes further.
+                    In Tarié's four-part blueprint, one column is Generational Transfer of Knowledge - bringing young people into the room and opening a channel for incumbent officials to work alongside them, so the young learn from the old and the old are, in turn, sharpened by the perspective of their time. As the person designing this model, I've tried to weigh it honestly rather than just advocate for it. Young staff being used as messengers without real influence, or officials treating the relationship as symbolic rather than substantive. Those are real risks. But on balance, I don't think it's a bad thing for young people to be using the tool. Still, part of me doesn't think that's sufficient on its own. Do the core decision-makers themselves need to become more technologically fluent--or does surrounding them with capable, connected people move us out of the inefficient equilibrium everyone inside the system can already see, without requiring the decision-makers to change at all? I don't have that answer yet. I'll find out as this goes further.
                   </p>
                   <p>
                     In the end, I've reached a point where I have to make a patriotic decision above personal gain: to deeply understand to what extent Nigeria's governance system should innovate, whose hands the tools belong in, and what problem Tarié actually needs to focus on within Governance Intelligence.
@@ -592,7 +591,7 @@ export function TariePageContent() {
         </Container>
       </section>
 
-      {/* ── FOOTER NAVIGATION ───────────────────────────────────────── */}
+      {/* -- FOOTER NAVIGATION ---------------------------------------------------- */}
       <Container>
         <div className="py-16 border-t border-neutral-200 dark:border-zinc-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <Link
@@ -643,7 +642,7 @@ export function TariePageContent() {
   )
 }
 
-/* ─── Hero product demo — multi-clip carousel in a desktop browser frame ───── */
+/* --- Hero product demo - multi-clip carousel in a desktop browser frame ------ */
 const heroClips = [
   {
     src: '/tarie-governance-overview.mp4',
@@ -695,7 +694,7 @@ function HeroCarousel() {
     })
   }, [current, playing])
 
-  /* Auto-advance while playing — paused state stops the cycle. */
+  /* Auto-advance while playing - paused state stops the cycle. */
   useEffect(() => {
     if (!playing) return
     const t = setTimeout(() => go(current + 1), CLIP_DWELL_MS)
@@ -716,7 +715,7 @@ function HeroCarousel() {
   return (
     <Container className="my-10 md:my-14">
       <div className="overflow-hidden rounded-xl border border-[#E5E5E0] bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 md:rounded-2xl">
-        {/* Title bar — desktop window chrome */}
+        {/* Title bar - desktop window chrome */}
         <div className="flex items-center gap-2 border-b border-[#E5E5E0] bg-neutral-100/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/80">
           <span className="size-3 rounded-full bg-neutral-300 dark:bg-zinc-700" />
           <span className="size-3 rounded-full bg-neutral-300 dark:bg-zinc-700" />
@@ -728,7 +727,7 @@ function HeroCarousel() {
           </div>
         </div>
 
-        {/* Video stage — stacked clips crossfade, controls overlay */}
+        {/* Video stage - stacked clips crossfade, controls overlay */}
         <div
           className="group relative bg-black"
           style={{ aspectRatio: '16 / 9' }}
@@ -755,14 +754,14 @@ function HeroCarousel() {
             />
           ))}
 
-          {/* Full-stage play/pause toggle — sits beneath the arrows & dots */}
+          {/* Full-stage play/pause toggle - sits beneath the arrows & dots */}
           <button
             type="button"
             onClick={toggle}
             aria-label={playing ? 'Pause' : 'Play'}
             className="absolute inset-0 z-10 flex items-center justify-center"
           >
-            <span className="flex size-14 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur-sm transition-all duration-300 group-hover:scale-105 group-[...]
+            <span className="flex size-14 items-center justify-center rounded-full bg-black/40 text-white ring-1 ring-white/30 backdrop-blur-sm transition-all duration-300 group-hover:scale-105">
               {playing ? (
                 <Pause className="size-6" />
               ) : (
@@ -771,12 +770,12 @@ function HeroCarousel() {
             </span>
           </button>
 
-          {/* Prev / next arrows — reveal on hover or keyboard focus */}
+          {/* Prev / next arrows - reveal on hover or keyboard focus */}
           <button
             type="button"
             onClick={() => go(current - 1)}
             aria-label="Previous clip"
-            className="absolute left-3 top-1/2 z-20 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white opacity-0 ring-1 ring-white/20 backdrop-blur-sm transit[...]
+            className="absolute left-3 top-1/2 z-20 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white opacity-0 ring-1 ring-white/20 backdrop-blur-sm transition-opacity group-hover:opacity-100"
           >
             <ChevronLeft className="size-5" />
           </button>
@@ -784,7 +783,7 @@ function HeroCarousel() {
             type="button"
             onClick={() => go(current + 1)}
             aria-label="Next clip"
-            className="absolute right-3 top-1/2 z-20 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white opacity-0 ring-1 ring-white/20 backdrop-blur-sm transi[...]
+            className="absolute right-3 top-1/2 z-20 flex size-9 -translate-y-1/2 items-center justify-center rounded-full bg-black/35 text-white opacity-0 ring-1 ring-white/20 backdrop-blur-sm transition-opacity group-hover:opacity-100"
           >
             <ChevronRight className="size-5" />
           </button>
@@ -817,7 +816,7 @@ function HeroCarousel() {
   )
 }
 
-/* ─── Mobile app marquee — auto-scrolling phone screens ──────────────────── */
+/* --- Mobile app marquee - auto-scrolling phone screens ----------------------- */
 const mobileScreens = [
   { src: '/images/mobile_01.png', label: 'Onboarding' },
   { src: '/images/mobile_02.png', label: 'Know Your Leaders' },
@@ -852,7 +851,7 @@ function MobileAppMarquee() {
                 >
                   <Image
                     src={screen.src}
-                    alt={isDuplicate ? '' : `Tarié citizen app — ${screen.label}`}
+                    alt={isDuplicate ? '' : `Tarié citizen app - ${screen.label}`}
                     fill
                     className="object-cover object-top"
                     sizes="240px"
@@ -871,7 +870,7 @@ function MobileAppMarquee() {
   )
 }
 
-/* ─── My Role — compact bento grid: 2 + carousel + 2 ─────────────────────── */
+/* --- My Role - compact bento grid: 2 + carousel + 2 --------------------------- */
 function WhatWasBuiltBento() {
   return (
     <div className="mt-8 grid max-w-5xl gap-4 md:grid-cols-3">
@@ -883,7 +882,7 @@ function WhatWasBuiltBento() {
         defining how technology could intervene and for whom.
       </BentoCard>
 
-      {/* Center — social carousel filling the whole card (spans both rows) */}
+      {/* Center - social carousel filling the whole card (spans both rows) */}
       <Fade className="md:row-span-2">
         <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-[#E5E5E0] bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900/50">
           <BriefCarousel />
@@ -896,13 +895,13 @@ function WhatWasBuiltBento() {
         prioritize the MVP, and sequence what gets built and why.
       </BentoCard>
 
-      {/* Design Engineering — floating build-stack icons */}
+      {/* Design Engineering - floating build-stack icons */}
       <BentoCard title="Design Engineering" illustration={<DesignEngineeringIcons />}>
         Built the prototype using AI-assisted design and development tools, translating
         governance logic into working product flows.
       </BentoCard>
 
-      {/* Product Marketing & Systems Thinking — text only */}
+      {/* Product Marketing & Systems Thinking - text only */}
       <Fade>
         <div className="flex h-full flex-col justify-center overflow-hidden rounded-3xl border border-[#E5E5E0] bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/50">
           <h3 className="text-base font-bold text-[#1A1A1A] dark:text-white">
@@ -920,7 +919,7 @@ function WhatWasBuiltBento() {
   )
 }
 
-/* Shared bento card — full-bleed illustration band edge-to-edge, text below. */
+/* Shared bento card - full-bleed illustration band edge-to-edge, text below. */
 function BentoCard({
   title,
   illustration,
@@ -943,14 +942,14 @@ function BentoCard({
   )
 }
 
-/* ─── Educational social carousel (center bento card) ────────────────────── */
+/* --- Educational social carousel (center bento card) -------------------------- */
 // Portrait (9:16) slides fill the tall center card. To swap, drop new exports
 // in public/images and update the paths here.
 const briefSlides = [
-  { src: '/images/tarie-carousel-tall-1.jpg', alt: 'Tarié social brief — Nigeria has had 8 presidents since independence; the system hasn't changed once' },
-  { src: '/images/tarie-carousel-tall-2.jpg', alt: 'Tarié social brief — the problem isn't just the people in power, it's the architecture they inherited' },
-  { src: '/images/tarie-carousel-tall-3.jpg', alt: 'Tarié social brief — slide 3' },
-  { src: '/images/tarie-carousel-tall-4.jpg', alt: 'Tarié social brief — we're building the missing layer, launching 2026' },
+  { src: '/images/tarie-carousel-tall-1.jpg', alt: 'Tarié social brief - Nigeria has had 8 presidents since independence; the system hasn\'t changed once' },
+  { src: '/images/tarie-carousel-tall-2.jpg', alt: 'Tarié social brief - the problem isn\'t just the people in power, it\'s the architecture they inherited' },
+  { src: '/images/tarie-carousel-tall-3.jpg', alt: 'Tarié social brief - slide 3' },
+  { src: '/images/tarie-carousel-tall-4.jpg', alt: 'Tarié social brief - we\'re building the missing layer, launching 2026' },
 ]
 
 function BriefCarousel() {
@@ -986,7 +985,7 @@ function BriefCarousel() {
         </div>
       ))}
 
-      {/* Dot navigation — pill keeps dots legible over any slide colour */}
+      {/* Dot navigation - pill keeps dots legible over any slide colour */}
       <div className="absolute inset-x-0 bottom-3 flex justify-center">
         <div className="flex items-center gap-1.5 rounded-full bg-black/30 px-2.5 py-1.5 backdrop-blur-sm">
           {briefSlides.map((_, i) => (
@@ -1006,7 +1005,7 @@ function BriefCarousel() {
   )
 }
 
-/* Hub-and-spoke systems map — every actor connected through one core */
+/* Hub-and-spoke systems map - every actor connected through one core */
 function SystemsMapIllustration() {
   const nodes = [
     [270, 120], [243.6, 183.6], [180, 210], [116.4, 183.6],
@@ -1052,7 +1051,7 @@ function SystemsMapIllustration() {
   )
 }
 
-/* Priority bars — scope, prioritize, sequence */
+/* Priority bars - scope, prioritize, sequence */
 function RoadmapIllustration() {
   const rows = [
     { tag: 'P0', width: '85%', fill: 'bg-[var(--highlight)]' },
@@ -1075,13 +1074,13 @@ function RoadmapIllustration() {
         </div>
       ))}
       <p className="mt-1 font-mono text-[9px] tracking-[0.18em] uppercase text-neutral-400 dark:text-zinc-500 text-center">
-        Scope → Prioritize → Sequence
+        Scope to Prioritize to Sequence
       </p>
     </div>
   )
 }
 
-/* ─── Design Engineering — floating brand-icon tiles (the build stack) ────── */
+/* --- Design Engineering - floating brand-icon tiles (the build stack) --------- */
 function ClaudeGlyph() {
   // Anthropic-style coral sunburst
   const rays = Array.from({ length: 8 }, (_, i) => {
