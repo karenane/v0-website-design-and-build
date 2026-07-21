@@ -601,14 +601,14 @@ export function TariePageContent() {
             ← Back to Work
           </Link>
           <Link
-            href="/work/comms"
+            href="/work/carfyAI"
             className="group inline-flex flex-col items-end gap-1 text-right"
           >
             <span className="text-xs uppercase font-bold tracking-widest text-neutral-400 dark:text-zinc-500">
               Next Project
             </span>
             <span className="text-2xl font-bold text-neutral-950 dark:text-white group-hover:text-[var(--highlight)] transition-colors">
-              COMMS →
+              CarFY AI →
             </span>
           </Link>
         </div>
