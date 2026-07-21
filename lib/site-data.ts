@@ -80,6 +80,24 @@ export type WorkProject = {
 
 export const earlierWork: WorkProject[] = [
   {
+    id: 'tarie',
+    company: 'Tarié',
+    year: '2025',
+    title: 'Founder',
+    oneLiner:
+      "Africa's first AI-powered governance intelligence infrastructure.",
+    challenge:
+      'Citizens and governments operate with no shared intelligence layer — opacity, mistrust, and slow response become the default.',
+    solution:
+      'Building a two-sided platform pairing a citizen reporting app with an AI government intelligence dashboard, starting with Delta State.',
+    stats: [
+      { value: '25 LGAs', label: 'target pilot region' },
+      { value: '2027', label: 'strategic election window' },
+    ],
+    tags: ['AI', 'Governance', '0→1', 'Product Strategy'],
+    image: '/placeholder.svg',
+  },
+  {
     id: 'punterclash',
     company: 'PunterClash',
     year: '2019 – 2020',

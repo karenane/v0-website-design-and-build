@@ -2,7 +2,7 @@
 
 import { earlierWork, type WorkProject } from '@/lib/site-data'
 
-const ORDER = ['gooddeeds', 'andela', 'invygo', 'bundle', 'kuda', 'punterclash', 'tarie']
+const ORDER = ['tarie', 'gooddeeds', 'andela', 'invygo', 'bundle', 'kuda', 'punterclash']
 
 const projects = ORDER.map((id) =>
   earlierWork.find((p) => p.id === id),
@@ -19,10 +19,11 @@ export function ExperienceFaq() {
             Work Experiences
           </p>
           <h2 className="mt-4 text-balance font-heading text-3xl font-bold leading-[1.1] tracking-tight text-foreground md:text-4xl">
-            Products built across fintech, crypto, e-commerce and SaaS
+            Products built across fintech, crypto,{' '}
+            <span className="whitespace-nowrap">e-commerce</span> and SaaS
             enterprises.
           </h2>
-          <p className="mt-8 text-xl font-bold tracking-tight text-foreground">
+          <p className="mt-8 text-base md:text-xl font-bold tracking-tight text-foreground">
             {companyNames.join('  ·  ')}
           </p>
         </div>
