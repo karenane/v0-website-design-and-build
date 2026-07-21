@@ -141,8 +141,8 @@ export function FooterScene() {
       {/* Giant wordmark, floating just above the bottom edge so the full name
           reads. The "K" quietly opens the admin dashboard — looks like the
           rest of the name. */}
-      <div className="absolute inset-x-0 bottom-[6%] z-10 flex justify-center">
-        <span className="footer-wordmark whitespace-nowrap font-heading font-medium">
+      <div className="absolute inset-x-0 bottom-[6%] z-10 flex justify-end px-6">
+        <span className="footer-wordmark whitespace-nowrap font-heading font-extrabold">
           <Link
             href="/admin/codes"
             aria-label="Admin"
