@@ -41,17 +41,17 @@ export default function WorkPage() {
           </div>
         </section>
 
-        {/* Selected work */}
-        <FeaturedWork />
+         {/* Selected work */}
+         <FeaturedWork />
 
-        {/* Design philosophy — editorial long-form */}
-        <DesignPhilosophy />
+         {/* Work experience — company names */}
+         <ExperienceFaq />
 
-        {/* Work experience — FAQ-style accordion */}
-        <ExperienceFaq />
+         {/* Design philosophy — editorial long-form */}
+         <DesignPhilosophy />
 
-        {/* Tech stack (merged capabilities) */}
-        <TechStack />
+         {/* Tech stack (merged capabilities) */}
+         <TechStack />
       </main>
       <SiteFooter />
     </div>
