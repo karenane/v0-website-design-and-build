@@ -25,7 +25,7 @@ export default function HomePage() {
       <SiteHeader />
       <main className="flex-1">
         <SplitHero
-          eyebrow="Founder & Product Leader · Systems Thinker"
+          eyebrow="AI Product Designer · Design Engineer · Product lead"
           title={
             <>
               I find the structural failures others overlook—then design and
@@ -34,9 +34,9 @@ export default function HomePage() {
           }
           body={
             <p>
-              Founder &amp; CEO of Tarié, building Africa&apos;s first
-              AI-powered governance intelligence infrastructure. Seven years
-              scaling products for 15M+ users across fintech, crypto,
+              AI Product Designer &amp; Design Engineer. Currently building
+              Tarié, an AI-powered governance intelligence platform for Africa.
+              Seven years scaling products for 15M+ users across fintech, crypto,
               automotive, e-commerce, and AI.
             </p>
           }
