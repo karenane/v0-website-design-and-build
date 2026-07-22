@@ -97,20 +97,6 @@ export function DashboardStack() {
                 {/* Bottom gradient scrim for caption legibility */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent pointer-events-none" />
 
-                {/* Badge — top left */}
-                <div className="absolute top-8 left-8 md:top-10 md:left-12">
-                  <span className="text-xs font-mono tracking-widest text-white/55 uppercase">
-                    {screen.badge}
-                  </span>
-                </div>
-
-                {/* Counter — top right */}
-                <div className="absolute top-8 right-8 md:top-10 md:right-12">
-                  <span className="text-xs font-mono text-white/35">
-                    {String(index + 1).padStart(2, '0')} / {String(screens.length).padStart(2, '0')}
-                  </span>
-                </div>
-
                 {/* Caption — bottom left */}
                 <div className="absolute bottom-10 left-8 md:bottom-14 md:left-12 max-w-lg">
                   <p className="text-2xl md:text-3xl font-bold text-white leading-tight mb-2">

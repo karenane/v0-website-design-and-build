@@ -14,9 +14,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Karen Iyakoregha — Product Designer & Systems Thinker',
+  title: 'Karen Iyakoregha — Design Engineer & AI Product Designer',
   description:
-    'Karen Iyakoregha builds products at the intersection of technology and public systems. Founder & CEO of Tarié. Product, strategy, and design across fintech, crypto, and AI.',
+    'Karen Iyakoregha builds products at the intersection of technology and public systems. Design Engineer and AI Product Designer across fintech, crypto, and AI.',
   generator: 'v0.app',
 }
 

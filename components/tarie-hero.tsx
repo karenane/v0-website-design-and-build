@@ -10,7 +10,13 @@ export function TarieHero() {
   const [session, setSession] = useState<{ ok: boolean; tier?: string; expiresAt?: number } | null>(null)
   const [now, setNow] = useState(() => Date.now())
 
+  const isDev = process.env.NODE_ENV === 'development'
+
   useEffect(() => {
+    if (isDev) {
+      setSession({ ok: true, tier: 'unlimited', expiresAt: Date.now() + 365 * 24 * 60 * 60 * 1000 })
+      return
+    }
     fetch('/api/access/session', { cache: 'no-store' })
       .then(res => res.json())
       .then(data => setSession(data))
