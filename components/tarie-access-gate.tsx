@@ -131,11 +131,12 @@ function formatRemaining(ms: number): string {
 type Status = 'checking' | 'locked' | 'unlocked' | 'expired'
 
 export function TarieAccessGate({ children }: { children: React.ReactNode }) {
-  const [status, setStatus] = useState<Status>('checking')
-  const [expiresAt, setExpiresAt] = useState<number | null>(null)
-  // The unlimited code never expires, so we suppress the countdown / debrief and
-  // the (would-be-overflowing) expiry timer when it's in play.
-  const [unlimited, setUnlimited] = useState(false)
+  const isDev = process.env.NODE_ENV === 'development'
+  const [status, setStatus] = useState<Status>(isDev ? 'unlocked' : 'checking')
+  const [expiresAt, setExpiresAt] = useState<number | null>(
+    isDev ? Date.now() + 365 * 24 * 60 * 60 * 1000 : null,
+  )
+  const [unlimited, setUnlimited] = useState(isDev)
   // True when the visitor has a prior (expired/revoked) session — i.e. their
   // cookie still identifies a code, so they can ask the owner for more time even
   // from the full lockdown card (e.g. after reloading the next day).
@@ -148,6 +149,7 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
 
   // Initial check — auto-unlock if the session cookie is still valid.
   useEffect(() => {
+    if (isDev) return
     let cancelled = false
     fetchSession().then((s) => {
       if (cancelled) return

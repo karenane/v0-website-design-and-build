@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
 import { ThemeToggle } from '@/components/theme-toggle'
-import { Squiggle } from '@/components/squiggle'
+import { MarkerHighlight } from '@/components/marker-highlight'
 
 const tags = ['Conversation Design', 'Conversational AI', 'NLU/Intent Design', 'UX Research', 'Design']
 
@@ -28,7 +28,7 @@ export function CarfyHero() {
         </p>
 
         <h1 className="mt-6 max-w-3xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-          Finding your ideal car in a <Squiggle>single prompt</Squiggle>
+          Finding your ideal car in a <MarkerHighlight>single prompt</MarkerHighlight>
         </h1>
 
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">

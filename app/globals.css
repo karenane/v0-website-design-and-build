@@ -68,6 +68,8 @@
   /* Terracotta — the single brand accent. Warm clay that complements the
      deep-brown + beige palette. (Replaced the previous purple highlight.) */
   --highlight: #b25533;
+  --marker: #fef08a;
+  --marker-text: var(--foreground);
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.88 0.016 75);
   --input: oklch(0.88 0.016 75);
@@ -115,6 +117,8 @@
   --accent-foreground: oklch(0.945 0.012 85);
   /* Terracotta, lifted for contrast on the dark-brown background. */
   --highlight: #e08b5f;
+  --marker: #d9f99d;
+  --marker-text: var(--foreground);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
@@ -208,6 +212,34 @@
 .hero-fade {
   opacity: 0;
   animation: hero-fade-in 0.9s ease-out forwards;
+}
+
+/* ── Hand-drawn marker highlight ─────────────────────────────────────────
+   Used behind headings and labels for a hand-marked, not-machine-perfect
+   feel. The pseudo-element is intentionally slightly rotated and has
+   visibly uneven corner radii, giving it an organic highlighter-pen look
+   rather than a perfect rectangle. */
+:root {
+  --marker-text-color: white;
+}
+.dark {
+  --marker-text-color: oklch(0.18 0.01 50);
+}
+.marker-highlight {
+  position: relative;
+  display: inline-block;
+  z-index: 0;
+  color: var(--marker-text-color);
+  overflow: visible;
+}
+.marker-highlight::before {
+  content: '';
+  position: absolute;
+  inset: -0.025em -0.05em;
+  z-index: -1;
+  background: var(--highlight);
+  border-radius: 6px 14px 8px 16px;
+  transform: rotate(-2deg);
 }
 
 @media (prefers-reduced-motion: reduce) {

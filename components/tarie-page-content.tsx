@@ -713,7 +713,7 @@ function HeroCarousel() {
   }
 
   return (
-    <Container className="my-10 md:my-14">
+    <Container className="my-6 md:my-8">
       <div className="overflow-hidden rounded-xl border border-[#E5E5E0] bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-900 md:rounded-2xl">
         {/* Title bar - desktop window chrome */}
         <div className="flex items-center gap-2 border-b border-[#E5E5E0] bg-neutral-100/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-900/80">

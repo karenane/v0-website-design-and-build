@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { TariePipelineFlow } from '@/components/tarie-pipeline'
-import { Squiggle } from '@/components/squiggle'
+import { MarkerHighlight } from '@/components/marker-highlight'
 
 export const metadata: Metadata = {
   title: 'Ventures — Karen Iyakoregha',
@@ -26,7 +26,7 @@ export default function VenturesPage() {
         <section className="border-b border-border">
           <div className="mx-auto max-w-6xl px-6 py-20 md:py-28 lg:px-10">
             <h1 className="max-w-4xl text-balance font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl md:text-6xl">
-              Systems I&apos;m building — <Squiggle>Two</Squiggle>{' '}
+              Systems I&apos;m building — <MarkerHighlight>Two</MarkerHighlight>{' '}
               First-of-Its-Kind Ventures
             </h1>
             <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-muted-foreground">

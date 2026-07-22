@@ -7,7 +7,7 @@ import { ExperienceFaq } from '@/components/experience-faq'
 import { FeaturedWork } from '@/components/featured-work'
 import { DesignPhilosophy } from '@/components/design-philosophy'
 import { TechStack } from '@/components/tech-stack'
-import { Squiggle } from '@/components/squiggle'
+import { MarkerHighlight } from '@/components/marker-highlight'
 
 export const metadata: Metadata = {
   title: 'Work — Karen Iyakoregha',
@@ -25,8 +25,9 @@ export default function WorkPage() {
           <div className="mx-auto max-w-7xl px-6 py-16 md:py-24 lg:px-10">
             <h1 className="mx-auto max-w-4xl text-balance text-center font-heading text-4xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-5xl md:text-6xl">
               7+ years of shipping 0→1 products, at the intersection of{' '}
-              <Squiggle>design</Squiggle>, <Squiggle>strategy</Squiggle> and{' '}
-              <Squiggle>business</Squiggle>.
+              <MarkerHighlight>design</MarkerHighlight>,{' '}
+              <MarkerHighlight>strategy</MarkerHighlight> and{' '}
+              <MarkerHighlight>business</MarkerHighlight>.
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-pretty text-center text-lg leading-relaxed text-muted-foreground">
               Product design and systems work scaled to 15M+ users across West
