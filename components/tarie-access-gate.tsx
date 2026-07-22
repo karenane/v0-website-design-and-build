@@ -243,13 +243,6 @@ export function TarieAccessGate({ children }: { children: React.ReactNode }) {
         inert={expired || undefined}
         aria-hidden={expired || undefined}
       >
-        {status === 'unlocked' && expiresAt && (
-          <div className="sticky top-0 z-40 border-b border-border/50 bg-background/70 backdrop-blur-md">
-            <div className="mx-auto flex max-w-6xl items-center justify-end px-6 py-2 lg:px-10">
-              <RoleChip expiresAt={expiresAt} unlimited={unlimited} />
-            </div>
-          </div>
-        )}
         {children}
       </div>
 
@@ -312,30 +305,6 @@ function GateShell({ children }: { children: React.ReactNode }) {
 
 /** Below this much remaining time, the end-of-session debrief appears. */
 const DEBRIEF_THRESHOLD_MS = 5 * 60_000
-
-/* ── Role chip in the sticky bar — frames the session as a temporary posting.
- *    Calm by design (refreshes every 30s, not every tick). */
-function RoleChip({ expiresAt, unlimited }: { expiresAt: number; unlimited?: boolean }) {
-  const [now, setNow] = useState(() => Date.now())
-  useEffect(() => {
-    if (unlimited) return // no countdown to keep — nothing to tick
-    const id = setInterval(() => setNow(Date.now()), 30_000)
-    return () => clearInterval(id)
-  }, [unlimited])
-
-  const remaining = expiresAt - now
-  if (!unlimited && remaining <= 0) return null
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-background/60 px-3 py-1 text-xs">
-      <ShieldCheck className="size-3.5 text-[var(--highlight)]" />
-      <span className="font-medium text-foreground">Acting Official</span>
-      <span className="text-muted-foreground/60">· Delta State ·</span>
-      <span className="text-muted-foreground/80">
-        {unlimited ? 'Full clearance' : `${formatRemaining(remaining)} left`}
-      </span>
-    </span>
-  )
-}
 
 /* ── End-of-session debrief — slides in when clearance drops below the
  *    threshold. Offers the same "request more time" flow; an owner-granted
