@@ -36,7 +36,7 @@ export default function ContactPage() {
               </span>
               <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
                 <MapPin className="size-4" />
-                Based in Nigeria. Working globally.
+                Based in United Kingdom. Working globally.
               </span>
             </div>
 
