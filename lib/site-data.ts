@@ -14,7 +14,7 @@ export type SocialLink = {
   label: string
   href: string
   handle: string
-  icon: 'x' | 'linkedin' | 'medium' | 'instagram' | 'substack'
+  icon: 'x' | 'linkedin' | 'medium' | 'instagram'
 }
 
 export const socialLinks: SocialLink[] = [
@@ -29,12 +29,6 @@ export const socialLinks: SocialLink[] = [
     href: 'https://x.com/karenane_i',
     handle: '@karenane_i',
     icon: 'x',
-  },
-  {
-    label: 'Substack',
-    href: 'https://substack.com/@karenane',
-    handle: '@karenane',
-    icon: 'substack',
   },
   {
     label: 'Medium',
