@@ -17,7 +17,13 @@ export const metadata: Metadata = {
   title: 'Karen Iyakoregha — Design Engineer & AI Product Designer',
   description:
     'Karen Iyakoregha builds products at the intersection of technology and public systems. Design Engineer and AI Product Designer across fintech, crypto, and AI.',
-  generator: 'v0.app',
+  icons: {
+    icon: [
+      { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+    ],
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
 }
 
 export default function RootLayout({

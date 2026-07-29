@@ -7,9 +7,9 @@ import { CareerArc } from '@/components/career-arc'
 import { OutsideWork } from '@/components/outside-work'
 
 export const metadata: Metadata = {
-  title: 'Karen Iyakoregha — Founder & Product Leader',
+  title: 'Karen Iyakoregha — Design Engineer & AI Product Designer',
   description:
-    "Founder & CEO of Tarié, building Africa's first AI-powered governance intelligence infrastructure. Seven years scaling products for 15M+ users across fintech, crypto, automotive, e-commerce, and AI.",
+    "Karen Iyakoregha builds products at the intersection of technology and public systems. Design Engineer and AI Product Designer across fintech, crypto, and AI.",
 }
 
 const stats = [
@@ -91,7 +91,7 @@ export default function HomePage() {
               </p>
               <p className="mt-4 text-pretty leading-relaxed text-muted-foreground">
                 I&apos;m from a small town in the Niger Delta, building for
-                Africa, currently based in Nigeria. I&apos;m open to product,
+                Africa, currently based in United Kingdom. I&apos;m open to product,
                 strategy, and design roles.
               </p>
             </div>
